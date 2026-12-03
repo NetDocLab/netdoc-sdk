@@ -35,4 +35,8 @@ tests: ## Run tests (pytest only)
 update: ## Update poetry, SBOM, models and endpoints from openapi.yaml
 	poetry lock
 	poetry run python ./update_data.py
-	poetry run cyclonedx-py poetry --only main -o sbom-cyclonedx.json
+	python -m venv .venv-sbom
+	.venv-sbom/bin/pip install .
+	poetry run cyclonedx-py environment .venv-sbom/bin/python -o sbom-cyclonedx.json
+	rm -rf .venv-sbom
+	poetry run cyclonedx-py poetry -o sbom-cyclonedx-dev.json
