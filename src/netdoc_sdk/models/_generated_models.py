@@ -11,8 +11,9 @@ from datetime import time
 from enum import Enum
 from typing import Annotated, Any
 
-from netdoc_sdk.models.core import APIModel
 from pydantic import AnyUrl, AwareDatetime, EmailStr, Field, RootModel
+
+from netdoc_sdk.models.core import APIModel
 
 
 class ARPEntry(APIModel):
