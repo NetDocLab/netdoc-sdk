@@ -33,6 +33,7 @@ class TestResponseParsing:
                     'results': [
                         {
                             'id': str(uuid.uuid4()),
+                            'is_default': True,
                             'name': 'milan',
                             'site_type': 'branch',
                             'address': '',
