@@ -116,16 +116,16 @@ async with NetDocClient(base_url, token=token) as client:
 
 ## Features
 
-✅ **Full API Coverage** - Every OpenAPI operation exposed as a method
-✅ **Async/Await** - Modern async/await syntax for non-blocking I/O
-✅ **Type Safe** - Full type hints and IDE autocomplete support
-✅ **Builder Pattern** - Fluent API for constructing complex objects
-✅ **Error Handling** - Structured exceptions with status codes and details
-✅ **Pagination** - Automatic page size handling for list operations
-✅ **Flexible Auth** - Token-based or username/password authentication
-✅ **Multi-tenant** - Support for tenant scoping with `tenant_id`
-✅ **Connection Pooling** - Efficient HTTP connection reuse
-✅ **Comprehensive Docs** - Inline docstrings and examples
+- ✅ **Full API Coverage** - Every OpenAPI operation exposed as a method
+- ✅ **Async/Await** - Modern async/await syntax for non-blocking I/O
+- ✅ **Type Safe** - Full type hints and IDE autocomplete support
+- ✅ **Builder Pattern** - Fluent API for constructing complex objects
+- ✅ **Error Handling** - Structured exceptions with status codes and details
+- ✅ **Pagination** - Automatic page size handling for list operations
+- ✅ **Flexible Auth** - Token-based or username/password authentication
+- ✅ **Multi-tenant** - Support for tenant scoping with `tenant_id`
+- ✅ **Connection Pooling** - Efficient HTTP connection reuse
+- ✅ **Comprehensive Docs** - Inline docstrings and examples
 
 ## API Reference
 
