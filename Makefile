@@ -40,3 +40,5 @@ update: ## Update poetry, SBOM, models and endpoints from openapi.yaml
 	poetry run cyclonedx-py environment .venv-sbom/bin/python -o sbom-cyclonedx.json
 	rm -rf .venv-sbom
 	poetry run cyclonedx-py poetry -o sbom-cyclonedx-dev.json
+	$(MAKE) fmt
+	$(MAKE) check
