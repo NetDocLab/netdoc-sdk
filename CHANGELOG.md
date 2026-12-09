@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.5](https://github.com/NetDocLab/netdoc-sdk/compare/v0.7.4...v0.7.5) (2026-12-09)
+
+
+### Bug Fixes
+
+* update dependencies ([f98e2c6](https://github.com/NetDocLab/netdoc-sdk/commit/f98e2c6b2e4d2dcb3fe45250a8a1bbb1de2ca0ef))
+* update dependencies ([e4f0504](https://github.com/NetDocLab/netdoc-sdk/commit/e4f05046229b9b31a684adbbd25a962e23faedbb))
+
 ## [0.7.4](https://github.com/NetDocLab/netdoc-sdk/compare/v0.7.3...v0.7.4) (2026-12-08)
 
 
