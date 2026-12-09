@@ -16,11 +16,15 @@ classifiers = [
 ]
 dependencies = [
     # HTTP client
-    "httpx>=0.26",
+    "httpx2>=2.12",
 
     # Data validation
     "pydantic[email] (>=2.13.4,<3.0.0)",
     "pytest (>=9.2.0,<10.0.0)",
+
+    # Non-vulnerable packages
+    "certifi (>=2026.10.18)",
+    "dnspython (>=2.9.2)",
 ]
 license = "GPL-3.0-or-later"
 readme = "README.md"
