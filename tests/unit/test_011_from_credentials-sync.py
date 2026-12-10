@@ -9,7 +9,7 @@ and error propagation on invalid credentials.
 
 import json
 
-import httpx
+import httpx2 as httpx
 import pytest
 import respx
 

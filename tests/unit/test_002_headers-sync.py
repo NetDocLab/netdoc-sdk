@@ -19,7 +19,7 @@ Test coverage:
     - Headers omitted when not configured
 """
 
-import httpx
+import httpx2 as httpx
 import respx
 
 from netdoc_sdk.client import NetDocSyncClient as NetDocClient

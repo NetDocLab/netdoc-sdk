@@ -479,7 +479,7 @@ For detailed information about the source code structure, internal implementatio
 ## Requirements
 
 - **Python:** 3.12 or higher
-- **Dependencies:** httpx, pydantic, python-dateutil
+- **Dependencies:** httpx2, pydantic, python-dateutil
 
 ## Contributing
 
