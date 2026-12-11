@@ -20,7 +20,7 @@ Test coverage:
 """
 
 import httpx2 as httpx
-import respx
+import respx2 as respx
 
 from netdoc_sdk.client import NetDocSyncClient as NetDocClient
 

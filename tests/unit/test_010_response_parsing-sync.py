@@ -9,7 +9,7 @@ import uuid
 
 import httpx2 as httpx
 import pytest
-import respx
+import respx2 as respx
 
 from netdoc_sdk.exceptions import ValidationError
 from netdoc_sdk.models._generated_models import PaginatedSiteListList, SiteDetail
