@@ -1257,12 +1257,12 @@ version = "2.18.1"
 description = "A minimal low-level HTTP client."
 optional = false
 python-versions = ">=3.11"
-groups = ["main"]
-markers = "sys_platform != \"emscripten\""
+groups = ["main", "dev"]
 files = [
     {file = "httpcore2-2.18.1-py3-none-any.whl", hash = "sha256:7efa2a2bb6ee1c499859276252e65083b7ac434f9781a96c9a6d7178b9eec252"},
     {file = "httpcore2-2.18.1.tar.gz", hash = "sha256:102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e"},
 ]
+markers = {main = "sys_platform != \"emscripten\""}
 
 [package.dependencies]
 h11 = ">=0.16"
@@ -1276,14 +1276,14 @@ trio = ["trio (>=0.34.0,<1.0)"]
 
 [[package]]
 name = "httpx"
-version = "0.28.1"
+version = "0.29.0"
 description = "The next generation HTTP client."
 optional = false
-python-versions = ">=3.8"
+python-versions = ">=3.10"
 groups = ["dev"]
 files = [
-    {file = "httpx-0.28.1-py3-none-any.whl", hash = "sha256:d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad"},
-    {file = "httpx-0.28.1.tar.gz", hash = "sha256:75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc"},
+    {file = "httpx-0.29.0-py3-none-any.whl", hash = "sha256:6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1"},
+    {file = "httpx-0.29.0.tar.gz", hash = "sha256:700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593"},
 ]
 
 [package.dependencies]
@@ -1294,7 +1294,7 @@ idna = "*"
 
 [package.extras]
 brotli = ["brotli ; platform_python_implementation == \"CPython\"", "brotlicffi ; platform_python_implementation != \"CPython\""]
-cli = ["click (==8.*)", "pygments (==2.*)", "rich (>=10,<14)"]
+cli = ["click (==8.*)", "pygments (==2.*)", "rich (>=10,<15)"]
 http2 = ["h2 (>=3,<5)"]
 socks = ["socksio (==1.*)"]
 zstd = ["zstandard (>=0.18.0)"]
@@ -1305,7 +1305,7 @@ version = "2.18.1"
 description = "The next generation HTTP client."
 optional = false
 python-versions = ">=3.11"
-groups = ["main"]
+groups = ["main", "dev"]
 files = [
     {file = "httpx2-2.18.1-py3-none-any.whl", hash = "sha256:72412b3d2491b60287ed0d261b197e3b1b884212a2054925cc486a8f3d878372"},
     {file = "httpx2-2.18.1.tar.gz", hash = "sha256:f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6"},
@@ -1333,7 +1333,7 @@ version = "1.0"
 description = "httpx2 transports for Emscripten/Pyodide, backed by the JavaScript fetch API."
 optional = false
 python-versions = ">=3.12"
-groups = ["main"]
+groups = ["main", "dev"]
 markers = "sys_platform == \"emscripten\""
 files = [
     {file = "httpx2_jsfetch-1.0-py3-none-any.whl", hash = "sha256:cb916b707601e69a07721aabc8f3f6659be3a6893bc1ff5c6f9e02241df2da32"},
@@ -2338,7 +2338,7 @@ files = [
 
 [[package]]
 name = "netdoc"
-version = "0.6.2"
+version = "0.5.1"
 description = "Network Documentation Platform - Application"
 optional = false
 python-versions = ">=3.12,<3.14"
@@ -2347,7 +2347,6 @@ files = []
 develop = true
 
 [package.dependencies]
-anyio = "4.14.2"
 celery = "5.6.3"
 click = "8.4.1"
 cryptography = ">=50.0.0,<51.0.0"
@@ -2356,12 +2355,11 @@ django-filter = "25.2"
 djangorestframework = "3.18.0"
 dotenv = ">=0.9.9,<0.10.0"
 drf-spectacular = "0.29.0"
-httpx = ">=0.28.1,<0.29"
+httpx = ">=0.29.0,<0.30.0"
 netutils = "1.17.2"
 psycopg = {version = ">=3.3.4,<4.0.0", extras = ["binary", "pool"]}
 python-decouple = "3.8"
 redis = "7.3.0"
-sqlparse = "0.6.0"
 whitenoise = "6.12.0"
 
 [package.source]
@@ -3365,19 +3363,20 @@ urllib3 = ">=1.25.10,<3.0"
 tests = ["coverage (>=6.0.0)", "flake8", "mypy", "pytest (>=7.0.0)", "pytest-asyncio", "pytest-cov", "pytest-httpserver", "tomli ; python_version < \"3.11\"", "tomli-w", "types-PyYAML", "types-requests"]
 
 [[package]]
-name = "respx"
-version = "0.23.1"
-description = "A utility for mocking out the Python HTTPX and HTTP Core libraries."
+name = "respx2"
+version = "2.0.0"
+description = "A utility for mocking out the Python HTTPX2 and HTTP Core libraries."
 optional = false
-python-versions = ">=3.8"
+python-versions = ">=3.11"
 groups = ["dev"]
 files = [
-    {file = "respx-0.23.1-py2.py3-none-any.whl", hash = "sha256:b18004b029935384bccfa6d7d9d74b4ec9af73a081cc28600fffc0447f4b8c1a"},
-    {file = "respx-0.23.1.tar.gz", hash = "sha256:242dcc6ce6b5b9bf621f5870c82a63997e8e82bc7c947f9ffe272b8f3dd5a780"},
+    {file = "respx2-2.0.0-py3-none-any.whl", hash = "sha256:b8af2307e3c8d4e4c93e1d1975fbcdc243271711281946aa394bf0686d8c8529"},
+    {file = "respx2-2.0.0.tar.gz", hash = "sha256:5c3c9691e7d7a3bd206bf46eebbcecf99be747a01e6446e682328df613773e53"},
 ]
 
 [package.dependencies]
-httpx = ">=0.25.0"
+httpcore2 = "*"
+httpx2 = "*"
 
 [[package]]
 name = "rfc3339-validator"
@@ -3659,12 +3658,12 @@ version = "0.10.5"
 description = "Verify certificates using native system trust stores"
 optional = false
 python-versions = ">=3.10"
-groups = ["main"]
-markers = "sys_platform != \"emscripten\""
+groups = ["main", "dev"]
 files = [
     {file = "truststore-0.10.5-py3-none-any.whl", hash = "sha256:9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c"},
     {file = "truststore-0.10.5.tar.gz", hash = "sha256:30d36967ccaded5cbb38d602c433f53600036c79d502f4533a49b60a03bbefcd"},
 ]
+markers = {main = "sys_platform != \"emscripten\""}
 
 [[package]]
 name = "typeguard"
@@ -3898,4 +3897,4 @@ brotli = ["brotli"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12,<3.14"
-content-hash = "b163e4400ea347d99b71c2f509f6e9a4502906d65b9e7f3a6c3f60b71e73bce2"
+content-hash = "40b96b369d6db02387a4dce0433587a08c0123cddcce50dfbacc462609f3dd98"

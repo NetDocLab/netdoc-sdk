@@ -6,9 +6,9 @@ and re-raised as the SDK's own ConnectionError so callers never
 need to import httpx to handle transport failures.
 """
 
-import httpx
+import httpx2 as httpx
 import pytest
-import respx
+import respx2 as respx
 
 from netdoc_sdk.client import NetDocSyncClient as NetDocClient
 from netdoc_sdk.exceptions import ConnectionError
