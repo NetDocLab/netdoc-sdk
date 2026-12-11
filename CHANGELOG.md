@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.7.6](https://github.com/NetDocLab/netdoc-sdk/compare/v0.7.5...v0.7.6) (2026-12-11)
+
+
+### Bug Fixes
+
+* remove httpx ([6bb0479](https://github.com/NetDocLab/netdoc-sdk/commit/6bb047956e5f37c73747371bd1c2d8eb11495030))
+* remove httpx ([6a57d4d](https://github.com/NetDocLab/netdoc-sdk/commit/6a57d4d97c17d2a5f3fb07bc880818d13a7b0175))
+* update respx ([cd6b6e1](https://github.com/NetDocLab/netdoc-sdk/commit/cd6b6e11654e5c1ba54314bba303700e9375bfe3))
+
 ## [0.7.5](https://github.com/NetDocLab/netdoc-sdk/compare/v0.7.4...v0.7.5) (2026-12-09)
 
 
