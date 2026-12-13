@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.7](https://github.com/NetDocLab/netdoc-sdk/compare/v0.7.6...v0.7.7) (2026-12-13)
+
+
+### Bug Fixes
+
+* **deps:** bump the security group across 1 directory with 3 updates ([f80a9e5](https://github.com/NetDocLab/netdoc-sdk/commit/f80a9e5cbb550bda7891d8b3c0564642e66b3d3e))
+* **deps:** bump the security group across 1 directory with 3 updates ([be9eb70](https://github.com/NetDocLab/netdoc-sdk/commit/be9eb70c6a629d3c0956a6f98d1af28dca0ef137))
+
 ## [0.7.6](https://github.com/NetDocLab/netdoc-sdk/compare/v0.7.5...v0.7.6) (2026-12-11)
 
 
