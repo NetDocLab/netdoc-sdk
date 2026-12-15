@@ -36,7 +36,6 @@ jobs:
         uses: actions/checkout@v6
         with:
           path: netdoc-sdk
-          # User -> Settings -> Developer Settings -> Personal Access Token (Permission -> Content
       - name: Install Poetry
         run: pipx install poetry
       - name: Display Poetry version
@@ -122,10 +121,6 @@ jobs:
         uses: actions/checkout@v6
         with:
           path: netdoc-sdk
-      - name: Checkout (collector)
-        uses: actions/checkout@v6
-        with:
-          path: netdoc-collector
       - name: Install Poetry
         run: pipx install poetry
       - name: Display Poetry version
@@ -150,7 +145,7 @@ jobs:
     needs: integration-test
     runs-on: ubuntu-24.04
     steps:
-      - name: Checkout (collector)
+      - name: Checkout (SDK)
         uses: actions/checkout@v6
       - name: Run Snyk
         uses: snyk/actions/python@master
