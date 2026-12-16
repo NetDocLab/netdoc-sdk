@@ -15,6 +15,7 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
 # Cancel any existing runs of this workflow for this same branch
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -49,6 +50,7 @@ jobs:
           repository: NetDocLab/netdoc
           path: netdoc
           # Permission -> Content
+
           token: ${{ secrets.NETDOC_REPO_TOKEN }}
       - name: Setup Python3
         uses: actions/setup-python@v6

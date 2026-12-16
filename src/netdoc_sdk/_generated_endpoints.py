@@ -11,24 +11,36 @@ from pydantic import BaseModel
 
 from netdoc_sdk.models._generated_models import (
     VLAN,
-    VRF,
+    AggregationMemberStateReport,
     ARPEntry,
     AuditLogDetail,
     AuthToken,
+    BroadcastDomainPathInspection,
     CanonicalDeviceDetail,
     CanonicalEndpoint,
     CollectorDetail,
     CredentialDetail,
+    DeviceCacheSources,
     DeviceDetail,
     DiscoveryJobClaim,
     DiscoveryJobStatus,
     DiscoveryRunDetail,
     DiscoverySchedule,
+    EffectiveL2Forwarding,
+    EffectiveMTUInspection,
     EndpointDetail,
+    GLBPGroup,
+    HSRPGroup,
     InterfaceDetail,
+    InterfaceVLANForwardingReport,
     IPAddress,
+    IPForwardingControl,
+    IPForwardingInspection,
+    IPv6DeviceSources,
     LogRecordDetail,
     MACEntry,
+    MTUSourceInspection,
+    MultiChassisLAGForwardingReport,
     PaginatedARPEntryList,
     PaginatedAuditLogDetailList,
     PaginatedCanonicalDeviceListList,
@@ -53,14 +65,19 @@ from netdoc_sdk.models._generated_models import (
     PaginatedVLANList,
     PaginatedVRFList,
     RouteEntry,
+    RouteLookupResponse,
     SiteDetail,
     SnapshotDetail,
+    SubnetSourceInspection,
     TenantDetail,
     TopologyBuild,
-    TopologyNode,
+    TopologyFinding,
+    TopologyNodeDetail,
     TopologyProjection,
-    TopologyRelationship,
+    TopologyRelationshipDetail,
     UserDetail,
+    VRFDetail,
+    VRRPGroup,
 )
 
 JsonMapping = Mapping[str, Any] | BaseModel
@@ -341,6 +358,27 @@ class _GeneratedEndpoints:
             response_model=DeviceDetail,
         )
 
+    def devices_aggregation_member_state_reports_list(
+        self, id: str
+    ) -> list[AggregationMemberStateReport]:
+        """List device aggregation member state reports"""
+        return self._request(
+            'GET',
+            f'devices/{id}/aggregation_member_state_reports/',
+            expected_status=200,
+            response_model=list[AggregationMemberStateReport],
+        )
+
+    def devices_cache_sources_get(self, id: str, **params: Any) -> DeviceCacheSources:
+        """Inspect current ARP, IPv6 ND, FDB and owned address sources"""
+        return self._request(
+            'GET',
+            f'devices/{id}/cache-sources/',
+            params=params,
+            expected_status=200,
+            response_model=DeviceCacheSources,
+        )
+
     def devices_interfaces_list(self, id: str, **params: Any) -> PaginatedInterfaceListList:
         """List device interfaces"""
         return self._request(
@@ -351,6 +389,49 @@ class _GeneratedEndpoints:
             response_model=PaginatedInterfaceListList,
         )
 
+    def devices_ip_forwarding_sources_list(
+        self, id: str, **params: Any
+    ) -> list[IPForwardingControl]:
+        """Inspect current native IP forwarding controls"""
+        return self._request(
+            'GET',
+            f'devices/{id}/ip-forwarding-sources/',
+            params=params,
+            expected_status=200,
+            response_model=list[IPForwardingControl],
+        )
+
+    def devices_ipv6_sources_get(self, id: str, **params: Any) -> IPv6DeviceSources:
+        """devices_ipv6_sources_get"""
+        return self._request(
+            'GET',
+            f'devices/{id}/ipv6-sources/',
+            params=params,
+            expected_status=200,
+            response_model=IPv6DeviceSources,
+        )
+
+    def devices_mtu_sources_get(self, id: str, **params: Any) -> MTUSourceInspection:
+        """Inspect current native MTU sources"""
+        return self._request(
+            'GET',
+            f'devices/{id}/mtu-sources/',
+            params=params,
+            expected_status=200,
+            response_model=MTUSourceInspection,
+        )
+
+    def devices_multi_chassis_lag_forwarding_reports_list(
+        self, id: str
+    ) -> list[MultiChassisLAGForwardingReport]:
+        """List device multi-chassis LAG forwarding reports"""
+        return self._request(
+            'GET',
+            f'devices/{id}/multi_chassis_lag_forwarding_reports/',
+            expected_status=200,
+            response_model=list[MultiChassisLAGForwardingReport],
+        )
+
     def devices_routes_list(self, id: str, **params: Any) -> PaginatedRouteEntryList:
         """List device routes"""
         return self._request(
@@ -359,6 +440,16 @@ class _GeneratedEndpoints:
             params=params,
             expected_status=200,
             response_model=PaginatedRouteEntryList,
+        )
+
+    def devices_from_canonical_device_get(self, **params: Any) -> DeviceDetail:
+        """Fetch a device from its canonical device and snapshot"""
+        return self._request(
+            'GET',
+            'devices/from-canonical-device/',
+            params=params,
+            expected_status=200,
+            response_model=DeviceDetail,
         )
 
     def discoveries_list(self, **params: Any) -> PaginatedDiscoveryRunDetailList:
@@ -567,6 +658,61 @@ class _GeneratedEndpoints:
             response_model=InterfaceDetail,
         )
 
+    def interfaces_effective_l2_forwarding_reports_list(
+        self, id: str
+    ) -> list[EffectiveL2Forwarding]:
+        """Effective Layer 2 forwarding by VLAN"""
+        return self._request(
+            'GET',
+            f'interfaces/{id}/effective_l2_forwarding_reports/',
+            expected_status=200,
+            response_model=list[EffectiveL2Forwarding],
+        )
+
+    def interfaces_ip_forwarding_sources_list(
+        self, id: str, **params: Any
+    ) -> list[IPForwardingControl]:
+        """Inspect current native IP forwarding controls"""
+        return self._request(
+            'GET',
+            f'interfaces/{id}/ip-forwarding-sources/',
+            params=params,
+            expected_status=200,
+            response_model=list[IPForwardingControl],
+        )
+
+    def interfaces_mtu_sources_get(self, id: str, **params: Any) -> MTUSourceInspection:
+        """Inspect current native MTU sources"""
+        return self._request(
+            'GET',
+            f'interfaces/{id}/mtu-sources/',
+            params=params,
+            expected_status=200,
+            response_model=MTUSourceInspection,
+        )
+
+    def interfaces_multi_chassis_lag_forwarding_reports_list(
+        self, id: str
+    ) -> list[MultiChassisLAGForwardingReport]:
+        """Interface multi-chassis LAG forwarding reports"""
+        return self._request(
+            'GET',
+            f'interfaces/{id}/multi_chassis_lag_forwarding_reports/',
+            expected_status=200,
+            response_model=list[MultiChassisLAGForwardingReport],
+        )
+
+    def interfaces_vlan_forwarding_reports_list(
+        self, id: str
+    ) -> list[InterfaceVLANForwardingReport]:
+        """Interface VLAN forwarding reports"""
+        return self._request(
+            'GET',
+            f'interfaces/{id}/vlan_forwarding_reports/',
+            expected_status=200,
+            response_model=list[InterfaceVLANForwardingReport],
+        )
+
     def ip_addresses_list(self, **params: Any) -> PaginatedIPAddressList:
         """List IP addresses"""
         return self._request(
@@ -641,6 +787,16 @@ class _GeneratedEndpoints:
             f'routes/{id}/',
             expected_status=200,
             response_model=RouteEntry,
+        )
+
+    def routes_lookup_get(self, **params: Any) -> RouteLookupResponse:
+        """routes_lookup_get"""
+        return self._request(
+            'GET',
+            'routes/lookup/',
+            params=params,
+            expected_status=200,
+            response_model=RouteLookupResponse,
         )
 
     def sites_list(self, **params: Any) -> PaginatedSiteListList:
@@ -869,26 +1025,124 @@ class _GeneratedEndpoints:
             response_model=TopologyBuild,
         )
 
-    def topology_nodes_get(self, node_id: str, **params: Any) -> TopologyNode:
+    def topology_findings_list(self, **params: Any) -> list[TopologyFinding]:
+        """Inspect active typed Topology findings"""
+        return self._request(
+            'GET',
+            'topology/findings/',
+            params=params,
+            expected_status=200,
+            response_model=list[TopologyFinding],
+        )
+
+    def topology_findings_get(self, finding_id: str, **params: Any) -> TopologyFinding:
+        """Inspect one typed Topology finding"""
+        return self._request(
+            'GET',
+            f'topology/findings/{finding_id}/',
+            params=params,
+            expected_status=200,
+            response_model=TopologyFinding,
+        )
+
+    def topology_nodes_get(self, node_id: str, **params: Any) -> TopologyNodeDetail:
         """Inspect one Topology Node"""
         return self._request(
             'GET',
             f'topology/nodes/{node_id}/',
             params=params,
             expected_status=200,
-            response_model=TopologyNode,
+            response_model=TopologyNodeDetail,
+        )
+
+    def topology_nodes_effective_mtu_get(
+        self, node_id: str, **params: Any
+    ) -> EffectiveMTUInspection:
+        """Inspect scoped Effective MTU in the active Topology Projection"""
+        return self._request(
+            'GET',
+            f'topology/nodes/{node_id}/effective-mtu/',
+            params=params,
+            expected_status=200,
+            response_model=EffectiveMTUInspection,
+        )
+
+    def topology_nodes_glbp_sources_list(self, node_id: str, **params: Any) -> list[GLBPGroup]:
+        """Inspect winning native GLBP sources for a Device"""
+        return self._request(
+            'GET',
+            f'topology/nodes/{node_id}/glbp-sources/',
+            params=params,
+            expected_status=200,
+            response_model=list[GLBPGroup],
+        )
+
+    def topology_nodes_hsrp_sources_list(self, node_id: str, **params: Any) -> list[HSRPGroup]:
+        """Inspect winning native HSRP sources for a Device"""
+        return self._request(
+            'GET',
+            f'topology/nodes/{node_id}/hsrp-sources/',
+            params=params,
+            expected_status=200,
+            response_model=list[HSRPGroup],
+        )
+
+    def topology_nodes_ip_forwarding_get(
+        self, node_id: str, **params: Any
+    ) -> IPForwardingInspection:
+        """Inspect IP Forwarding Enablement in the active Topology Projection"""
+        return self._request(
+            'GET',
+            f'topology/nodes/{node_id}/ip-forwarding/',
+            params=params,
+            expected_status=200,
+            response_model=IPForwardingInspection,
+        )
+
+    def topology_nodes_l2_paths_get(
+        self, node_id: str, **params: Any
+    ) -> BroadcastDomainPathInspection:
+        """Inspect supported Broadcast Domain crossings"""
+        return self._request(
+            'GET',
+            f'topology/nodes/{node_id}/l2-paths/',
+            params=params,
+            expected_status=200,
+            response_model=BroadcastDomainPathInspection,
+        )
+
+    def topology_nodes_subnet_sources_get(
+        self, node_id: str, **params: Any
+    ) -> SubnetSourceInspection:
+        """Inspect Subnet source addresses and Interface state reports"""
+        return self._request(
+            'GET',
+            f'topology/nodes/{node_id}/subnet-sources/',
+            params=params,
+            expected_status=200,
+            response_model=SubnetSourceInspection,
+        )
+
+    def topology_nodes_vrrp_sources_list(self, node_id: str, **params: Any) -> list[VRRPGroup]:
+        """Inspect winning native VRRP sources for a Device"""
+        return self._request(
+            'GET',
+            f'topology/nodes/{node_id}/vrrp-sources/',
+            params=params,
+            expected_status=200,
+            response_model=list[VRRPGroup],
         )
 
     def topology_relationships_get(
         self, relationship_id: str, **params: Any
-    ) -> TopologyRelationship:
+    ) -> TopologyRelationshipDetail:
         """Inspect one Topology Relationship"""
         return self._request(
             'GET',
             f'topology/relationships/{relationship_id}/',
             params=params,
             expected_status=200,
-            response_model=TopologyRelationship,
+            response_model=TopologyRelationshipDetail,
         )
 
     def users_list(self, **params: Any) -> PaginatedUserListList:
@@ -986,11 +1240,21 @@ class _GeneratedEndpoints:
             response_model=PaginatedVRFList,
         )
 
-    def vrfs_get(self, id: str) -> VRF:
+    def vrfs_get(self, id: str) -> VRFDetail:
         """Get VRF details"""
         return self._request(
             'GET',
             f'vrfs/{id}/',
             expected_status=200,
-            response_model=VRF,
+            response_model=VRFDetail,
+        )
+
+    def vrfs_ip_forwarding_sources_list(self, id: str, **params: Any) -> list[IPForwardingControl]:
+        """Inspect current native IP forwarding controls"""
+        return self._request(
+            'GET',
+            f'vrfs/{id}/ip-forwarding-sources/',
+            params=params,
+            expected_status=200,
+            response_model=list[IPForwardingControl],
         )
