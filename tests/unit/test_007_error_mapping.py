@@ -6,9 +6,9 @@ the correct exception class. Where the exception carries structured data
 (errors dict, retry_after, status_code) that is verified too.
 """
 
-import httpx
+import httpx2 as httpx
 import pytest
-import respx
+import respx2 as respx
 
 from netdoc_sdk.client import NetDocClient
 from netdoc_sdk.exceptions import (

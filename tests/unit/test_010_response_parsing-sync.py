@@ -7,9 +7,9 @@ response_model and that edge cases (204, empty body) return None.
 
 import uuid
 
-import httpx
+import httpx2 as httpx
 import pytest
-import respx
+import respx2 as respx
 
 from netdoc_sdk.exceptions import ValidationError
 from netdoc_sdk.models._generated_models import PaginatedSiteListList, SiteDetail
@@ -31,17 +31,15 @@ class TestResponseParsingSyncClient:
                     'results': [
                         {
                             'id': str(uuid.uuid4()),
+                            'is_default': True,
                             'name': 'milan',
                             'site_type': 'branch',
-                            'is_default': True,
                             'address': '',
                             'city': '',
                             'region': '',
                             'country': '',
                             'created_at': '2026-05-23 06:37:34.246550Z',
                             'updated_at': '2026-05-23 06:37:34.246550Z',
-                            'matching_rule': '',
-                            'sibling_order': 0,
                         }
                     ],
                 },
@@ -68,9 +66,6 @@ class TestResponseParsingSyncClient:
                     'country': '',
                     'created_at': '2026-05-23 06:37:34.246550Z',
                     'updated_at': '2026-05-23 06:37:34.246550Z',
-                    'matching_rule': '',
-                    'sibling_order': 0,
-                    'is_default': False,
                 },
             )
         )

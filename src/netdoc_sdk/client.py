@@ -7,7 +7,7 @@ import logging
 import time
 from typing import TYPE_CHECKING, Any
 
-import httpx
+import httpx2 as httpx
 
 from netdoc_sdk._client_base import _NetDocClientBase
 from netdoc_sdk.exceptions import ConnectionError

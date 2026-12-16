@@ -443,7 +443,6 @@ class DiscoveryStatusEnum(Enum):
     cancelled = 'cancelled'
     completed = 'completed'
     failed = 'failed'
-    partially_failed = 'partially_failed'
 
 
 class DispositionEnum(Enum):
@@ -1001,7 +1000,9 @@ class PatchedCanonicalDeviceDetailRequest(APIModel):
     parent: Annotated[
         str | None, Field(description='Parent device for virtual instances (e.g., N7K VDC).')
     ] = None
-    site: Annotated[str | None, Field(description='Unique identifier for the site.')] = None
+    site: Annotated[str | None, Field(description='Canonical site/location for this device.')] = (
+        None
+    )
     role: Annotated[
         str | None,
         Field(description='Device role (core, distribution, access, etc.).', max_length=100),
@@ -1174,7 +1175,6 @@ class RawOutputStatusEnum(Enum):
     failed = 'failed'
     ignored_after_cancel = 'ignored_after_cancel'
     parsed = 'parsed'
-    processing = 'processing'
     queued = 'queued'
     received = 'received'
     stale = 'stale'
@@ -1342,8 +1342,6 @@ class SiteTypeEnum(Enum):
     cloud = 'cloud'
     branch = 'branch'
     other = 'other'
-    default = 'default'
-    logical_group = 'logical_group'
 
 
 class SnapshotStatusEnum(Enum):
@@ -1913,7 +1911,7 @@ class CanonicalDeviceDetail(APIModel):
     parent: Annotated[
         str | None, Field(description='Parent device for virtual instances (e.g., N7K VDC).')
     ] = None
-    site: Annotated[str | None, Field(description='Unique identifier for the site.')] = None
+    site: Annotated[str, Field(description='Canonical site/location for this device.')]
     site_name: str | None = None
     role: Annotated[
         str | None,
@@ -1984,7 +1982,7 @@ class CanonicalDeviceDetailRequest(APIModel):
     parent: Annotated[
         str | None, Field(description='Parent device for virtual instances (e.g., N7K VDC).')
     ] = None
-    site: Annotated[str | None, Field(description='Unique identifier for the site.')] = None
+    site: Annotated[str, Field(description='Canonical site/location for this device.')]
     role: Annotated[
         str | None,
         Field(description='Device role (core, distribution, access, etc.).', max_length=100),
@@ -2261,7 +2259,7 @@ class DiscoveryRunDetail(APIModel):
     status: Annotated[
         DiscoveryStatusEnum,
         Field(
-            description='Discovery status.\n\n* `pending` - Pending\n* `running` - Running\n* `cancelling` - Cancelling\n* `cancelled` - Cancelled\n* `completed` - Completed\n* `failed` - Failed\n* `partially_failed` - Partially failed'
+            description='Discovery status.\n\n* `pending` - Pending\n* `running` - Running\n* `cancelling` - Cancelling\n* `cancelled` - Cancelled\n* `completed` - Completed\n* `failed` - Failed'
         ),
     ]
     completed_job_count: Annotated[
@@ -3284,7 +3282,13 @@ class PatchedSiteDetailRequest(APIModel):
     site_type: Annotated[
         SiteTypeEnum | None,
         Field(
-            description='Physical or logical site category.\n\n* `datacenter` - Datacenter\n* `campus` - Campus\n* `cloud` - Cloud\n* `branch` - Branch\n* `other` - Other\n* `default` - Default\n* `logical_group` - Logical Group'
+            description='Physical or logical site category.\n\n* `datacenter` - Datacenter\n* `campus` - Campus\n* `cloud` - Cloud\n* `branch` - Branch\n* `other` - Other'
+        ),
+    ] = None
+    is_default: Annotated[
+        bool | None,
+        Field(
+            description='Whether the site is the default for scanned devices.', title='Is default?'
         ),
     ] = None
     address: Annotated[
@@ -3302,9 +3306,6 @@ class PatchedSiteDetailRequest(APIModel):
     country: Annotated[
         str | None, Field(description='Optional country for the site.', max_length=100)
     ] = None
-    parent_site: Annotated[str | None, Field(description='Parent site.')] = None
-    matching_rule: str | None = None
-    sibling_order: Annotated[int | None, Field(ge=0)] = None
 
 
 class PatchedUserDetailRequest(APIModel):
@@ -3357,7 +3358,7 @@ class RawOutputList(APIModel):
     status: Annotated[
         RawOutputStatusEnum,
         Field(
-            description='Status\n\n* `failed` - Failed\n* `ignored_after_cancel` - Ignored after cancel\n* `parsed` - Parsed\n* `processing` - Processing\n* `queued` - Queued\n* `received` - Received\n* `stale` - Stale\n* `duplicated` - Duplicated',
+            description='Status\n\n* `failed` - Failed\n* `ignored_after_cancel` - Ignored after cancel\n* `parsed` - Parsed\n* `queued` - Queued\n* `received` - Received\n* `stale` - Stale\n* `duplicated` - Duplicated',
             title='Parsing status.',
         ),
     ]
@@ -3445,12 +3446,15 @@ class SiteDetail(APIModel):
     site_type: Annotated[
         SiteTypeEnum | None,
         Field(
-            description='Physical or logical site category.\n\n* `datacenter` - Datacenter\n* `campus` - Campus\n* `cloud` - Cloud\n* `branch` - Branch\n* `other` - Other\n* `default` - Default\n* `logical_group` - Logical Group'
+            description='Physical or logical site category.\n\n* `datacenter` - Datacenter\n* `campus` - Campus\n* `cloud` - Cloud\n* `branch` - Branch\n* `other` - Other'
         ),
     ] = None
     is_default: Annotated[
-        bool, Field(description='is_default is derived from site_type == DEFAULT (ADR-016).')
-    ]
+        bool | None,
+        Field(
+            description='Whether the site is the default for scanned devices.', title='Is default?'
+        ),
+    ] = None
     address: Annotated[
         str | None, Field(description='Optional street address or free-form location details.')
     ] = None
@@ -3468,9 +3472,6 @@ class SiteDetail(APIModel):
     ] = None
     created_at: Annotated[AwareDatetime, Field(description='When this site was created.')]
     updated_at: Annotated[AwareDatetime, Field(description='When this site was last updated.')]
-    parent_site: Annotated[str | None, Field(description='Parent site.')] = None
-    matching_rule: str | None = None
-    sibling_order: Annotated[int | None, Field(ge=0)] = None
 
 
 class SiteDetailRequest(APIModel):
@@ -3486,7 +3487,13 @@ class SiteDetailRequest(APIModel):
     site_type: Annotated[
         SiteTypeEnum | None,
         Field(
-            description='Physical or logical site category.\n\n* `datacenter` - Datacenter\n* `campus` - Campus\n* `cloud` - Cloud\n* `branch` - Branch\n* `other` - Other\n* `default` - Default\n* `logical_group` - Logical Group'
+            description='Physical or logical site category.\n\n* `datacenter` - Datacenter\n* `campus` - Campus\n* `cloud` - Cloud\n* `branch` - Branch\n* `other` - Other'
+        ),
+    ] = None
+    is_default: Annotated[
+        bool | None,
+        Field(
+            description='Whether the site is the default for scanned devices.', title='Is default?'
         ),
     ] = None
     address: Annotated[
@@ -3504,9 +3511,6 @@ class SiteDetailRequest(APIModel):
     country: Annotated[
         str | None, Field(description='Optional country for the site.', max_length=100)
     ] = None
-    parent_site: Annotated[str | None, Field(description='Parent site.')] = None
-    matching_rule: str | None = None
-    sibling_order: Annotated[int | None, Field(ge=0)] = None
 
 
 class SiteList(APIModel):
@@ -3515,11 +3519,14 @@ class SiteList(APIModel):
     site_type: Annotated[
         SiteTypeEnum,
         Field(
-            description='Physical or logical site category.\n\n* `datacenter` - Datacenter\n* `campus` - Campus\n* `cloud` - Cloud\n* `branch` - Branch\n* `other` - Other\n* `default` - Default\n* `logical_group` - Logical Group'
+            description='Physical or logical site category.\n\n* `datacenter` - Datacenter\n* `campus` - Campus\n* `cloud` - Cloud\n* `branch` - Branch\n* `other` - Other'
         ),
     ]
     is_default: Annotated[
-        bool, Field(description='is_default is derived from site_type == DEFAULT (ADR-016).')
+        bool,
+        Field(
+            description='Whether the site is the default for scanned devices.', title='Is default?'
+        ),
     ]
     address: Annotated[
         str, Field(description='Optional street address or free-form location details.')
@@ -3531,12 +3538,6 @@ class SiteList(APIModel):
     country: Annotated[str, Field(description='Optional country for the site.')]
     created_at: Annotated[AwareDatetime, Field(description='When this site was created.')]
     updated_at: Annotated[AwareDatetime, Field(description='When this site was last updated.')]
-    parent_site: Annotated[str | None, Field(description='Parent site.')] = None
-    matching_rule: Annotated[
-        str,
-        Field(description='Case-insensitive regular expression matched against new device labels.'),
-    ]
-    sibling_order: Annotated[int, Field(description='Position among Sites with the same parent.')]
 
 
 class SnapshotDetail(APIModel):

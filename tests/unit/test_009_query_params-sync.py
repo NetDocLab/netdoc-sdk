@@ -5,9 +5,9 @@ Verifies that filter kwargs are forwarded as URL query params and that
 None values are silently dropped (never appear in the URL).
 """
 
-import httpx
+import httpx2 as httpx
 import pytest
-import respx
+import respx2 as respx
 
 from netdoc_sdk.client import NetDocSyncClient as NetDocClient
 

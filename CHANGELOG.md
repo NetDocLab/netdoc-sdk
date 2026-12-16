@@ -1,5 +1,44 @@
 # Changelog
 
+## [0.7.7](https://github.com/NetDocLab/netdoc-sdk/compare/v0.7.6...v0.7.7) (2026-12-13)
+
+
+### Bug Fixes
+
+* **deps:** bump the security group across 1 directory with 3 updates ([f80a9e5](https://github.com/NetDocLab/netdoc-sdk/commit/f80a9e5cbb550bda7891d8b3c0564642e66b3d3e))
+* **deps:** bump the security group across 1 directory with 3 updates ([be9eb70](https://github.com/NetDocLab/netdoc-sdk/commit/be9eb70c6a629d3c0956a6f98d1af28dca0ef137))
+
+## [0.7.6](https://github.com/NetDocLab/netdoc-sdk/compare/v0.7.5...v0.7.6) (2026-12-11)
+
+
+### Bug Fixes
+
+* remove httpx ([6bb0479](https://github.com/NetDocLab/netdoc-sdk/commit/6bb047956e5f37c73747371bd1c2d8eb11495030))
+* remove httpx ([6a57d4d](https://github.com/NetDocLab/netdoc-sdk/commit/6a57d4d97c17d2a5f3fb07bc880818d13a7b0175))
+* update respx ([cd6b6e1](https://github.com/NetDocLab/netdoc-sdk/commit/cd6b6e11654e5c1ba54314bba303700e9375bfe3))
+
+## [0.7.5](https://github.com/NetDocLab/netdoc-sdk/compare/v0.7.4...v0.7.5) (2026-12-09)
+
+
+### Bug Fixes
+
+* update dependencies ([f98e2c6](https://github.com/NetDocLab/netdoc-sdk/commit/f98e2c6b2e4d2dcb3fe45250a8a1bbb1de2ca0ef))
+* update dependencies ([e4f0504](https://github.com/NetDocLab/netdoc-sdk/commit/e4f05046229b9b31a684adbbd25a962e23faedbb))
+
+## [0.7.4](https://github.com/NetDocLab/netdoc-sdk/compare/v0.7.3...v0.7.4) (2026-12-08)
+
+
+### Bug Fixes
+
+* fixed ci actions order ([ae51d21](https://github.com/NetDocLab/netdoc-sdk/commit/ae51d21619f4092cf89fb183e36a3bb01c114305))
+* removed incompatible UTF-8 char and re-generated files ([220b1aa](https://github.com/NetDocLab/netdoc-sdk/commit/220b1aab4c9e60bc22cc09f16943d8ef345c26ac))
+* removed incompatible UTF-8 char and re-generated files ([d4b34bc](https://github.com/NetDocLab/netdoc-sdk/commit/d4b34bc57a4ad08fd4206262be0d30b0ee3c1cac))
+* update dependabot config ([127b03e](https://github.com/NetDocLab/netdoc-sdk/commit/127b03e9cc1e5b888eb4f2eb9f48a8777a62df5e))
+* updated ci pipeline ([c4f1152](https://github.com/NetDocLab/netdoc-sdk/commit/c4f1152947232745744ca5535e4aa67febeae548))
+* updated models ([c756e23](https://github.com/NetDocLab/netdoc-sdk/commit/c756e237ba308eada75eec8452d999e34c0fae0c))
+* updated tests ([3fb12f0](https://github.com/NetDocLab/netdoc-sdk/commit/3fb12f0a9f40c9b9ff80456e29d27065d1ec4168))
+* updated tests to reflect new Site structure ([04da740](https://github.com/NetDocLab/netdoc-sdk/commit/04da7402c8c9a1494cf8ee64c97ec326f35e3131))
+
 ## [0.7.3](https://github.com/NetDocLab/netdoc-sdk/compare/v0.7.2...v0.7.3) (2026-10-11)
 
 

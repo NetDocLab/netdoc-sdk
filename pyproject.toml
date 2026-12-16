@@ -1,7 +1,7 @@
 [project]
 name = "netdoc-sdk"
 description = "Network Documentation Platform - SDK"
-version = "0.7.3"
+version = "0.7.7"
 authors = [
     {name = "Andrea Cavazzini", email = "cavazzini.andrea@gmail.com"},
     {name = "Andrea Dainese", email = "andrea.dainese@gmail.com"},
@@ -16,11 +16,15 @@ classifiers = [
 ]
 dependencies = [
     # HTTP client
-    "httpx>=0.26",
+    "httpx2>=2.12",
 
     # Data validation
     "pydantic[email] (>=2.13.4,<3.0.0)",
     "pytest (>=9.2.0,<10.0.0)",
+
+    # Non-vulnerable packages
+    "certifi (>=2026.10.18)",
+    "dnspython (>=2.9.2)",
 ]
 license = "GPL-3.0-or-later"
 readme = "README.md"
@@ -61,7 +65,7 @@ pytest-asyncio = "^1.3.0"
 pytest-cov = ">=4.1"
 pytest-env = "^1.6.0"
 responses = "^0.26.0"
-respx = "^0.23.1"
+respx2 = "^2.0.0"
 
 # Testing (integration tests)
 djangorestframework = ">=3.14,<4.0"

@@ -15,7 +15,7 @@ import logging
 from collections.abc import Iterable, Mapping
 from typing import Any
 
-import httpx
+import httpx2 as httpx
 from pydantic import BaseModel
 
 from netdoc_sdk._generated_endpoints import JsonMapping, _GeneratedEndpoints
