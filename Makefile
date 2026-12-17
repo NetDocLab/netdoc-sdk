@@ -26,9 +26,9 @@ update:
 	poetry run cyclonedx-py poetry -o sbom-cyclonedx-dev.json
 
 lint:
-	poetry run pre-commit run --all-files
 	poetry run ruff check $(RUFF_CHECK_ARGS) --output-format=full
 	poetry run ruff format . --check --diff $(RUFF_FORMAT_REPAIR)
+	poetry run pre-commit run --all-files
 	poetry run mypy src/
 
 unit-test:
