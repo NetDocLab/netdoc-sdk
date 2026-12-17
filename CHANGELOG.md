@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.8.0](https://github.com/NetDocLab/netdoc-sdk/compare/v0.7.7...v0.8.0) (2026-12-17)
+
+
+### Features
+
+* feat:  ([318fc03](https://github.com/NetDocLab/netdoc-sdk/commit/318fc0316a3db819af3f0bd5654977495a908949))
+
+
+### Bug Fixes
+
+* lintin ([d431f83](https://github.com/NetDocLab/netdoc-sdk/commit/d431f83c08ba485869489fec7487520946ad5d5c))
+* update from openapi ([a13e0ab](https://github.com/NetDocLab/netdoc-sdk/commit/a13e0ab03055e1e1bbea3a138495f5bfc06132e0))
+* update tests ([8f18107](https://github.com/NetDocLab/netdoc-sdk/commit/8f18107525363cf7075239017c92aa25978f6646))
+
 ## [0.7.7](https://github.com/NetDocLab/netdoc-sdk/compare/v0.7.6...v0.7.7) (2026-12-13)
 
 
