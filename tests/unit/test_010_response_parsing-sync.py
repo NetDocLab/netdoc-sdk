@@ -39,7 +39,7 @@ class TestResponseParsingSyncClient:
                             'region': '',
                             'country': '',
                             'matching_rule': '',
-                            'sibling_order': '',
+                            'sibling_order': 0,
                             'created_at': '2026-05-23 06:37:34.246550Z',
                             'updated_at': '2026-05-23 06:37:34.246550Z',
                         }
@@ -68,7 +68,7 @@ class TestResponseParsingSyncClient:
                     'region': '',
                     'country': '',
                     'matching_rule': '',
-                    'sibling_order': '',
+                    'sibling_order': 0,
                     'created_at': '2026-05-23 06:37:34.246550Z',
                     'updated_at': '2026-05-23 06:37:34.246550Z',
                 },
