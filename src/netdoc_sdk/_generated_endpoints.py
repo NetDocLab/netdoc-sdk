@@ -4,15 +4,15 @@
 from __future__ import annotations
 
 from abc import abstractmethod
-from collections.abc import Iterable, Mapping
 from typing import Any
+
+from collections.abc import Iterable, Mapping
 
 from pydantic import BaseModel
 
 from netdoc_sdk.models._generated_models import (
-    VLAN,
-    AggregationMemberStateReport,
     ARPEntry,
+    AggregationMemberStateReport,
     AuditLogDetail,
     AuthToken,
     BroadcastDomainPathInspection,
@@ -31,12 +31,12 @@ from netdoc_sdk.models._generated_models import (
     EndpointDetail,
     GLBPGroup,
     HSRPGroup,
-    InterfaceDetail,
-    InterfaceVLANForwardingReport,
     IPAddress,
     IPForwardingControl,
     IPForwardingInspection,
     IPv6DeviceSources,
+    InterfaceDetail,
+    InterfaceVLANForwardingReport,
     LogRecordDetail,
     MACEntry,
     MTUSourceInspection,
@@ -52,8 +52,8 @@ from netdoc_sdk.models._generated_models import (
     PaginatedDiscoveryRunDetailList,
     PaginatedDiscoveryScheduleList,
     PaginatedEndpointListList,
-    PaginatedInterfaceListList,
     PaginatedIPAddressList,
+    PaginatedInterfaceListList,
     PaginatedLogRecordDetailList,
     PaginatedMACEntryList,
     PaginatedRawOutputListList,
@@ -76,6 +76,7 @@ from netdoc_sdk.models._generated_models import (
     TopologyProjection,
     TopologyRelationshipDetail,
     UserDetail,
+    VLAN,
     VRFDetail,
     VRRPGroup,
 )
@@ -92,23 +93,11 @@ class _GeneratedEndpoints:
     """
 
     @abstractmethod
-    def _request(
-        self,
-        method: str,
-        path: str,
-        *,
-        content: bytes | str | None = None,
-        expected_status: int | Iterable[int] | None = None,
-        headers: Mapping[str, str] | None = None,
-        json: Any | None = None,
-        params: Mapping[str, Any] | None = None,
-        response_model: Any = None,
-    ) -> Any: ...
+    def _request(self, method: str, path: str, *, content: bytes | str | None = None, expected_status: int | Iterable[int] | None = None, headers: Mapping[str, str] | None = None, json: Any | None = None, params: Mapping[str, Any] | None = None, response_model: Any = None) -> Any: ...
 
     @abstractmethod
-    def _serialize_body(
-        self, body: JsonMapping | None = None, **fields: Any
-    ) -> dict[str, Any] | None: ...
+    def _serialize_body(self, body: JsonMapping | None = None, **fields: Any) -> dict[str, Any] | None: ...
+
 
     def arp_entries_list(self, **params: Any) -> PaginatedARPEntryList:
         """List ARP entries"""
@@ -124,7 +113,7 @@ class _GeneratedEndpoints:
         """Get ARP entry details"""
         return self._request(
             'GET',
-            f'arp-entries/{id}/',
+            f"arp-entries/{id}/",
             expected_status=200,
             response_model=ARPEntry,
         )
@@ -143,7 +132,7 @@ class _GeneratedEndpoints:
         """Get audit log details"""
         return self._request(
             'GET',
-            f'audit-logs/{id}/',
+            f"audit-logs/{id}/",
             expected_status=200,
             response_model=AuditLogDetail,
         )
@@ -158,9 +147,7 @@ class _GeneratedEndpoints:
             response_model=PaginatedCanonicalDeviceListList,
         )
 
-    def canonical_devices_add(
-        self, data: JsonMapping | None = None, **fields: Any
-    ) -> CanonicalDeviceDetail:
+    def canonical_devices_add(self, data: JsonMapping | None = None, **fields: Any) -> CanonicalDeviceDetail:
         """Create canonical device"""
         return self._request(
             'POST',
@@ -174,18 +161,16 @@ class _GeneratedEndpoints:
         """Get canonical device details"""
         return self._request(
             'GET',
-            f'canonical-devices/{id}/',
+            f"canonical-devices/{id}/",
             expected_status=200,
             response_model=CanonicalDeviceDetail,
         )
 
-    def canonical_devices_update(
-        self, id: str, data: JsonMapping | None = None, **fields: Any
-    ) -> CanonicalDeviceDetail:
+    def canonical_devices_update(self, id: str, data: JsonMapping | None = None, **fields: Any) -> CanonicalDeviceDetail:
         """Update canonical device"""
         return self._request(
             'PATCH',
-            f'canonical-devices/{id}/',
+            f"canonical-devices/{id}/",
             json=self._serialize_body(data, **fields),
             expected_status=200,
             response_model=CanonicalDeviceDetail,
@@ -195,7 +180,7 @@ class _GeneratedEndpoints:
         """Delete canonical device"""
         return self._request(
             'DELETE',
-            f'canonical-devices/{id}/',
+            f"canonical-devices/{id}/",
             expected_status=204,
         )
 
@@ -203,7 +188,7 @@ class _GeneratedEndpoints:
         """Get device history"""
         return self._request(
             'GET',
-            f'canonical-devices/{id}/history/',
+            f"canonical-devices/{id}/history/",
             params=params,
             expected_status=200,
             response_model=PaginatedDeviceListList,
@@ -223,7 +208,7 @@ class _GeneratedEndpoints:
         """Get canonical endpoint details"""
         return self._request(
             'GET',
-            f'canonical-endpoints/{id}/',
+            f"canonical-endpoints/{id}/",
             expected_status=200,
             response_model=CanonicalEndpoint,
         )
@@ -232,7 +217,7 @@ class _GeneratedEndpoints:
         """Get endpoint history"""
         return self._request(
             'GET',
-            f'canonical-endpoints/{id}/history/',
+            f"canonical-endpoints/{id}/history/",
             params=params,
             expected_status=200,
             response_model=PaginatedEndpointListList,
@@ -252,18 +237,16 @@ class _GeneratedEndpoints:
         """Get collector details"""
         return self._request(
             'GET',
-            f'collectors/{id}/',
+            f"collectors/{id}/",
             expected_status=200,
             response_model=CollectorDetail,
         )
 
-    def collectors_update(
-        self, id: str, data: JsonMapping | None = None, **fields: Any
-    ) -> CollectorDetail:
+    def collectors_update(self, id: str, data: JsonMapping | None = None, **fields: Any) -> CollectorDetail:
         """Update collector"""
         return self._request(
             'PATCH',
-            f'collectors/{id}/',
+            f"collectors/{id}/",
             json=self._serialize_body(data, **fields),
             expected_status=200,
             response_model=CollectorDetail,
@@ -273,13 +256,11 @@ class _GeneratedEndpoints:
         """Delete collector"""
         return self._request(
             'DELETE',
-            f'collectors/{id}/',
+            f"collectors/{id}/",
             expected_status=204,
         )
 
-    def collectors_heartbeat(
-        self, data: JsonMapping | None = None, **fields: Any
-    ) -> CollectorDetail:
+    def collectors_heartbeat(self, data: JsonMapping | None = None, **fields: Any) -> CollectorDetail:
         """Send an heartbeat"""
         return self._request(
             'POST',
@@ -313,18 +294,16 @@ class _GeneratedEndpoints:
         """Get credential details"""
         return self._request(
             'GET',
-            f'credentials/{id}/',
+            f"credentials/{id}/",
             expected_status=200,
             response_model=CredentialDetail,
         )
 
-    def credentials_update(
-        self, id: str, data: JsonMapping | None = None, **fields: Any
-    ) -> CredentialDetail:
+    def credentials_update(self, id: str, data: JsonMapping | None = None, **fields: Any) -> CredentialDetail:
         """Update credential"""
         return self._request(
             'PATCH',
-            f'credentials/{id}/',
+            f"credentials/{id}/",
             json=self._serialize_body(data, **fields),
             expected_status=200,
             response_model=CredentialDetail,
@@ -334,7 +313,7 @@ class _GeneratedEndpoints:
         """Delete credential"""
         return self._request(
             'DELETE',
-            f'credentials/{id}/',
+            f"credentials/{id}/",
             expected_status=204,
         )
 
@@ -352,19 +331,17 @@ class _GeneratedEndpoints:
         """Get device details"""
         return self._request(
             'GET',
-            f'devices/{id}/',
+            f"devices/{id}/",
             params=params,
             expected_status=200,
             response_model=DeviceDetail,
         )
 
-    def devices_aggregation_member_state_reports_list(
-        self, id: str
-    ) -> list[AggregationMemberStateReport]:
+    def devices_aggregation_member_state_reports_list(self, id: str) -> list[AggregationMemberStateReport]:
         """List device aggregation member state reports"""
         return self._request(
             'GET',
-            f'devices/{id}/aggregation_member_state_reports/',
+            f"devices/{id}/aggregation_member_state_reports/",
             expected_status=200,
             response_model=list[AggregationMemberStateReport],
         )
@@ -373,7 +350,7 @@ class _GeneratedEndpoints:
         """Inspect current ARP, IPv6 ND, FDB and owned address sources"""
         return self._request(
             'GET',
-            f'devices/{id}/cache-sources/',
+            f"devices/{id}/cache-sources/",
             params=params,
             expected_status=200,
             response_model=DeviceCacheSources,
@@ -383,19 +360,17 @@ class _GeneratedEndpoints:
         """List device interfaces"""
         return self._request(
             'GET',
-            f'devices/{id}/interfaces/',
+            f"devices/{id}/interfaces/",
             params=params,
             expected_status=200,
             response_model=PaginatedInterfaceListList,
         )
 
-    def devices_ip_forwarding_sources_list(
-        self, id: str, **params: Any
-    ) -> list[IPForwardingControl]:
+    def devices_ip_forwarding_sources_list(self, id: str, **params: Any) -> list[IPForwardingControl]:
         """Inspect current native IP forwarding controls"""
         return self._request(
             'GET',
-            f'devices/{id}/ip-forwarding-sources/',
+            f"devices/{id}/ip-forwarding-sources/",
             params=params,
             expected_status=200,
             response_model=list[IPForwardingControl],
@@ -405,7 +380,7 @@ class _GeneratedEndpoints:
         """devices_ipv6_sources_get"""
         return self._request(
             'GET',
-            f'devices/{id}/ipv6-sources/',
+            f"devices/{id}/ipv6-sources/",
             params=params,
             expected_status=200,
             response_model=IPv6DeviceSources,
@@ -415,19 +390,17 @@ class _GeneratedEndpoints:
         """Inspect current native MTU sources"""
         return self._request(
             'GET',
-            f'devices/{id}/mtu-sources/',
+            f"devices/{id}/mtu-sources/",
             params=params,
             expected_status=200,
             response_model=MTUSourceInspection,
         )
 
-    def devices_multi_chassis_lag_forwarding_reports_list(
-        self, id: str
-    ) -> list[MultiChassisLAGForwardingReport]:
+    def devices_multi_chassis_lag_forwarding_reports_list(self, id: str) -> list[MultiChassisLAGForwardingReport]:
         """List device multi-chassis LAG forwarding reports"""
         return self._request(
             'GET',
-            f'devices/{id}/multi_chassis_lag_forwarding_reports/',
+            f"devices/{id}/multi_chassis_lag_forwarding_reports/",
             expected_status=200,
             response_model=list[MultiChassisLAGForwardingReport],
         )
@@ -436,7 +409,7 @@ class _GeneratedEndpoints:
         """List device routes"""
         return self._request(
             'GET',
-            f'devices/{id}/routes/',
+            f"devices/{id}/routes/",
             params=params,
             expected_status=200,
             response_model=PaginatedRouteEntryList,
@@ -476,7 +449,7 @@ class _GeneratedEndpoints:
         """Get discovery run details"""
         return self._request(
             'GET',
-            f'discoveries/{id}/',
+            f"discoveries/{id}/",
             expected_status=200,
             response_model=DiscoveryRunDetail,
         )
@@ -485,7 +458,7 @@ class _GeneratedEndpoints:
         """Cancel a discovery"""
         return self._request(
             'POST',
-            f'discoveries/{id}/cancel/',
+            f"discoveries/{id}/cancel/",
             json=self._serialize_body(data, **fields),
             expected_status=204,
         )
@@ -494,20 +467,18 @@ class _GeneratedEndpoints:
         """Get jobs"""
         return self._request(
             'GET',
-            f'discoveries/{id}/jobs/',
+            f"discoveries/{id}/jobs/",
             params=params,
             expected_status=200,
             response_model=PaginatedDiscoveryJobDetailList,
         )
 
-    def discovery_jobs_complete(
-        self, id: str, claim_token: str, data: JsonMapping | None = None, **fields: Any
-    ) -> None:
+    def discovery_jobs_complete(self, id: str, claim_token: str, data: JsonMapping | None = None, **fields: Any) -> None:
         """Close a job"""
         headers = {'X-Claim-Token': claim_token}
         return self._request(
             'POST',
-            f'discovery-jobs/{id}/complete/',
+            f"discovery-jobs/{id}/complete/",
             headers=headers,
             json=self._serialize_body(data, **fields),
             expected_status=204,
@@ -517,29 +488,25 @@ class _GeneratedEndpoints:
         """Get logs"""
         return self._request(
             'GET',
-            f'discovery-jobs/{id}/logs/',
+            f"discovery-jobs/{id}/logs/",
             params=params,
             expected_status=200,
             response_model=PaginatedRawOutputListList,
         )
 
-    def discovery_jobs_push_discovered_device(
-        self, id: str, claim_token: str, data: JsonMapping | None = None, **fields: Any
-    ) -> DiscoveryJobStatus:
+    def discovery_jobs_push_discovered_device(self, id: str, claim_token: str, data: JsonMapping | None = None, **fields: Any) -> DiscoveryJobStatus:
         """Push a discovered device"""
         headers = {'X-Claim-Token': claim_token}
         return self._request(
             'POST',
-            f'discovery-jobs/{id}/push-discovered-device/',
+            f"discovery-jobs/{id}/push-discovered-device/",
             headers=headers,
             json=self._serialize_body(data, **fields),
             expected_status=200,
             response_model=DiscoveryJobStatus,
         )
 
-    def discovery_jobs_claim(
-        self, data: JsonMapping | None = None, **fields: Any
-    ) -> DiscoveryJobClaim | None:
+    def discovery_jobs_claim(self, data: JsonMapping | None = None, **fields: Any) -> DiscoveryJobClaim | None:
         """Claim a job"""
         return self._request(
             'POST',
@@ -559,9 +526,7 @@ class _GeneratedEndpoints:
             response_model=PaginatedDiscoveryScheduleList,
         )
 
-    def discovery_schedules_add(
-        self, data: JsonMapping | None = None, **fields: Any
-    ) -> DiscoverySchedule:
+    def discovery_schedules_add(self, data: JsonMapping | None = None, **fields: Any) -> DiscoverySchedule:
         """discovery_schedules_add"""
         return self._request(
             'POST',
@@ -575,18 +540,16 @@ class _GeneratedEndpoints:
         """discovery_schedules_get"""
         return self._request(
             'GET',
-            f'discovery-schedules/{id}/',
+            f"discovery-schedules/{id}/",
             expected_status=200,
             response_model=DiscoverySchedule,
         )
 
-    def discovery_schedules_update(
-        self, id: str, data: JsonMapping | None = None, **fields: Any
-    ) -> DiscoverySchedule:
+    def discovery_schedules_update(self, id: str, data: JsonMapping | None = None, **fields: Any) -> DiscoverySchedule:
         """discovery_schedules_update"""
         return self._request(
             'PATCH',
-            f'discovery-schedules/{id}/',
+            f"discovery-schedules/{id}/",
             json=self._serialize_body(data, **fields),
             expected_status=200,
             response_model=DiscoverySchedule,
@@ -596,7 +559,7 @@ class _GeneratedEndpoints:
         """discovery_schedules_delete"""
         return self._request(
             'DELETE',
-            f'discovery-schedules/{id}/',
+            f"discovery-schedules/{id}/",
             expected_status=204,
         )
 
@@ -614,7 +577,7 @@ class _GeneratedEndpoints:
         """Get endpoint details"""
         return self._request(
             'GET',
-            f'endpoints/{id}/',
+            f"endpoints/{id}/",
             expected_status=200,
             response_model=EndpointDetail,
         )
@@ -623,7 +586,7 @@ class _GeneratedEndpoints:
         """Get endpoints by device"""
         return self._request(
             'GET',
-            f'endpoints/by-device/{device_id}/',
+            f"endpoints/by-device/{device_id}/",
             params=params,
             expected_status=200,
             response_model=PaginatedEndpointListList,
@@ -653,29 +616,25 @@ class _GeneratedEndpoints:
         """Get interface details"""
         return self._request(
             'GET',
-            f'interfaces/{id}/',
+            f"interfaces/{id}/",
             expected_status=200,
             response_model=InterfaceDetail,
         )
 
-    def interfaces_effective_l2_forwarding_reports_list(
-        self, id: str
-    ) -> list[EffectiveL2Forwarding]:
+    def interfaces_effective_l2_forwarding_reports_list(self, id: str) -> list[EffectiveL2Forwarding]:
         """Effective Layer 2 forwarding by VLAN"""
         return self._request(
             'GET',
-            f'interfaces/{id}/effective_l2_forwarding_reports/',
+            f"interfaces/{id}/effective_l2_forwarding_reports/",
             expected_status=200,
             response_model=list[EffectiveL2Forwarding],
         )
 
-    def interfaces_ip_forwarding_sources_list(
-        self, id: str, **params: Any
-    ) -> list[IPForwardingControl]:
+    def interfaces_ip_forwarding_sources_list(self, id: str, **params: Any) -> list[IPForwardingControl]:
         """Inspect current native IP forwarding controls"""
         return self._request(
             'GET',
-            f'interfaces/{id}/ip-forwarding-sources/',
+            f"interfaces/{id}/ip-forwarding-sources/",
             params=params,
             expected_status=200,
             response_model=list[IPForwardingControl],
@@ -685,30 +644,26 @@ class _GeneratedEndpoints:
         """Inspect current native MTU sources"""
         return self._request(
             'GET',
-            f'interfaces/{id}/mtu-sources/',
+            f"interfaces/{id}/mtu-sources/",
             params=params,
             expected_status=200,
             response_model=MTUSourceInspection,
         )
 
-    def interfaces_multi_chassis_lag_forwarding_reports_list(
-        self, id: str
-    ) -> list[MultiChassisLAGForwardingReport]:
+    def interfaces_multi_chassis_lag_forwarding_reports_list(self, id: str) -> list[MultiChassisLAGForwardingReport]:
         """Interface multi-chassis LAG forwarding reports"""
         return self._request(
             'GET',
-            f'interfaces/{id}/multi_chassis_lag_forwarding_reports/',
+            f"interfaces/{id}/multi_chassis_lag_forwarding_reports/",
             expected_status=200,
             response_model=list[MultiChassisLAGForwardingReport],
         )
 
-    def interfaces_vlan_forwarding_reports_list(
-        self, id: str
-    ) -> list[InterfaceVLANForwardingReport]:
+    def interfaces_vlan_forwarding_reports_list(self, id: str) -> list[InterfaceVLANForwardingReport]:
         """Interface VLAN forwarding reports"""
         return self._request(
             'GET',
-            f'interfaces/{id}/vlan_forwarding_reports/',
+            f"interfaces/{id}/vlan_forwarding_reports/",
             expected_status=200,
             response_model=list[InterfaceVLANForwardingReport],
         )
@@ -727,7 +682,7 @@ class _GeneratedEndpoints:
         """Get IP address details"""
         return self._request(
             'GET',
-            f'ip-addresses/{id}/',
+            f"ip-addresses/{id}/",
             expected_status=200,
             response_model=IPAddress,
         )
@@ -746,7 +701,7 @@ class _GeneratedEndpoints:
         """Get audit log details"""
         return self._request(
             'GET',
-            f'logs/{id}/',
+            f"logs/{id}/",
             expected_status=200,
             response_model=LogRecordDetail,
         )
@@ -765,7 +720,7 @@ class _GeneratedEndpoints:
         """Get MAC address details"""
         return self._request(
             'GET',
-            f'mac-entries/{id}/',
+            f"mac-entries/{id}/",
             expected_status=200,
             response_model=MACEntry,
         )
@@ -784,7 +739,7 @@ class _GeneratedEndpoints:
         """Get route entry details"""
         return self._request(
             'GET',
-            f'routes/{id}/',
+            f"routes/{id}/",
             expected_status=200,
             response_model=RouteEntry,
         )
@@ -823,7 +778,7 @@ class _GeneratedEndpoints:
         """Get site details"""
         return self._request(
             'GET',
-            f'sites/{id}/',
+            f"sites/{id}/",
             expected_status=200,
             response_model=SiteDetail,
         )
@@ -832,7 +787,7 @@ class _GeneratedEndpoints:
         """Update site"""
         return self._request(
             'PATCH',
-            f'sites/{id}/',
+            f"sites/{id}/",
             json=self._serialize_body(data, **fields),
             expected_status=200,
             response_model=SiteDetail,
@@ -842,7 +797,7 @@ class _GeneratedEndpoints:
         """Delete site"""
         return self._request(
             'DELETE',
-            f'sites/{id}/',
+            f"sites/{id}/",
             expected_status=204,
         )
 
@@ -850,7 +805,7 @@ class _GeneratedEndpoints:
         """Get child sites"""
         return self._request(
             'GET',
-            f'sites/{id}/child-sites/',
+            f"sites/{id}/child-sites/",
             params=params,
             expected_status=200,
             response_model=PaginatedSiteListList,
@@ -870,18 +825,16 @@ class _GeneratedEndpoints:
         """Get snapshot details"""
         return self._request(
             'GET',
-            f'snapshots/{id}/',
+            f"snapshots/{id}/",
             expected_status=200,
             response_model=SnapshotDetail,
         )
 
-    def snapshots_update(
-        self, id: str, data: JsonMapping | None = None, **fields: Any
-    ) -> SnapshotDetail:
+    def snapshots_update(self, id: str, data: JsonMapping | None = None, **fields: Any) -> SnapshotDetail:
         """Update snapshot"""
         return self._request(
             'PATCH',
-            f'snapshots/{id}/',
+            f"snapshots/{id}/",
             json=self._serialize_body(data, **fields),
             expected_status=200,
             response_model=SnapshotDetail,
@@ -891,17 +844,15 @@ class _GeneratedEndpoints:
         """Delete snapshot"""
         return self._request(
             'DELETE',
-            f'snapshots/{id}/',
+            f"snapshots/{id}/",
             expected_status=204,
         )
 
-    def snapshots_pin(
-        self, id: str, data: JsonMapping | None = None, **fields: Any
-    ) -> TenantDetail:
+    def snapshots_pin(self, id: str, data: JsonMapping | None = None, **fields: Any) -> TenantDetail:
         """Pin snapshot"""
         return self._request(
             'POST',
-            f'snapshots/{id}/pin/',
+            f"snapshots/{id}/pin/",
             json=self._serialize_body(data, **fields),
             expected_status=200,
             response_model=TenantDetail,
@@ -911,18 +862,16 @@ class _GeneratedEndpoints:
         """Get snapshot statistics"""
         return self._request(
             'GET',
-            f'snapshots/{id}/stats/',
+            f"snapshots/{id}/stats/",
             expected_status=200,
             response_model=SnapshotDetail,
         )
 
-    def snapshots_unpin(
-        self, id: str, data: JsonMapping | None = None, **fields: Any
-    ) -> TenantDetail:
+    def snapshots_unpin(self, id: str, data: JsonMapping | None = None, **fields: Any) -> TenantDetail:
         """Unpin snapshot"""
         return self._request(
             'POST',
-            f'snapshots/{id}/unpin/',
+            f"snapshots/{id}/unpin/",
             json=self._serialize_body(data, **fields),
             expected_status=200,
             response_model=TenantDetail,
@@ -961,18 +910,16 @@ class _GeneratedEndpoints:
         """Get tenant details"""
         return self._request(
             'GET',
-            f'tenants/{id}/',
+            f"tenants/{id}/",
             expected_status=200,
             response_model=TenantDetail,
         )
 
-    def tenants_update(
-        self, id: str, data: JsonMapping | None = None, **fields: Any
-    ) -> TenantDetail:
+    def tenants_update(self, id: str, data: JsonMapping | None = None, **fields: Any) -> TenantDetail:
         """Update tenant"""
         return self._request(
             'PATCH',
-            f'tenants/{id}/',
+            f"tenants/{id}/",
             json=self._serialize_body(data, **fields),
             expected_status=200,
             response_model=TenantDetail,
@@ -982,7 +929,7 @@ class _GeneratedEndpoints:
         """Delete tenant"""
         return self._request(
             'DELETE',
-            f'tenants/{id}/',
+            f"tenants/{id}/",
             expected_status=204,
         )
 
@@ -1039,7 +986,7 @@ class _GeneratedEndpoints:
         """Inspect one typed Topology finding"""
         return self._request(
             'GET',
-            f'topology/findings/{finding_id}/',
+            f"topology/findings/{finding_id}/",
             params=params,
             expected_status=200,
             response_model=TopologyFinding,
@@ -1049,19 +996,17 @@ class _GeneratedEndpoints:
         """Inspect one Topology Node"""
         return self._request(
             'GET',
-            f'topology/nodes/{node_id}/',
+            f"topology/nodes/{node_id}/",
             params=params,
             expected_status=200,
             response_model=TopologyNodeDetail,
         )
 
-    def topology_nodes_effective_mtu_get(
-        self, node_id: str, **params: Any
-    ) -> EffectiveMTUInspection:
+    def topology_nodes_effective_mtu_get(self, node_id: str, **params: Any) -> EffectiveMTUInspection:
         """Inspect scoped Effective MTU in the active Topology Projection"""
         return self._request(
             'GET',
-            f'topology/nodes/{node_id}/effective-mtu/',
+            f"topology/nodes/{node_id}/effective-mtu/",
             params=params,
             expected_status=200,
             response_model=EffectiveMTUInspection,
@@ -1071,7 +1016,7 @@ class _GeneratedEndpoints:
         """Inspect winning native GLBP sources for a Device"""
         return self._request(
             'GET',
-            f'topology/nodes/{node_id}/glbp-sources/',
+            f"topology/nodes/{node_id}/glbp-sources/",
             params=params,
             expected_status=200,
             response_model=list[GLBPGroup],
@@ -1081,43 +1026,37 @@ class _GeneratedEndpoints:
         """Inspect winning native HSRP sources for a Device"""
         return self._request(
             'GET',
-            f'topology/nodes/{node_id}/hsrp-sources/',
+            f"topology/nodes/{node_id}/hsrp-sources/",
             params=params,
             expected_status=200,
             response_model=list[HSRPGroup],
         )
 
-    def topology_nodes_ip_forwarding_get(
-        self, node_id: str, **params: Any
-    ) -> IPForwardingInspection:
+    def topology_nodes_ip_forwarding_get(self, node_id: str, **params: Any) -> IPForwardingInspection:
         """Inspect IP Forwarding Enablement in the active Topology Projection"""
         return self._request(
             'GET',
-            f'topology/nodes/{node_id}/ip-forwarding/',
+            f"topology/nodes/{node_id}/ip-forwarding/",
             params=params,
             expected_status=200,
             response_model=IPForwardingInspection,
         )
 
-    def topology_nodes_l2_paths_get(
-        self, node_id: str, **params: Any
-    ) -> BroadcastDomainPathInspection:
+    def topology_nodes_l2_paths_get(self, node_id: str, **params: Any) -> BroadcastDomainPathInspection:
         """Inspect supported Broadcast Domain crossings"""
         return self._request(
             'GET',
-            f'topology/nodes/{node_id}/l2-paths/',
+            f"topology/nodes/{node_id}/l2-paths/",
             params=params,
             expected_status=200,
             response_model=BroadcastDomainPathInspection,
         )
 
-    def topology_nodes_subnet_sources_get(
-        self, node_id: str, **params: Any
-    ) -> SubnetSourceInspection:
+    def topology_nodes_subnet_sources_get(self, node_id: str, **params: Any) -> SubnetSourceInspection:
         """Inspect Subnet source addresses and Interface state reports"""
         return self._request(
             'GET',
-            f'topology/nodes/{node_id}/subnet-sources/',
+            f"topology/nodes/{node_id}/subnet-sources/",
             params=params,
             expected_status=200,
             response_model=SubnetSourceInspection,
@@ -1127,19 +1066,17 @@ class _GeneratedEndpoints:
         """Inspect winning native VRRP sources for a Device"""
         return self._request(
             'GET',
-            f'topology/nodes/{node_id}/vrrp-sources/',
+            f"topology/nodes/{node_id}/vrrp-sources/",
             params=params,
             expected_status=200,
             response_model=list[VRRPGroup],
         )
 
-    def topology_relationships_get(
-        self, relationship_id: str, **params: Any
-    ) -> TopologyRelationshipDetail:
+    def topology_relationships_get(self, relationship_id: str, **params: Any) -> TopologyRelationshipDetail:
         """Inspect one Topology Relationship"""
         return self._request(
             'GET',
-            f'topology/relationships/{relationship_id}/',
+            f"topology/relationships/{relationship_id}/",
             params=params,
             expected_status=200,
             response_model=TopologyRelationshipDetail,
@@ -1169,7 +1106,7 @@ class _GeneratedEndpoints:
         """Get user details"""
         return self._request(
             'GET',
-            f'users/{id}/',
+            f"users/{id}/",
             expected_status=200,
             response_model=UserDetail,
         )
@@ -1178,7 +1115,7 @@ class _GeneratedEndpoints:
         """Update user"""
         return self._request(
             'PATCH',
-            f'users/{id}/',
+            f"users/{id}/",
             json=self._serialize_body(data, **fields),
             expected_status=200,
             response_model=UserDetail,
@@ -1188,7 +1125,7 @@ class _GeneratedEndpoints:
         """Delete tenant"""
         return self._request(
             'DELETE',
-            f'users/{id}/',
+            f"users/{id}/",
             expected_status=204,
         )
 
@@ -1225,7 +1162,7 @@ class _GeneratedEndpoints:
         """Get VLAN details"""
         return self._request(
             'GET',
-            f'vlans/{id}/',
+            f"vlans/{id}/",
             expected_status=200,
             response_model=VLAN,
         )
@@ -1244,7 +1181,7 @@ class _GeneratedEndpoints:
         """Get VRF details"""
         return self._request(
             'GET',
-            f'vrfs/{id}/',
+            f"vrfs/{id}/",
             expected_status=200,
             response_model=VRFDetail,
         )
@@ -1253,7 +1190,7 @@ class _GeneratedEndpoints:
         """Inspect current native IP forwarding controls"""
         return self._request(
             'GET',
-            f'vrfs/{id}/ip-forwarding-sources/',
+            f"vrfs/{id}/ip-forwarding-sources/",
             params=params,
             expected_status=200,
             response_model=list[IPForwardingControl],

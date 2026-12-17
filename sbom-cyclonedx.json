@@ -299,7 +299,7 @@
       "version": "2.18.1"
     },
     {
-      "bom-ref": "idna==3.21",
+      "bom-ref": "idna==3.22",
       "description": "Internationalized Domain Names in Applications (IDNA)",
       "externalReferences": [
         {
@@ -327,9 +327,9 @@
         }
       ],
       "name": "idna",
-      "purl": "pkg:pypi/idna@3.21",
+      "purl": "pkg:pypi/idna@3.22",
       "type": "library",
-      "version": "3.21"
+      "version": "3.22"
     },
     {
       "bom-ref": "iniconfig==2.3.1",
@@ -355,7 +355,7 @@
       "version": "2.3.1"
     },
     {
-      "bom-ref": "netdoc-sdk==0.7.4",
+      "bom-ref": "netdoc-sdk==0.7.7",
       "description": "Network Documentation Platform - SDK",
       "externalReferences": [
         {
@@ -394,7 +394,7 @@
       ],
       "name": "netdoc-sdk",
       "type": "library",
-      "version": "0.7.4"
+      "version": "0.7.7"
     },
     {
       "bom-ref": "packaging==26.4",
@@ -767,7 +767,7 @@
     },
     {
       "dependsOn": [
-        "idna==3.21",
+        "idna==3.22",
         "typing_extensions==4.16.0"
       ],
       "ref": "anyio==4.16.0"
@@ -779,7 +779,7 @@
       "dependsOn": [
         "httpcore2==2.18.1",
         "httpx2==2.18.1",
-        "idna==3.21",
+        "idna==3.22",
         "pytest==9.2.0"
       ],
       "ref": "dnspython==2.9.2"
@@ -787,7 +787,7 @@
     {
       "dependsOn": [
         "dnspython==2.9.2",
-        "idna==3.21"
+        "idna==3.22"
       ],
       "ref": "email-validator==2.4.0"
     },
@@ -807,7 +807,7 @@
         "Pygments==2.21.0",
         "anyio==4.16.0",
         "httpcore2==2.18.1",
-        "idna==3.21",
+        "idna==3.22",
         "truststore==0.10.5",
         "typing_extensions==4.16.0"
       ],
@@ -817,7 +817,7 @@
       "dependsOn": [
         "pytest==9.2.0"
       ],
-      "ref": "idna==3.21"
+      "ref": "idna==3.22"
     },
     {
       "ref": "iniconfig==2.3.1"
@@ -830,7 +830,7 @@
         "pydantic==2.14.4",
         "pytest==9.2.0"
       ],
-      "ref": "netdoc-sdk==0.7.4"
+      "ref": "netdoc-sdk==0.7.7"
     },
     {
       "ref": "packaging==26.4"
@@ -880,7 +880,7 @@
     }
   ],
   "metadata": {
-    "timestamp": "2026-12-09T09:42:54.675557+00:00",
+    "timestamp": "2026-12-17T13:13:46.424836+00:00",
     "tools": {
       "components": [
         {
@@ -984,7 +984,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:b1e165ed-99f8-4761-8ae7-429026db95d7",
+  "serialNumber": "urn:uuid:af019ae3-6c32-4de0-a58a-2a55e8fd273c",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
