@@ -68,7 +68,6 @@ responses = "^0.26.0"
 respx2 = "^2.0.0"
 
 # Testing (integration tests)
-djangorestframework = ">=3.14,<4.0"
 netdoc = {path = "../netdoc", develop = true}
 psycopg = {extras = ["binary", "pool"], version = "^3.3.4"}
 pytest-django = "^4.12.0"
