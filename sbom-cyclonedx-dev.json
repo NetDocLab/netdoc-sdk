@@ -5629,82 +5629,6 @@
       "version": "2.2.1"
     },
     {
-      "bom-ref": "factory-boy@3.3.3",
-      "description": "A versatile test fixtures replacement based on thoughtbot's factory_bot for Ruby.",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "1c39e3289f7e667c4285433f305f8d506efc2fe9c73aaea4151ebd5cdea394fc"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/factory-boy/#factory_boy-3.3.3-py2.py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "866862d226128dfac7f2b4160287e899daf54f2612778327dd03d0e2cb1e3d03"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/factory-boy/#factory_boy-3.3.3.tar.gz"
-        }
-      ],
-      "name": "factory-boy",
-      "properties": [
-        {
-          "name": "cdx:poetry:group",
-          "value": "dev"
-        }
-      ],
-      "purl": "pkg:pypi/factory-boy@3.3.3",
-      "type": "library",
-      "version": "3.3.3"
-    },
-    {
-      "bom-ref": "faker@40.15.0",
-      "description": "Faker is a Python package that generates fake data for you.",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "71ab3c3370da9d2205ab74ffb0fd51273063ad562b3a3bb69d0026a20923e318"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/faker/#faker-40.15.0-py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "20f3a6ec8c266b74d4c554e34118b21c3c2056c0b4a519d15c8decb3a4e6e795"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/faker/#faker-40.15.0.tar.gz"
-        }
-      ],
-      "name": "faker",
-      "properties": [
-        {
-          "name": "cdx:poetry:group",
-          "value": "dev"
-        }
-      ],
-      "purl": "pkg:pypi/faker@40.15.0",
-      "type": "library",
-      "version": "40.15.0"
-    },
-    {
       "bom-ref": "filelock@4.7.0",
       "description": "A platform independent file lock.",
       "externalReferences": [
@@ -6055,44 +5979,6 @@
       "purl": "pkg:pypi/httpx2-jsfetch@1.0",
       "type": "library",
       "version": "1.0"
-    },
-    {
-      "bom-ref": "hypothesis@6.152.4",
-      "description": "The property-based testing library for Python",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "e730fd93c7578182efadc7f90b3c5437ee4d55edf738930eb5043c81ac1d97e8"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/hypothesis/#hypothesis-6.152.4-py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "31c8f9ce619716f543e2710b489b1633c833586641d9e6c94cee03f109a5afc4"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/hypothesis/#hypothesis-6.152.4.tar.gz"
-        }
-      ],
-      "name": "hypothesis",
-      "properties": [
-        {
-          "name": "cdx:poetry:group",
-          "value": "dev"
-        }
-      ],
-      "purl": "pkg:pypi/hypothesis@6.152.4",
-      "type": "library",
-      "version": "6.152.4"
     },
     {
       "bom-ref": "identify@2.6.19",
@@ -15747,44 +15633,6 @@
       "version": "2.33.1"
     },
     {
-      "bom-ref": "responses@0.26.0",
-      "description": "A utility library for mocking out the `requests` Python library.",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "03ec4409088cd5c66b71ecbbbd27fe2c58ddfad801c66203457b3e6a04868c37"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/responses/#responses-0.26.0-py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "c7f6923e6343ef3682816ba421c006626777893cb0d5e1434f674b649bac9eb4"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/responses/#responses-0.26.0.tar.gz"
-        }
-      ],
-      "name": "responses",
-      "properties": [
-        {
-          "name": "cdx:poetry:group",
-          "value": "dev"
-        }
-      ],
-      "purl": "pkg:pypi/responses@0.26.0",
-      "type": "library",
-      "version": "0.26.0"
-    },
-    {
       "bom-ref": "respx2@2.0.0",
       "description": "A utility for mocking out the Python HTTPX2 and HTTP Core libraries.",
       "externalReferences": [
@@ -18578,18 +18426,6 @@
       "ref": "executing@2.2.1"
     },
     {
-      "dependsOn": [
-        "faker@40.15.0"
-      ],
-      "ref": "factory-boy@3.3.3"
-    },
-    {
-      "dependsOn": [
-        "tzdata@2026.2"
-      ],
-      "ref": "faker@40.15.0"
-    },
-    {
       "ref": "filelock@4.7.0"
     },
     {
@@ -18646,12 +18482,6 @@
         "idna@3.20"
       ],
       "ref": "httpx@0.29.0"
-    },
-    {
-      "dependsOn": [
-        "sortedcontainers@2.4.0"
-      ],
-      "ref": "hypothesis@6.152.4"
     },
     {
       "ref": "identify@2.6.19"
@@ -18874,9 +18704,6 @@
       "dependsOn": [
         "cyclonedx-bom@7.3.0",
         "datamodel-code-generator@0.81.0",
-        "factory-boy@3.3.3",
-        "faker@40.15.0",
-        "hypothesis@6.152.4",
         "ipython@9.13.0",
         "jinja2@3.1.6",
         "mkdocs-material@9.7.7",
@@ -18893,7 +18720,6 @@
         "pytest-env@1.6.0",
         "pytest@9.2.0",
         "pyyaml@6.0.3",
-        "responses@0.26.0",
         "respx2@2.0.0",
         "ruff@0.15.12",
         "watchdog@6.0.0"
@@ -19131,14 +18957,6 @@
     },
     {
       "dependsOn": [
-        "pyyaml@6.0.3",
-        "requests@2.33.1",
-        "urllib3@2.8.0"
-      ],
-      "ref": "responses@0.26.0"
-    },
-    {
-      "dependsOn": [
         "httpcore2@2.18.1",
         "httpx2@2.18.1"
       ],
@@ -19253,7 +19071,7 @@
       "name": "netdoc-sdk",
       "type": "application"
     },
-    "timestamp": "2026-12-26T11:02:41.639264+00:00",
+    "timestamp": "2026-12-26T11:03:45.224318+00:00",
     "tools": {
       "components": [
         {
@@ -19357,7 +19175,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:5734d929-9db5-4e61-90ce-fbc51187e8e1",
+  "serialNumber": "urn:uuid:eaf31fc2-d6c8-414f-8a4a-05383bb0d6e1",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
