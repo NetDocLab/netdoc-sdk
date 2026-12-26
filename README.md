@@ -61,6 +61,10 @@ Request bodies can be passed as keyword arguments, as a mapping or as a model fr
 `netdoc_sdk.models._generated_models`. Fields set to `None` are not sent, so a field
 cannot be cleared this way.
 
+Passwords and secrets in request models are `SecretStr`: they are masked in `repr()`
+and `model_dump()`, and sent in clear to the backend. Read them with
+`get_secret_value()`. Tokens stay plain strings, hidden from `repr()`.
+
 ## Pagination
 
 List methods return **one page** (`count`, `next`, `previous`, `results`). To read

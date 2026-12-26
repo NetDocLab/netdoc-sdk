@@ -5,11 +5,25 @@ import os
 from enum import Enum
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    SecretStr,
+    SerializationInfo,
+    SerializerFunctionWrapHandler,
+    field_serializer,
+    model_validator,
+)
 
 _STRICT_EXTRA = os.getenv('SDK_STRICT', '').lower() in ('1', 'true', 'yes', 'on')
 
 logger = logging.getLogger('netdoc_sdk')
+
+# Serialization context that reveals SecretStr values, used only for request bodies
+SEND_CONTEXT = 'send'
+
+# Fields the SDK and its users read as plain strings, but that repr() must not show
+_HIDDEN_IN_REPR = ('token', 'claim_token')
 
 
 class Severity(Enum):
@@ -37,3 +51,14 @@ class APIModel(BaseModel):
                         cls.__name__,
                     )
         return values
+
+    @field_serializer('*', mode='wrap', when_used='json')
+    def _reveal_secrets(
+        self, value: Any, handler: SerializerFunctionWrapHandler, info: SerializationInfo
+    ) -> Any:
+        if isinstance(value, SecretStr) and info.context == SEND_CONTEXT:
+            return value.get_secret_value()
+        return handler(value)
+
+    def __repr_args__(self) -> list[tuple[str | None, Any]]:
+        return [(k, v) for k, v in super().__repr_args__() if k not in _HIDDEN_IN_REPR]
