@@ -1,6 +1,6 @@
-site_name: NetDoc Collector
-site_description: "NetDoc Collector — network discovery collector for NetDoc"
-repo_url: https://github.com/NetDocLab/netdoc-collector
+site_name: NetDoc SDK
+site_description: "NetDoc SDK - Python client for the NetDoc API"
+repo_url: https://github.com/NetDocLab/netdoc-sdk
 site_dir: site
 docs_dir: docs
 theme:
@@ -9,14 +9,6 @@ theme:
     - navigation.instant
 plugins:
   - search
-  - mkdocstrings:
-      handlers:
-        python:
-          setup_commands:
-            - pip install -e .
-          rendering:
-            show_source: true
-  - autorefs
 markdown_extensions:
   - admonition
   - codehilite
