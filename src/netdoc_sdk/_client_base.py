@@ -145,8 +145,8 @@ class _NetDocClientBase(_GeneratedEndpoints):
             logger.warning('Retry-After header missing; using %.1fs', default)
             return default
         try:
-            return float(value)
-        except (ValueError, TypeError):
+            return max(float(value), 0.0)
+        except ValueError:
             logger.warning('Retry-After value %r is invalid; using %.1fs', value, default)
             return default
 
