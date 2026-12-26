@@ -10,6 +10,9 @@ _STRICT_EXTRA = os.getenv('SDK_STRICT', '').lower() in ('1', 'true', 'yes', 'on'
 
 logger = logging.getLogger('netdoc_sdk')
 
+# Fields the SDK and its users read as plain strings, but that repr() must not show
+_HIDDEN_IN_REPR = ('token', 'claim_token')
+
 
 class APIModel(BaseModel):
     """Base model that tolerates additional API fields and logs them."""
@@ -29,3 +32,6 @@ class APIModel(BaseModel):
                         cls.__name__,
                     )
         return values
+
+    def __repr_args__(self) -> list[tuple[str | None, Any]]:
+        return [(k, v) for k, v in super().__repr_args__() if k not in _HIDDEN_IN_REPR]
