@@ -205,7 +205,7 @@ class _NetDocClientBase(_GeneratedEndpoints):
         if response_model and not response.content:
             req = response.request
             raise ValidationError(
-                f'Expected {response_model.__name__} but got nothing',
+                f'Expected {response_model} but got nothing',
                 errors='',
                 detail=f'{req.method} {req.url}',
                 body='',
