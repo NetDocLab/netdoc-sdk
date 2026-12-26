@@ -94,7 +94,7 @@ mkdocstrings = {version = ">=0.24", extras = ["python"]}
 # B101: assert used — expected in tests (already excluded above, belt-and-suspenders)
 # B404: import subprocess — common and not inherently unsafe in an SDK
 # B603: subprocess without shell=True — safe, explicit args list
-skip = ["B101", "B404", "B603"]
+skips = ["B101", "B404", "B603"]
 
 # Minimum severity and confidence to report (LOW / MEDIUM / HIGH)
 # MEDIUM/MEDIUM avoids noise from low-confidence findings
