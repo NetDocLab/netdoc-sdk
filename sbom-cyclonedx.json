@@ -1,49 +1,6 @@
 {
   "components": [
     {
-      "bom-ref": "Pygments==2.21.0",
-      "description": "Pygments is a syntax highlighting package written in Python.",
-      "externalReferences": [
-        {
-          "comment": "from packaging metadata Project-URL: Documentation",
-          "type": "documentation",
-          "url": "https://pygments.org/docs"
-        },
-        {
-          "comment": "from packaging metadata Project-URL: Bug Tracker",
-          "type": "issue-tracker",
-          "url": "https://github.com/pygments/pygments/issues"
-        },
-        {
-          "comment": "from packaging metadata Project-URL: Source",
-          "type": "other",
-          "url": "https://github.com/pygments/pygments"
-        },
-        {
-          "comment": "from packaging metadata Project-URL: Changelog",
-          "type": "release-notes",
-          "url": "https://github.com/pygments/pygments/blob/master/CHANGES"
-        },
-        {
-          "comment": "from packaging metadata Project-URL: Homepage",
-          "type": "website",
-          "url": "https://pygments.org"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "acknowledgement": "declared",
-            "id": "BSD-2-Clause"
-          }
-        }
-      ],
-      "name": "Pygments",
-      "purl": "pkg:pypi/pygments@2.21.0",
-      "type": "library",
-      "version": "2.21.0"
-    },
-    {
       "bom-ref": "annotated-types==0.8.0",
       "description": "Reusable constraint types to use with typing.Annotated",
       "externalReferences": [
@@ -113,40 +70,6 @@
       "purl": "pkg:pypi/anyio@4.16.0",
       "type": "library",
       "version": "4.16.0"
-    },
-    {
-      "bom-ref": "certifi==2026.11.20",
-      "description": "Python package for providing Mozilla's CA Bundle.",
-      "externalReferences": [
-        {
-          "comment": "from packaging metadata Project-URL: Source",
-          "type": "other",
-          "url": "https://github.com/certifi/python-certifi"
-        },
-        {
-          "comment": "from packaging metadata: Home-page",
-          "type": "website",
-          "url": "https://github.com/certifi/python-certifi"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "acknowledgement": "declared",
-            "id": "MPL-2.0"
-          }
-        },
-        {
-          "license": {
-            "acknowledgement": "declared",
-            "name": "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
-          }
-        }
-      ],
-      "name": "certifi",
-      "purl": "pkg:pypi/certifi@2026.11.20",
-      "type": "library",
-      "version": "2026.11.20"
     },
     {
       "bom-ref": "dnspython==2.9.2",
@@ -233,7 +156,7 @@
       "version": "0.16.0"
     },
     {
-      "bom-ref": "httpcore2==2.18.1",
+      "bom-ref": "httpcore2==2.18.2",
       "description": "A minimal low-level HTTP client.",
       "externalReferences": [
         {
@@ -261,12 +184,12 @@
         }
       ],
       "name": "httpcore2",
-      "purl": "pkg:pypi/httpcore2@2.18.1",
+      "purl": "pkg:pypi/httpcore2@2.18.2",
       "type": "library",
-      "version": "2.18.1"
+      "version": "2.18.2"
     },
     {
-      "bom-ref": "httpx2==2.18.1",
+      "bom-ref": "httpx2==2.18.2",
       "description": "The next generation HTTP client.",
       "externalReferences": [
         {
@@ -294,9 +217,9 @@
         }
       ],
       "name": "httpx2",
-      "purl": "pkg:pypi/httpx2@2.18.1",
+      "purl": "pkg:pypi/httpx2@2.18.2",
       "type": "library",
-      "version": "2.18.1"
+      "version": "2.18.2"
     },
     {
       "bom-ref": "idna==3.22",
@@ -332,36 +255,13 @@
       "version": "3.22"
     },
     {
-      "bom-ref": "iniconfig==2.3.1",
-      "description": "brain-dead simple config-ini parsing",
-      "externalReferences": [
-        {
-          "comment": "from packaging metadata Project-URL: Homepage",
-          "type": "website",
-          "url": "https://github.com/pytest-dev/iniconfig"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "acknowledgement": "declared",
-            "id": "MIT"
-          }
-        }
-      ],
-      "name": "iniconfig",
-      "purl": "pkg:pypi/iniconfig@2.3.1",
-      "type": "library",
-      "version": "2.3.1"
-    },
-    {
-      "bom-ref": "netdoc-sdk==0.7.7",
+      "bom-ref": "netdoc-sdk==0.8.2",
       "description": "Network Documentation Platform - SDK",
       "externalReferences": [
         {
           "comment": "PackageSource: Local",
           "type": "distribution",
-          "url": "file:///src/netdoc-sdk"
+          "url": "file:///home/claude/netdoc-sdk"
         },
         {
           "comment": "from packaging metadata Project-URL: documentation",
@@ -394,36 +294,10 @@
       ],
       "name": "netdoc-sdk",
       "type": "library",
-      "version": "0.7.7"
+      "version": "0.8.2"
     },
     {
-      "bom-ref": "packaging==26.4",
-      "description": "Core utilities for Python packages",
-      "externalReferences": [
-        {
-          "comment": "from packaging metadata Project-URL: Documentation",
-          "type": "documentation",
-          "url": "https://packaging.pypa.io/"
-        },
-        {
-          "comment": "from packaging metadata Project-URL: Source",
-          "type": "other",
-          "url": "https://github.com/pypa/packaging"
-        }
-      ],
-      "licenses": [
-        {
-          "acknowledgement": "declared",
-          "expression": "Apache-2.0 OR BSD-2-Clause"
-        }
-      ],
-      "name": "packaging",
-      "purl": "pkg:pypi/packaging@26.4",
-      "type": "library",
-      "version": "26.4"
-    },
-    {
-      "bom-ref": "pip==25.0.1",
+      "bom-ref": "pip==24.0",
       "description": "The PyPA recommended tool for installing Python packages.",
       "externalReferences": [
         {
@@ -456,57 +330,9 @@
         }
       ],
       "name": "pip",
-      "purl": "pkg:pypi/pip@25.0.1",
+      "purl": "pkg:pypi/pip@24.0",
       "type": "library",
-      "version": "25.0.1"
-    },
-    {
-      "bom-ref": "pluggy==1.7.0",
-      "description": "plugin and hook calling mechanisms for python",
-      "externalReferences": [
-        {
-          "comment": "from packaging metadata Project-URL: Documentation",
-          "type": "documentation",
-          "url": "https://pluggy.readthedocs.io/"
-        },
-        {
-          "comment": "from packaging metadata Project-URL: Issues",
-          "type": "issue-tracker",
-          "url": "https://github.com/pytest-dev/pluggy/issues"
-        },
-        {
-          "comment": "from packaging metadata Project-URL: Funding",
-          "type": "other",
-          "url": "https://tidelift.com/subscription/pkg/pypi-pluggy"
-        },
-        {
-          "comment": "from packaging metadata Project-URL: Changelog",
-          "type": "release-notes",
-          "url": "https://pluggy.readthedocs.io/en/latest/changelog.html"
-        },
-        {
-          "comment": "from packaging metadata Project-URL: Repository",
-          "type": "vcs",
-          "url": "https://github.com/pytest-dev/pluggy"
-        },
-        {
-          "comment": "from packaging metadata Project-URL: Homepage",
-          "type": "website",
-          "url": "https://github.com/pytest-dev/pluggy"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "acknowledgement": "declared",
-            "id": "MIT"
-          }
-        }
-      ],
-      "name": "pluggy",
-      "purl": "pkg:pypi/pluggy@1.7.0",
-      "type": "library",
-      "version": "1.7.0"
+      "version": "24.0"
     },
     {
       "bom-ref": "pydantic==2.14.4",
@@ -594,54 +420,6 @@
       "purl": "pkg:pypi/pydantic-core@2.50.5",
       "type": "library",
       "version": "2.50.5"
-    },
-    {
-      "bom-ref": "pytest==9.2.0",
-      "description": "pytest: simple powerful testing with Python",
-      "externalReferences": [
-        {
-          "comment": "from packaging metadata Project-URL: Tracker",
-          "type": "issue-tracker",
-          "url": "https://github.com/pytest-dev/pytest/issues"
-        },
-        {
-          "comment": "from packaging metadata Project-URL: Contact",
-          "type": "other",
-          "url": "https://docs.pytest.org/en/stable/contact.html"
-        },
-        {
-          "comment": "from packaging metadata Project-URL: Funding",
-          "type": "other",
-          "url": "https://docs.pytest.org/en/stable/sponsor.html"
-        },
-        {
-          "comment": "from packaging metadata Project-URL: Source",
-          "type": "other",
-          "url": "https://github.com/pytest-dev/pytest"
-        },
-        {
-          "comment": "from packaging metadata Project-URL: Changelog",
-          "type": "release-notes",
-          "url": "https://docs.pytest.org/en/stable/changelog.html"
-        },
-        {
-          "comment": "from packaging metadata Project-URL: Homepage",
-          "type": "website",
-          "url": "https://docs.pytest.org/en/latest/"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "acknowledgement": "declared",
-            "id": "MIT"
-          }
-        }
-      ],
-      "name": "pytest",
-      "purl": "pkg:pypi/pytest@9.2.0",
-      "type": "library",
-      "version": "9.2.0"
     },
     {
       "bom-ref": "truststore==0.10.5",
@@ -760,9 +538,6 @@
   ],
   "dependencies": [
     {
-      "ref": "Pygments==2.21.0"
-    },
-    {
       "ref": "annotated-types==0.8.0"
     },
     {
@@ -773,14 +548,10 @@
       "ref": "anyio==4.16.0"
     },
     {
-      "ref": "certifi==2026.11.20"
-    },
-    {
       "dependsOn": [
-        "httpcore2==2.18.1",
-        "httpx2==2.18.1",
-        "idna==3.22",
-        "pytest==9.2.0"
+        "httpcore2==2.18.2",
+        "httpx2==2.18.2",
+        "idna==3.22"
       ],
       "ref": "dnspython==2.9.2"
     },
@@ -800,46 +571,31 @@
         "h11==0.16.0",
         "truststore==0.10.5"
       ],
-      "ref": "httpcore2==2.18.1"
+      "ref": "httpcore2==2.18.2"
     },
     {
       "dependsOn": [
-        "Pygments==2.21.0",
         "anyio==4.16.0",
-        "httpcore2==2.18.1",
+        "httpcore2==2.18.2",
         "idna==3.22",
         "truststore==0.10.5",
         "typing_extensions==4.16.0"
       ],
-      "ref": "httpx2==2.18.1"
+      "ref": "httpx2==2.18.2"
     },
     {
-      "dependsOn": [
-        "pytest==9.2.0"
-      ],
       "ref": "idna==3.22"
     },
     {
-      "ref": "iniconfig==2.3.1"
-    },
-    {
       "dependsOn": [
-        "certifi==2026.11.20",
         "dnspython==2.9.2",
-        "httpx2==2.18.1",
-        "pydantic==2.14.4",
-        "pytest==9.2.0"
+        "httpx2==2.18.2",
+        "pydantic==2.14.4"
       ],
-      "ref": "netdoc-sdk==0.7.7"
+      "ref": "netdoc-sdk==0.8.2"
     },
     {
-      "ref": "packaging==26.4"
-    },
-    {
-      "ref": "pip==25.0.1"
-    },
-    {
-      "ref": "pluggy==1.7.0"
+      "ref": "pip==24.0"
     },
     {
       "dependsOn": [
@@ -858,15 +614,6 @@
       "ref": "pydantic_core==2.50.5"
     },
     {
-      "dependsOn": [
-        "Pygments==2.21.0",
-        "iniconfig==2.3.1",
-        "packaging==26.4",
-        "pluggy==1.7.0"
-      ],
-      "ref": "pytest==9.2.0"
-    },
-    {
       "ref": "truststore==0.10.5"
     },
     {
@@ -880,7 +627,7 @@
     }
   ],
   "metadata": {
-    "timestamp": "2026-12-17T15:19:11.647983+00:00",
+    "timestamp": "2026-12-26T11:02:37.717248+00:00",
     "tools": {
       "components": [
         {
@@ -984,7 +731,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:d4960bd0-7e12-4e53-a956-93f73e37e9d0",
+  "serialNumber": "urn:uuid:24c8c6a9-8a42-48f8-ab37-2bd29277989c",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
