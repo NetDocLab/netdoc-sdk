@@ -53,7 +53,7 @@ class NetDocClient(_NetDocClientBase):
             self._client = None
 
     async def __aenter__(self) -> NetDocClient:
-        self._client = self._make_client()
+        _ = self.client  # reuse the connection pool if it is already open
         return self
 
     async def __aexit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:
@@ -98,10 +98,10 @@ class NetDocClient(_NetDocClientBase):
                     json=json,
                     params=self._clean_params(params),
                 )
-            except (httpx.ConnectError, httpx.NetworkError) as exc:
-                raise ConnectionError(f'Failed to connect: {exc}') from exc
             except httpx.TimeoutException as exc:
                 raise ConnectionError(f'Request timed out: {exc}') from exc
+            except httpx.TransportError as exc:
+                raise ConnectionError(f'Failed to connect: {exc}') from exc
 
             if self._is_ok(response.status_code, expected):
                 break
@@ -160,7 +160,7 @@ class NetDocSyncClient(_NetDocClientBase):
             self._client = None
 
     def __enter__(self) -> NetDocSyncClient:
-        self._client = self._make_client()
+        _ = self.client  # reuse the connection pool if it is already open
         return self
 
     def __exit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:
@@ -205,10 +205,10 @@ class NetDocSyncClient(_NetDocClientBase):
                     json=json,
                     params=self._clean_params(params),
                 )
-            except (httpx.ConnectError, httpx.NetworkError) as exc:
-                raise ConnectionError(f'Failed to connect: {exc}') from exc
             except httpx.TimeoutException as exc:
                 raise ConnectionError(f'Request timed out: {exc}') from exc
+            except httpx.TransportError as exc:
+                raise ConnectionError(f'Failed to connect: {exc}') from exc
 
             if self._is_ok(response.status_code, expected):
                 break

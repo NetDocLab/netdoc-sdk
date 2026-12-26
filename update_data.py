@@ -2,7 +2,9 @@
 """Generate Pydantic models and endpoint methods from the NetDoc OpenAPI spec.
 
 Usage:
-    python scripts/generate.py
+    python update_data.py
+
+The spec is read from the backend checkout expected next to this repository.
 
 Both output files are generated artifacts — do not edit them manually.
 """
@@ -10,12 +12,12 @@ Both output files are generated artifacts — do not edit them manually.
 from __future__ import annotations
 
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 import yaml
 from datamodel_code_generator import DataModelType, InputFileType, generate
-from datamodel_code_generator.format import Formatter
 
 REPO_ROOT = Path(__file__).parent
 OPENAPI_PATH = REPO_ROOT / '../netdoc/docs/api/openapi.yaml'
@@ -24,7 +26,7 @@ ENDPOINTS_OUTPUT = REPO_ROOT / 'src/netdoc_sdk/_generated_endpoints.py'
 
 GENERATED_HEADER = """\
 # GENERATED FILE - do not edit manually.
-# Run: python scripts/generate.py
+# Run: python update_data.py
 """
 
 # Explicit full overrides — applied after any suffix/prefix normalization.
@@ -72,21 +74,11 @@ def _normalize_operation_id(operation_id: str) -> str:
         canonical_devices_destroy       → canonical_devices_delete
         canonical_devices_list          → canonical_devices_list  (unchanged)
     """
-    result = operation_id
-
-    # Step 1 — CRUD suffix remapping
     for openapi_suffix, sdk_suffix in _OPERATION_SUFFIX_MAP.items():
-        # Match suffix at end of string, preceded by underscore
-        if operation_id == openapi_suffix:
-            result = sdk_suffix
-        if operation_id.endswith(f'_{openapi_suffix}'):
-            result = operation_id[: -len(openapi_suffix)] + sdk_suffix
+        if operation_id == openapi_suffix or operation_id.endswith(f'_{openapi_suffix}'):
+            operation_id = operation_id.removesuffix(openapi_suffix) + sdk_suffix
 
-    # Step 2 — explicit override
-    if result in _OPERATION_ID_OVERRIDES:
-        result = _OPERATION_ID_OVERRIDES[result]
-
-    return result
+    return _OPERATION_ID_OVERRIDES.get(operation_id, operation_id)
 
 
 # ---------------------------------------------------------------------------
@@ -106,7 +98,8 @@ def generate_models() -> None:
         field_constraints=True,
         use_union_operator=True,
         snake_case_field=True,
-        formatters=[Formatter.ISORT, Formatter.RUFF_FORMAT],
+        disable_timestamp=True,
+        formatters=[],  # formatted by format_outputs()
     )
     # Prepend the "do not edit" header
     original = MODELS_OUTPUT.read_text()
@@ -235,9 +228,6 @@ def generate_endpoints() -> None:
     """Walk the OpenAPI paths and emit a mixin class with one method per operation."""
     spec = yaml.safe_load(OPENAPI_PATH.read_text())
 
-    # Collect all schema names so we can validate references later if needed
-    schema_names: set[str] = set(spec.get('components', {}).get('schemas', {}).keys())
-
     methods: list[str] = []
     # Track all non-builtin return types so we can build the import block
     referenced_models: set[str] = set()
@@ -257,11 +247,6 @@ def generate_endpoints() -> None:
             summary = operation.get('summary', operation_id)
             parameters = operation.get('parameters', [])
             responses = operation.get('responses', {})
-            header_params = _extract_header_params(parameters)
-
-            if header_params:
-                print(f'  [headers] {operation_id}: {header_params}')
-
             method_src = _build_method(
                 operation_id=operation_id,
                 http_method=http_method,
@@ -274,14 +259,8 @@ def generate_endpoints() -> None:
 
             # Track model references for the import block
             model = _resolve_response_model(responses)
-            if model not in ('None',) and not model.startswith('list['):
-                referenced_models.add(model)
-            elif model.startswith('list['):
-                inner = model[5:-1]
-                referenced_models.add(inner)
-
-    # Only import models that actually exist in the spec schemas
-    valid_imports = sorted(referenced_models & schema_names)
+            if model != 'None':
+                referenced_models.add(model.removeprefix('list[').removesuffix(']'))
 
     import_block = (
         'from __future__ import annotations\n\n'
@@ -290,20 +269,17 @@ def generate_endpoints() -> None:
         'from collections.abc import Iterable, Mapping\n\n'
         'from pydantic import BaseModel\n\n'
     )
-    if valid_imports:
-        import_block += (
-            'from netdoc_sdk.models._generated_models import (\n'
-            + ''.join(f'    {m},\n' for m in valid_imports)
-            + ')\n'
-        )
+    import_block += (
+        'from netdoc_sdk.models._generated_models import (\n'
+        + ''.join(f'    {m},\n' for m in sorted(referenced_models))
+        + ')\n'
+    )
 
     class_lines = [
         'class _GeneratedEndpoints:',
         '    """Auto-generated endpoint methods - do not edit manually.',
         '',
-        '    Inherited by _NetDocClientBase. Override individual methods',
-        '    in _client_base.py when custom logic is required (e.g. special',
-        '    headers, dual expected_status, or non-standard request shapes).',
+        '    Inherited by _NetDocClientBase, which implements the abstract methods.',
         '    """',
         '',
         '    @abstractmethod',
@@ -332,6 +308,13 @@ def generate_endpoints() -> None:
     )
 
 
+def format_outputs() -> None:
+    """Apply the repository lint fixes and formatting, so that the output is stable."""
+    outputs = [str(MODELS_OUTPUT), str(ENDPOINTS_OUTPUT)]
+    for command in (['check', '--fix', '--quiet'], ['format', '--quiet']):
+        subprocess.run([sys.executable, '-m', 'ruff', *command, *outputs], check=True)
+
+
 # ---------------------------------------------------------------------------
 # Entry point
 # ---------------------------------------------------------------------------
@@ -340,4 +323,5 @@ if __name__ == '__main__':
     print(f'Reading spec from {OPENAPI_PATH.relative_to(REPO_ROOT.parent)}')
     generate_models()
     generate_endpoints()
+    format_outputs()
     print('Done.')
