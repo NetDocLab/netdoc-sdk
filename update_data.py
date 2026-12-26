@@ -74,21 +74,11 @@ def _normalize_operation_id(operation_id: str) -> str:
         canonical_devices_destroy       → canonical_devices_delete
         canonical_devices_list          → canonical_devices_list  (unchanged)
     """
-    result = operation_id
-
-    # Step 1 — CRUD suffix remapping
     for openapi_suffix, sdk_suffix in _OPERATION_SUFFIX_MAP.items():
-        # Match suffix at end of string, preceded by underscore
-        if operation_id == openapi_suffix:
-            result = sdk_suffix
-        if operation_id.endswith(f'_{openapi_suffix}'):
-            result = operation_id[: -len(openapi_suffix)] + sdk_suffix
+        if operation_id == openapi_suffix or operation_id.endswith(f'_{openapi_suffix}'):
+            operation_id = operation_id.removesuffix(openapi_suffix) + sdk_suffix
 
-    # Step 2 — explicit override
-    if result in _OPERATION_ID_OVERRIDES:
-        result = _OPERATION_ID_OVERRIDES[result]
-
-    return result
+    return _OPERATION_ID_OVERRIDES.get(operation_id, operation_id)
 
 
 # ---------------------------------------------------------------------------
@@ -238,9 +228,6 @@ def generate_endpoints() -> None:
     """Walk the OpenAPI paths and emit a mixin class with one method per operation."""
     spec = yaml.safe_load(OPENAPI_PATH.read_text())
 
-    # Collect all schema names so we can validate references later if needed
-    schema_names: set[str] = set(spec.get('components', {}).get('schemas', {}).keys())
-
     methods: list[str] = []
     # Track all non-builtin return types so we can build the import block
     referenced_models: set[str] = set()
@@ -260,11 +247,6 @@ def generate_endpoints() -> None:
             summary = operation.get('summary', operation_id)
             parameters = operation.get('parameters', [])
             responses = operation.get('responses', {})
-            header_params = _extract_header_params(parameters)
-
-            if header_params:
-                print(f'  [headers] {operation_id}: {header_params}')
-
             method_src = _build_method(
                 operation_id=operation_id,
                 http_method=http_method,
@@ -277,14 +259,8 @@ def generate_endpoints() -> None:
 
             # Track model references for the import block
             model = _resolve_response_model(responses)
-            if model not in ('None',) and not model.startswith('list['):
-                referenced_models.add(model)
-            elif model.startswith('list['):
-                inner = model[5:-1]
-                referenced_models.add(inner)
-
-    # Only import models that actually exist in the spec schemas
-    valid_imports = sorted(referenced_models & schema_names)
+            if model != 'None':
+                referenced_models.add(model.removeprefix('list[').removesuffix(']'))
 
     import_block = (
         'from __future__ import annotations\n\n'
@@ -293,20 +269,17 @@ def generate_endpoints() -> None:
         'from collections.abc import Iterable, Mapping\n\n'
         'from pydantic import BaseModel\n\n'
     )
-    if valid_imports:
-        import_block += (
-            'from netdoc_sdk.models._generated_models import (\n'
-            + ''.join(f'    {m},\n' for m in valid_imports)
-            + ')\n'
-        )
+    import_block += (
+        'from netdoc_sdk.models._generated_models import (\n'
+        + ''.join(f'    {m},\n' for m in sorted(referenced_models))
+        + ')\n'
+    )
 
     class_lines = [
         'class _GeneratedEndpoints:',
         '    """Auto-generated endpoint methods - do not edit manually.',
         '',
-        '    Inherited by _NetDocClientBase. Override individual methods',
-        '    in _client_base.py when custom logic is required (e.g. special',
-        '    headers, dual expected_status, or non-standard request shapes).',
+        '    Inherited by _NetDocClientBase, which implements the abstract methods.',
         '    """',
         '',
         '    @abstractmethod',
