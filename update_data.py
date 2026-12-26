@@ -2,7 +2,9 @@
 """Generate Pydantic models and endpoint methods from the NetDoc OpenAPI spec.
 
 Usage:
-    python scripts/generate.py
+    python update_data.py
+
+The spec is read from the backend checkout expected next to this repository.
 
 Both output files are generated artifacts — do not edit them manually.
 """
@@ -10,12 +12,12 @@ Both output files are generated artifacts — do not edit them manually.
 from __future__ import annotations
 
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 import yaml
 from datamodel_code_generator import DataModelType, InputFileType, generate
-from datamodel_code_generator.format import Formatter
 
 REPO_ROOT = Path(__file__).parent
 OPENAPI_PATH = REPO_ROOT / '../netdoc/docs/api/openapi.yaml'
@@ -24,7 +26,7 @@ ENDPOINTS_OUTPUT = REPO_ROOT / 'src/netdoc_sdk/_generated_endpoints.py'
 
 GENERATED_HEADER = """\
 # GENERATED FILE - do not edit manually.
-# Run: python scripts/generate.py
+# Run: python update_data.py
 """
 
 # Explicit full overrides — applied after any suffix/prefix normalization.
@@ -106,7 +108,8 @@ def generate_models() -> None:
         field_constraints=True,
         use_union_operator=True,
         snake_case_field=True,
-        formatters=[Formatter.ISORT, Formatter.RUFF_FORMAT],
+        disable_timestamp=True,
+        formatters=[],  # formatted by format_outputs()
     )
     # Prepend the "do not edit" header
     original = MODELS_OUTPUT.read_text()
@@ -332,6 +335,13 @@ def generate_endpoints() -> None:
     )
 
 
+def format_outputs() -> None:
+    """Apply the repository lint fixes and formatting, so that the output is stable."""
+    outputs = [str(MODELS_OUTPUT), str(ENDPOINTS_OUTPUT)]
+    for command in (['check', '--fix', '--quiet'], ['format', '--quiet']):
+        subprocess.run([sys.executable, '-m', 'ruff', *command, *outputs], check=True)
+
+
 # ---------------------------------------------------------------------------
 # Entry point
 # ---------------------------------------------------------------------------
@@ -340,4 +350,5 @@ if __name__ == '__main__':
     print(f'Reading spec from {OPENAPI_PATH.relative_to(REPO_ROOT.parent)}')
     generate_models()
     generate_endpoints()
+    format_outputs()
     print('Done.')

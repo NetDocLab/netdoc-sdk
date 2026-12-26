@@ -1,5 +1,5 @@
 # GENERATED FILE - do not edit manually.
-# Run: python scripts/generate.py
+# Run: python update_data.py
 
 from __future__ import annotations
 
