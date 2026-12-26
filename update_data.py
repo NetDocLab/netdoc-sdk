@@ -81,6 +81,21 @@ def _normalize_operation_id(operation_id: str) -> str:
     return _OPERATION_ID_OVERRIDES.get(operation_id, operation_id)
 
 
+# String properties generated as SecretStr. The backend spec only marks them as
+# writeOnly, while the model generator needs `format: password`.
+_SECRET_PROPERTIES = ('password', 'secret')
+
+
+def _spec_with_secrets() -> str:
+    """Return the OpenAPI spec as YAML, with secret properties marked as passwords."""
+    spec = yaml.safe_load(OPENAPI_PATH.read_text())
+    for schema in spec['components']['schemas'].values():
+        for name, prop in schema.get('properties', {}).items():
+            if name in _SECRET_PROPERTIES:
+                prop['format'] = 'password'
+    return yaml.safe_dump(spec, sort_keys=False)
+
+
 # ---------------------------------------------------------------------------
 # Step 1 — Pydantic models via datamodel-code-generator Python API
 # ---------------------------------------------------------------------------
@@ -89,7 +104,7 @@ def _normalize_operation_id(operation_id: str) -> str:
 def generate_models() -> None:
     """Invoke datamodel-code-generator programmatically."""
     generate(
-        input_=OPENAPI_PATH,
+        input_=_spec_with_secrets(),
         input_file_type=InputFileType.OpenAPI,
         output=MODELS_OUTPUT,
         output_model_type=DataModelType.PydanticV2BaseModel,

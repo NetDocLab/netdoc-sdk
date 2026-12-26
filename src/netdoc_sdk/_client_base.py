@@ -29,6 +29,7 @@ from netdoc_sdk.exceptions import (
     ServerError,
     ValidationError,
 )
+from netdoc_sdk.models.core import SEND_CONTEXT
 
 logger = logging.getLogger('netdoc_sdk')
 
@@ -106,7 +107,11 @@ class _NetDocClientBase(_GeneratedEndpoints):
         merged: dict[str, Any] = {}
         if body is not None:
             if isinstance(body, BaseModel):
-                merged.update(body.model_dump(mode='json', exclude_unset=True, exclude_none=True))
+                merged.update(
+                    body.model_dump(
+                        mode='json', context=SEND_CONTEXT, exclude_unset=True, exclude_none=True
+                    )
+                )
             else:
                 merged.update(dict(body))
         merged.update({k: v for k, v in fields.items() if v is not None})

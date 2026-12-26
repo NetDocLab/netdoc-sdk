@@ -10,6 +10,7 @@ import pydantic
 import pytest
 
 from netdoc_sdk.client import NetDocSyncClient
+from netdoc_sdk.models._generated_models import UserDetailRequest
 
 # Device outputs are shared with the discovery workflow test
 DATA = runpy.run_path(str(Path(__file__).with_name('test_005_discovery_workflow-sync.py')))
@@ -172,3 +173,10 @@ def test_snapshot_pinning(discovered, action):
 @_backend_schema_bug('openapi.yaml requires member_node_ids, the backend omits it')
 def test_topology_list(discovered):
     discovered.topology_list(snapshot=_first_id(discovered.snapshots_list()), topology_layer='L2')
+
+
+def test_secret_from_a_model_reaches_the_backend(discovered):
+    request = UserDetailRequest(username='test-secret', password='test-password', role='viewer')
+    discovered.users_add(request)
+    # Logging in only works if the backend received the real password, not the mask
+    NetDocSyncClient.from_credentials(discovered.base_url, 'test-secret', 'test-password').close()
