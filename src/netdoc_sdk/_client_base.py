@@ -95,6 +95,13 @@ class _NetDocClientBase(_GeneratedEndpoints):
         return f'{self.api_prefix}/{path}'
 
     @staticmethod
+    def _path_param(value: str) -> str:
+        """Reject an identifier that would change the URL path and reach another endpoint."""
+        if str(value) in ('', '.', '..') or any(char in str(value) for char in '/?#'):
+            raise ValueError(f'Invalid identifier: {value!r}')
+        return value
+
+    @staticmethod
     def _clean_params(params: Mapping[str, Any] | None) -> dict[str, Any] | None:
         if not params:
             return None

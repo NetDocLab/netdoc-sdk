@@ -196,6 +196,8 @@ def _build_method(
     ]
 
     # Build headers dict if needed
+    lines += [f'        {p} = self._path_param({p})' for p in path_params]
+
     if header_params:
         header_dict = '{' + ', '.join(f'{h!r}: {_header_to_arg(h)}' for h in header_params) + '}'
         lines.append(f'        headers = {header_dict}')
@@ -287,6 +289,9 @@ def generate_endpoints() -> None:
         '',
         '    @abstractmethod',
         '    def _serialize_body(self, body: JsonMapping | None = None, **fields: Any) -> dict[str, Any] | None: ...',
+        '',
+        '    @abstractmethod',
+        '    def _path_param(self, value: str) -> str: ...',
         '',
     ]
 
