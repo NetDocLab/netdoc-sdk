@@ -261,7 +261,8 @@ class ValidationError(NetDocError):
     """Raised when request data fails validation (HTTP 400).
 
     The request was malformed or the data fails validation constraints.
-    The errors attribute contains detailed per-field validation errors.
+    The errors attribute is the response body; the NetDoc backend nests the
+    per-field errors under its 'detail' key.
 
     Attributes:
         status_code (int): Always 400
@@ -272,7 +273,7 @@ class ValidationError(NetDocError):
             site = await client.sites_add(name='')
         except ValidationError as exc:
             print(f"Validation failed: {exc.errors}")
-            # Output: {"name": ["This field may not be blank"]}
+            # Output: {"detail": {"name": ["This field may not be blank."]}}
     """
 
     def __init__(self, message: str, errors: Any = None, *, detail: Any = None, body: Any = None):

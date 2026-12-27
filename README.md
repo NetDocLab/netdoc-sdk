@@ -115,7 +115,7 @@ and `body`.
 
 | Exception | Raised for |
 |---|---|
-| `ValidationError` | 400, and empty responses; `errors` holds the server details |
+| `ValidationError` | 400, and empty responses; field errors are in `detail` |
 | `AuthenticationError` | 401 |
 | `PermissionDeniedError` | 403 |
 | `NotFoundError` | 404 |
