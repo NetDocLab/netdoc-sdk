@@ -16,6 +16,7 @@ PASSWORD = '986629a7ca89202a3ef2ae1dd9d5fb37'
 
 @pytest.fixture
 def tenant(db):
+    """The tenant the tests work in."""
     return Tenant.objects.create(name='tenant-a')
 
 
@@ -24,6 +25,7 @@ def create_user(tenant):
     """Create `<role>@<tenant>`: a tenant member, or a `superuser` without tenant."""
 
     def create(role, of=None):
+        """Create the user, in the given tenant or the default one."""
         of = of or tenant
         if role == 'superuser':
             attributes = {'username': role, 'is_superuser': True}
@@ -45,6 +47,7 @@ def client_as(create_user, client_factory, live_server):
     """Return a client authenticated as a new user with the given role."""
 
     def build(role, of=None, **kwargs):
+        """Create the user and return its client."""
         token = Token.objects.create(user=create_user(role, of))
         return client_factory(live_server.url, token.key, **kwargs)
 
@@ -53,6 +56,7 @@ def client_as(create_user, client_factory, live_server):
 
 @pytest.fixture
 def admin(client_as):
+    """A client of a tenant admin."""
     return client_as('admin')
 
 

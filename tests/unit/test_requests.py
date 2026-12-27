@@ -24,6 +24,7 @@ client_base = _NetDocClientBase(base_url=BASE)
     ],
 )
 def test_api_path(path, expected):
+    """Paths are placed under the API prefix."""
     assert client_base._api_path(path) == expected
 
 
@@ -52,6 +53,7 @@ def test_encoded_identifier_is_not_encoded_again():
     ],
 )
 def test_clean_params(params, expected):
+    """Only None values are dropped, not falsy ones."""
     assert client_base._clean_params(params) == expected
 
 
@@ -66,6 +68,7 @@ def test_clean_params(params, expected):
 )
 @respx.mock
 def test_filters_become_the_query_string(client, filters, query):
+    """Keyword filters are sent as query parameters."""
     route = respx.get(url__startswith=f'{BASE}/api/v1/sites/').mock(return_value=page())
     client.sites_list(**filters)
     assert route.calls[0].request.url.query == query
@@ -87,11 +90,13 @@ def test_filters_become_the_query_string(client, filters, query):
     ],
 )
 def test_serialize_body(body, fields, expected):
+    """Mappings, models and keyword fields are merged into the body."""
     assert client_base._serialize_body(body, **fields) == expected
 
 
 @respx.mock
 def test_body_is_sent_as_json(client):
+    """The body is sent with the JSON content type."""
     route = respx.post(f'{BASE}/api/v1/tokens/').mock(
         return_value=httpx.Response(200, json={'token': 'tok'})
     )
@@ -103,6 +108,7 @@ def test_body_is_sent_as_json(client):
 
 @respx.mock
 def test_from_credentials_returns_a_token_client(client_factory):
+    """Logging in gives a client using the new token."""
     route = respx.post(f'{BASE}/api/v1/tokens/').mock(
         return_value=httpx.Response(200, json={'token': 'generated-token-xyz'})
     )
@@ -119,6 +125,7 @@ def test_from_credentials_returns_a_token_client(client_factory):
 
 @respx.mock
 def test_from_credentials_with_invalid_credentials(client_factory):
+    """A refused login raises AuthenticationError."""
     respx.post(f'{BASE}/api/v1/tokens/').mock(
         return_value=httpx.Response(401, json={'detail': 'Invalid credentials.'})
     )

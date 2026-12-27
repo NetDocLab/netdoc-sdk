@@ -12,14 +12,17 @@ UNKNOWN_ID = '00000000-0000-0000-0000-000000000000'
 
 
 def _backend_schema_bug(reason):
+    """Mark a test that fails because openapi.yaml differs from the backend."""
     return pytest.mark.xfail(raises=pydantic.ValidationError, reason=reason, strict=True)
 
 
 def _first_id(page):
+    """Return the id of the first result of a page."""
     return page.results[0].id
 
 
 def test_inventory_lists(discovered):
+    """The inventory lists answer and parse."""
     for name in (
         'arp_entries',
         'canonical_endpoints',
@@ -57,6 +60,7 @@ def test_unknown_identifiers(admin):
 
 
 def test_device_endpoints(discovered):
+    """The device sub-resources answer and parse."""
     device_id = _first_id(discovered.devices_list())
     canonical_id = _first_id(discovered.canonical_devices_list())
 
@@ -84,6 +88,7 @@ def test_device_endpoints(discovered):
 
 
 def test_interface_endpoints(discovered):
+    """The interface sub-resources answer and parse."""
     interface_id = _first_id(discovered.interfaces_list())
 
     assert discovered.interfaces_get(interface_id).id == interface_id
@@ -98,11 +103,13 @@ def test_interface_endpoints(discovered):
 
 
 def test_tenant_and_site_endpoints(discovered, tenant):
+    """The current tenant and the child sites can be read."""
     assert discovered.tenants_current().name == tenant.name
     discovered.sites_child_sites_list(_first_id(discovered.sites_list()))
 
 
 def test_snapshot_endpoints(discovered):
+    """A snapshot can be read, renamed and deleted."""
     snapshot_id = _first_id(discovered.snapshots_list())
 
     assert discovered.snapshots_latest().id == snapshot_id
@@ -112,6 +119,7 @@ def test_snapshot_endpoints(discovered):
 
 
 def test_topology_build_and_findings(client_as, discovered):
+    """An operator requests a build and findings are listed."""
     snapshot_id = _first_id(discovered.snapshots_list())
     # Only operators may request a build
     build = client_as('operator').topology_build_add(snapshot=snapshot_id)
@@ -130,6 +138,7 @@ def _projection(client):
 
 
 def test_topology_node_endpoints(discovered):
+    """The topology node sub-resources answer as expected."""
     node_id, build = _projection(discovered)
     interface_id = _first_id(discovered.interfaces_list())
 
@@ -154,27 +163,32 @@ def test_topology_node_endpoints(discovered):
 
 @_backend_schema_bug('openapi.yaml declares SnapshotDetail, the backend returns counters')
 def test_snapshot_stats(discovered):
+    """Reading the statistics of a snapshot."""
     discovered.snapshots_stats(_first_id(discovered.snapshots_list()))
 
 
 @_backend_schema_bug('openapi.yaml declares TenantDetail, the backend returns a snapshot')
 @pytest.mark.parametrize('action', ['snapshots_pin', 'snapshots_unpin'])
 def test_snapshot_pinning(discovered, action):
+    """Pinning and unpinning a snapshot."""
     getattr(discovered, action)(_first_id(discovered.snapshots_list()))
 
 
 @_backend_schema_bug('openapi.yaml requires member_node_ids, the backend omits it')
 def test_topology_list(discovered):
+    """Reading the topology of a snapshot."""
     discovered.topology_list(snapshot=_first_id(discovered.snapshots_list()), topology_layer='L2')
 
 
 @_backend_schema_bug('openapi.yaml requires member_node_ids, the backend omits it')
 def test_topology_node(discovered):
+    """Reading one topology node."""
     node_id, build = _projection(discovered)
     discovered.topology_nodes_get(node_id, **build)
 
 
 def test_secret_from_a_model_reaches_the_backend(admin, client_factory, live_server):
+    """A password set on a model arrives in clear."""
     admin.users_add(
         UserDetailRequest(username='test-secret', password='test-password', role='viewer')
     )

@@ -27,6 +27,7 @@ SITE = {
 
 @pytest.fixture
 def client(client_factory):
+    """A client that does not retry."""
     return client_factory(BASE, TOKEN, max_retries=0)
 
 
@@ -46,6 +47,7 @@ def client(client_factory):
 )
 @respx.mock
 def test_status_is_mapped_to_an_exception(client, status, error):
+    """Each error status raises its own exception."""
     body = {'detail': 'Something went wrong.'}
     respx.get(SITES).mock(return_value=httpx.Response(status, json=body))
     with pytest.raises(error) as exc:
@@ -60,6 +62,7 @@ def test_status_is_mapped_to_an_exception(client, status, error):
 
 @respx.mock
 def test_field_errors_are_exposed(client):
+    """A 400 exposes the response body as errors."""
     body = {'name': ['This field is required.']}
     respx.get(SITES).mock(return_value=httpx.Response(400, json=body))
     with pytest.raises(errors.ValidationError) as exc:
@@ -70,6 +73,7 @@ def test_field_errors_are_exposed(client):
 
 @respx.mock
 def test_error_with_a_non_json_body(client):
+    """A plain text error body becomes the detail."""
     respx.get(SITES).mock(return_value=httpx.Response(503, content=b'Service Unavailable'))
     with pytest.raises(errors.ServerError) as exc:
         client.sites_list()
@@ -79,6 +83,7 @@ def test_error_with_a_non_json_body(client):
 @pytest.mark.parametrize(('headers', 'retry_after'), [({'Retry-After': '60'}, 60), ({}, None)])
 @respx.mock
 def test_rate_limit_retry_after(client, headers, retry_after):
+    """`retry_after` comes from the header, when present."""
     respx.get(SITES).mock(return_value=httpx.Response(429, headers=headers))
     with pytest.raises(errors.RateLimitError) as exc:
         client.sites_list()
@@ -87,6 +92,7 @@ def test_rate_limit_retry_after(client, headers, retry_after):
 
 @respx.mock
 def test_rate_limited_request_is_retried(client_factory):
+    """A 429 is retried until it succeeds."""
     route = respx.get(SITES).mock(
         side_effect=[httpx.Response(429, headers={'Retry-After': '0'}), page()]
     )
@@ -115,6 +121,7 @@ def test_retries_are_bounded(client_factory):
 )
 @respx.mock
 def test_transport_failure_raises_sdk_connection_error(client, failure):
+    """httpx failures are wrapped by the SDK."""
     respx.get(SITES).mock(side_effect=failure('failure'))
     with pytest.raises(errors.ConnectionError):
         client.sites_list()
@@ -122,6 +129,7 @@ def test_transport_failure_raises_sdk_connection_error(client, failure):
 
 @respx.mock
 def test_list_response_is_parsed(client):
+    """A list response becomes a paginated model."""
     respx.get(SITES).mock(return_value=page(SITE))
     result = client.sites_list()
     assert isinstance(result, PaginatedSiteListList)
@@ -131,6 +139,7 @@ def test_list_response_is_parsed(client):
 
 @respx.mock
 def test_detail_response_is_parsed(client):
+    """A detail response becomes its model."""
     respx.get(f'{SITES}site-1/').mock(return_value=httpx.Response(200, json=SITE))
     result = client.sites_get('site-1')
     assert isinstance(result, SiteDetail)
@@ -139,6 +148,7 @@ def test_detail_response_is_parsed(client):
 
 @respx.mock
 def test_no_content_returns_none(client):
+    """A 204 gives no result."""
     respx.delete(f'{SITES}1/').mock(return_value=httpx.Response(204))
     assert client.sites_delete('1') is None
 
@@ -155,6 +165,7 @@ def test_optional_response_returns_none(client):
 )
 @respx.mock
 def test_missing_body_raises_validation_error(client, method, path):
+    """An empty 200 is an error when a body is expected."""
     respx.get(f'{BASE}/api/v1/{path}').mock(return_value=httpx.Response(200))
     with pytest.raises(errors.ValidationError):
         getattr(client, method)()

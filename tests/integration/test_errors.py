@@ -9,6 +9,7 @@ pytestmark = pytest.mark.django_db(transaction=True, databases='__all__')
 
 
 def test_missing_resource(admin):
+    """An unknown id raises NotFoundError with a detail."""
     with pytest.raises(NotFoundError) as exc:
         admin.sites_get('00000000-0000-0000-0000-000000000000')
     assert exc.value.status_code == 404
@@ -16,6 +17,7 @@ def test_missing_resource(admin):
 
 
 def test_invalid_data_is_reported_by_field(admin):
+    """A refused write names the field and stores nothing."""
     existing = Site.objects.unfiltered().count()
     with pytest.raises(ValidationError) as exc:
         admin.sites_add(name='')
@@ -26,6 +28,7 @@ def test_invalid_data_is_reported_by_field(admin):
 
 
 def test_pages(admin):
+    """Pages do not overlap and a page out of range is not found."""
     for name in ('site-a', 'site-b', 'site-c'):
         admin.sites_add(name=name)
     total = Site.objects.unfiltered().count()
