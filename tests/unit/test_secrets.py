@@ -1,5 +1,8 @@
 """Secrets are masked locally, and still sent in clear to the backend."""
 
+import pydantic
+import pytest
+
 from netdoc_sdk._client_base import _NetDocClientBase
 from netdoc_sdk.models._generated_models import (
     AuthToken,
@@ -7,6 +10,20 @@ from netdoc_sdk.models._generated_models import (
     DiscoveryJobClaim,
     PatchedCredentialDetailRequest,
 )
+
+
+def _claim(**fields):
+    values = {
+        'id': '1',
+        'run': '2',
+        'claim_token': 'def456',
+        'inventory': {'all': {'vars': {'ansible_password': 'inventory-pw'}}},
+        'credentials': [{'password': 'credential-pw'}],
+        'network_ranges': [],
+        'known_ip_addresses': [],
+        'idempotency_key': 'key',
+    }
+    return DiscoveryJobClaim(**(values | fields))
 
 
 def test_request_secrets_are_masked():
@@ -26,16 +43,22 @@ def test_request_secrets_are_sent_in_clear():
 
 def test_tokens_are_readable_but_not_in_repr():
     token = AuthToken(token='abc123')
-    claim = DiscoveryJobClaim(
-        id='1',
-        run='2',
-        claim_token='def456',
-        inventory={},
-        credentials=[],
-        network_ranges=[],
-        known_ip_addresses=[],
-        idempotency_key='key',
-    )
+    claim = _claim()
     assert (token.token, claim.claim_token) == ('abc123', 'def456')
     assert 'abc123' not in repr(token) + str(token)
     assert 'def456' not in repr(claim) + str(claim)
+
+
+def test_claimed_credentials_are_readable_but_not_in_repr():
+    claim = _claim()
+    assert claim.credentials == [{'password': 'credential-pw'}]
+    assert claim.inventory['all']['vars']['ansible_password'] == 'inventory-pw'
+    assert 'credential-pw' not in repr(claim) + str(claim)
+    assert 'inventory-pw' not in repr(claim) + str(claim)
+
+
+def test_validation_errors_do_not_quote_the_input():
+    with pytest.raises(pydantic.ValidationError) as exc:
+        _claim(credentials='leaked-pw')
+    assert 'leaked-pw' not in str(exc.value)
+    assert 'credentials' in str(exc.value)

@@ -137,7 +137,6 @@ warn_unused_ignores = true
 # ---------------------------------------------------------------------------
 
 [tool.pytest.ini_options]
-DJANGO_SETTINGS_MODULE = "netdoc.settings.test"
 env = ["DJANGO_ENV=test"]
 minversion = "7.0"
 addopts = "-v -ra --strict-markers --strict-config --cov=netdoc_sdk --cov-report=term-missing"
@@ -147,7 +146,7 @@ filterwarnings = [
 python_classes = ["Test*"]
 python_files = ["test_*.py"]
 python_functions = ["test_*"]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 testpaths = ["tests"]
 asyncio_mode = "auto"
 
