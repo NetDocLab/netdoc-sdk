@@ -16,7 +16,7 @@ classifiers = [
 ]
 dependencies = [
     # HTTP client
-    "httpx2>=2.12",
+    "httpx2>=2.18.2",
 
     # Data validation
     "pydantic[email] (>=2.13.4,<3.0.0)",
@@ -49,9 +49,6 @@ build-backend = "hatchling.build"
 # Poetry
 # ---------------------------------------------------------------------------
 
-[tool.poetry]
-name = "netdoc-sdk"
-
 [tool.poetry.group.dev.dependencies]
 # Testing (unit tests)
 pre-commit = "^4.5.1"
@@ -63,7 +60,6 @@ respx2 = "^2.0.0"
 
 # Testing (integration tests)
 netdoc = {path = "../netdoc", develop = true}
-psycopg = {extras = ["binary", "pool"], version = "^3.3.4"}
 pytest-django = "^4.12.0"
 
 # Code quality
@@ -73,16 +69,11 @@ ruff = ">=0.1"
 
 # Development tools
 datamodel-code-generator = {extras = ["http"], version = ">=0.66.3,<0.82.0"}
-ipython = ">=8.18"
-jinja2 = ">=3.0"
-netutils = "1.17.2"
 pyyaml = ">=6.0"
-watchdog = ">=3.0"
 
 # Documentation
 mkdocs = ">=1.5"
 mkdocs-material = ">=9.5"
-mkdocstrings = {version = ">=0.24", extras = ["python"]}
 
 
 # ---------------------------------------------------------------------------
@@ -142,14 +133,6 @@ warn_unused_ignores = true
 
 
 # ---------------------------------------------------------------------------
-# pyright — kept off as mypy is the primary type checker
-# ---------------------------------------------------------------------------
-
-[tool.pyright]
-typeCheckingMode = "off"
-
-
-# ---------------------------------------------------------------------------
 # pytest
 # ---------------------------------------------------------------------------
 
@@ -162,7 +145,7 @@ filterwarnings = [
     "ignore::DeprecationWarning",
 ]
 python_classes = ["Test*"]
-python_files = ["test_*.py", "*_test.py"]
+python_files = ["test_*.py"]
 python_functions = ["test_*"]
 pythonpath = ["src"]
 testpaths = ["tests"]
@@ -184,8 +167,6 @@ exclude = [
     "build",
     "dist",
     "env",
-    "migrations",
-    "scripts",
     "venv",
 ]
 
@@ -226,6 +207,5 @@ section-order = ["future", "standard-library", "third-party", "first-party", "lo
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**/*.py" = ["S101", "ARG001", "ARG002"]
-"tests/factories.py" = ["F401"]
 "src/netdoc_sdk/models/_generated_models.py" = ["TC003"]
 "src/netdoc_sdk/_generated_endpoints.py" = ["TC001", "TC003"]

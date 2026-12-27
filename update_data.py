@@ -75,7 +75,7 @@ def _normalize_operation_id(operation_id: str) -> str:
         canonical_devices_list          → canonical_devices_list  (unchanged)
     """
     for openapi_suffix, sdk_suffix in _OPERATION_SUFFIX_MAP.items():
-        if operation_id == openapi_suffix or operation_id.endswith(f'_{openapi_suffix}'):
+        if operation_id.endswith(f'_{openapi_suffix}'):
             operation_id = operation_id.removesuffix(openapi_suffix) + sdk_suffix
 
     return _OPERATION_ID_OVERRIDES.get(operation_id, operation_id)
@@ -171,10 +171,8 @@ def _build_method(
     return_type = _resolve_response_model(responses)
     expected_status = _resolve_expected_status(responses)
 
-    # When 204 coexists with a body-bearing success code, the response may be None
-    has_204 = '204' in responses
-    has_body_code = any(s in responses for s in _BODY_SUCCESS_CODES)
-    if has_204 and has_body_code and return_type != 'None':
+    # When 204 coexists with a response model, the response may be None
+    if '204' in responses and return_type != 'None':
         return_type = f'{return_type} | None'
 
     # Format expected_status for the method body
@@ -196,6 +194,8 @@ def _build_method(
     ]
 
     # Build headers dict if needed
+    lines += [f'        {p} = self._path_param({p})' for p in path_params]
+
     if header_params:
         header_dict = '{' + ', '.join(f'{h!r}: {_header_to_arg(h)}' for h in header_params) + '}'
         lines.append(f'        headers = {header_dict}')
@@ -283,10 +283,13 @@ def generate_endpoints() -> None:
         '    """',
         '',
         '    @abstractmethod',
-        '    def _request(self, method: str, path: str, *, content: bytes | str | None = None, expected_status: int | Iterable[int] | None = None, headers: Mapping[str, str] | None = None, json: Any | None = None, params: Mapping[str, Any] | None = None, response_model: Any = None) -> Any: ...',
+        '    def _request(self, method: str, path: str, *, expected_status: int | Iterable[int], headers: Mapping[str, str] | None = None, json: Any | None = None, params: Mapping[str, Any] | None = None, response_model: Any = None) -> Any: ...',
         '',
         '    @abstractmethod',
         '    def _serialize_body(self, body: JsonMapping | None = None, **fields: Any) -> dict[str, Any] | None: ...',
+        '',
+        '    @abstractmethod',
+        '    def _path_param(self, value: str) -> str: ...',
         '',
     ]
 

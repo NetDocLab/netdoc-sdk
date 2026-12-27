@@ -53,3 +53,9 @@ class TestNetworkErrorsrSyncClient:
         )
         with pytest.raises(ConnectionError):
             client.sites_list()
+
+    @respx.mock
+    def test_decoding_error_raises_sdk_connection_error(self, client):
+        respx.get(f'{BASE}/api/v1/sites/').mock(side_effect=httpx.DecodingError('Bad encoding'))
+        with pytest.raises(ConnectionError):
+            client.sites_list()

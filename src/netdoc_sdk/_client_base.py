@@ -43,8 +43,6 @@ class _NetDocClientBase(_GeneratedEndpoints):
         base_url: str,
         token: str | None = None,
         *,
-        client_kwargs: Mapping[str, Any] | None = None,
-        cookies: Mapping[str, str] | None = None,
         headers: Mapping[str, str] | None = None,
         tenant_id: str | None = None,
         max_retries: int = 5,
@@ -53,8 +51,6 @@ class _NetDocClientBase(_GeneratedEndpoints):
         verify: bool = True,
     ) -> None:
         self.base_url = self._normalize_base_url(base_url)
-        self.client_kwargs = dict(client_kwargs or {})
-        self.cookies = dict(cookies or {})
         self.extra_headers = dict(headers or {})
         self.tenant_id = tenant_id
         self.max_retries = max_retries
@@ -95,6 +91,13 @@ class _NetDocClientBase(_GeneratedEndpoints):
         return f'{self.api_prefix}/{path}'
 
     @staticmethod
+    def _path_param(value: str) -> str:
+        """Reject an identifier that would change the URL path and reach another endpoint."""
+        if str(value) in ('', '.', '..') or any(char in str(value) for char in '/?#'):
+            raise ValueError(f'Invalid identifier: {value!r}')
+        return value
+
+    @staticmethod
     def _clean_params(params: Mapping[str, Any] | None) -> dict[str, Any] | None:
         if not params:
             return None
@@ -124,19 +127,11 @@ class _NetDocClientBase(_GeneratedEndpoints):
 
     @staticmethod
     def _expected_set(
-        expected_status: int | Iterable[int] | None,
+        expected_status: int | Iterable[int],
     ) -> set[int]:
-        if expected_status is None:
-            return set()
         if isinstance(expected_status, int):
             return {expected_status}
         return set(expected_status)
-
-    @staticmethod
-    def _is_ok(status_code: int, expected: set[int]) -> bool:
-        if not expected:
-            return 200 <= status_code < 300
-        return status_code in expected
 
     def _parse_retry_after(self, value: str | None) -> float:
         """Return the number of seconds to wait before retrying a 429 response."""

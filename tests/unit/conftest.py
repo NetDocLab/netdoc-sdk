@@ -10,7 +10,6 @@ Fixtures:
 Constants:
     - BASE: Fake NetDoc server URL for all unit tests
     - TOKEN: Test authentication token
-    - PAGINATED_EMPTY: Empty paginated API response template
 """
 
 import pytest
@@ -19,8 +18,6 @@ from netdoc_sdk.client import NetDocClient, NetDocSyncClient
 
 BASE = 'http://fake-netdoc'
 TOKEN = 'test-token-abc'
-
-PAGINATED_EMPTY = {'count': 0, 'next': None, 'previous': None, 'results': []}
 
 
 @pytest.fixture

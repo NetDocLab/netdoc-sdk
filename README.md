@@ -58,8 +58,8 @@ The full list is in
 [`_generated_endpoints.py`](https://github.com/NetDocLab/netdoc-sdk/blob/main/src/netdoc_sdk/_generated_endpoints.py).
 
 Request bodies can be passed as keyword arguments, as a mapping or as a model from
-`netdoc_sdk.models._generated_models`. Fields set to `None` are not sent, so a field
-cannot be cleared this way.
+`netdoc_sdk.models._generated_models`. Keyword arguments and model fields set to `None`
+are not sent. A mapping is sent as it is, so use it to send an explicit `null`.
 
 ## Pagination
 
@@ -97,8 +97,8 @@ client = await NetDocClient.from_credentials('https://netdoc.example.com', 'user
 | `timeout` | `30.0` | Request timeout in seconds |
 | `max_retries` | `5` | Retries after a `429` response, honouring `Retry-After` |
 | `verify` | `True` | TLS certificate verification; keep it enabled in production |
-| `headers`, `cookies` | `None` | Added to every request |
-| `transport`, `client_kwargs` | `None` | Passed to the underlying `httpx2` client |
+| `headers` | `None` | Added to every request |
+| `transport` | `None` | Passed to the underlying `httpx2` client |
 
 The base URL may be given with or without the `/api/v1` suffix.
 
@@ -131,6 +131,9 @@ except NotFoundError as exc:
 except NetDocError as exc:
     print(exc.status_code, exc)
 ```
+
+An identifier that is empty, is `.` or `..`, or contains `/`, `?` or `#` would change
+the request URL: it raises `ValueError` and nothing is sent.
 
 A response that does not match the expected model raises
 `pydantic.ValidationError`: check that SDK and backend versions match.

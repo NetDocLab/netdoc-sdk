@@ -71,8 +71,8 @@ export SDK_STRICT=true  # reject response fields unknown to the models
 └── Makefile
 ```
 
-Tests come in pairs: `test_*.py` for the async client and `test_*-sync.py` for the
-sync one.
+Most tests come in pairs: `test_*.py` for the async client and `test_*-sync.py` for
+the sync one.
 
 To update the generated files after a backend API change:
 
@@ -119,7 +119,7 @@ The `conventional-pre-commit` hook will reject commits that do not comply.
 ### 5. Open a pull request
 
 - Target branch: `main`
-- The CI pipeline runs automatically on every push
+- The CI pipeline runs when the pull request is opened and on every new push to it
 - CI must be green and at least one review approved before merging
 
 ### 6. Merge

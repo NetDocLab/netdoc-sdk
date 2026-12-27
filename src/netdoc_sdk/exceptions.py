@@ -269,7 +269,7 @@ class ValidationError(NetDocError):
 
     Example:
         try:
-            site = await client.sites_add(SiteDetailRequest(name=""))
+            site = await client.sites_add(name='')
         except ValidationError as exc:
             print(f"Validation failed: {exc.errors}")
             # Output: {"name": ["This field may not be blank"]}

@@ -38,12 +38,10 @@ class NetDocClient(_NetDocClientBase):
     def _make_client(self) -> httpx.AsyncClient:
         return httpx.AsyncClient(
             base_url=self.base_url,
-            cookies=self.cookies,
             headers=self._build_headers(),
             timeout=self.timeout,
             transport=self.transport,
             verify=self.verify,
-            **self.client_kwargs,
         )
 
     async def close(self) -> None:
@@ -77,8 +75,7 @@ class NetDocClient(_NetDocClientBase):
         method: str,
         path: str,
         *,
-        content: bytes | str | None = None,
-        expected_status: int | Iterable[int] | None = None,
+        expected_status: int | Iterable[int],
         headers: Mapping[str, str] | None = None,
         json: Any | None = None,
         params: Mapping[str, Any] | None = None,
@@ -93,17 +90,16 @@ class NetDocClient(_NetDocClientBase):
                 response = await self.client.request(
                     method=method,
                     url=self._api_path(path),
-                    content=content,
                     headers=request_headers,
                     json=json,
                     params=self._clean_params(params),
                 )
             except httpx.TimeoutException as exc:
                 raise ConnectionError(f'Request timed out: {exc}') from exc
-            except httpx.TransportError as exc:
+            except httpx.RequestError as exc:
                 raise ConnectionError(f'Failed to connect: {exc}') from exc
 
-            if self._is_ok(response.status_code, expected):
+            if response.status_code in expected:
                 break
 
             if response.status_code == 429 and attempt < self.max_retries:
@@ -145,12 +141,10 @@ class NetDocSyncClient(_NetDocClientBase):
     def _make_client(self) -> httpx.Client:
         return httpx.Client(
             base_url=self.base_url,
-            cookies=self.cookies,
             headers=self._build_headers(),
             timeout=self.timeout,
             transport=self.transport,
             verify=self.verify,
-            **self.client_kwargs,
         )
 
     def close(self) -> None:
@@ -184,8 +178,7 @@ class NetDocSyncClient(_NetDocClientBase):
         method: str,
         path: str,
         *,
-        content: bytes | str | None = None,
-        expected_status: int | Iterable[int] | None = None,
+        expected_status: int | Iterable[int],
         headers: Mapping[str, str] | None = None,
         json: Any | None = None,
         params: Mapping[str, Any] | None = None,
@@ -200,17 +193,16 @@ class NetDocSyncClient(_NetDocClientBase):
                 response = self.client.request(
                     method=method,
                     url=self._api_path(path),
-                    content=content,
                     headers=request_headers,
                     json=json,
                     params=self._clean_params(params),
                 )
             except httpx.TimeoutException as exc:
                 raise ConnectionError(f'Request timed out: {exc}') from exc
-            except httpx.TransportError as exc:
+            except httpx.RequestError as exc:
                 raise ConnectionError(f'Failed to connect: {exc}') from exc
 
-            if self._is_ok(response.status_code, expected):
+            if response.status_code in expected:
                 break
 
             if response.status_code == 429 and attempt < self.max_retries:

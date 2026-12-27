@@ -95,8 +95,7 @@ class _GeneratedEndpoints:
         method: str,
         path: str,
         *,
-        content: bytes | str | None = None,
-        expected_status: int | Iterable[int] | None = None,
+        expected_status: int | Iterable[int],
         headers: Mapping[str, str] | None = None,
         json: Any | None = None,
         params: Mapping[str, Any] | None = None,
@@ -107,6 +106,9 @@ class _GeneratedEndpoints:
     def _serialize_body(
         self, body: JsonMapping | None = None, **fields: Any
     ) -> dict[str, Any] | None: ...
+
+    @abstractmethod
+    def _path_param(self, value: str) -> str: ...
 
     def arp_entries_list(self, **params: Any) -> PaginatedARPEntryList:
         """List ARP entries"""
@@ -120,6 +122,7 @@ class _GeneratedEndpoints:
 
     def arp_entries_get(self, id: str) -> ARPEntry:
         """Get ARP entry details"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'arp-entries/{id}/',
@@ -139,6 +142,7 @@ class _GeneratedEndpoints:
 
     def audit_logs_get(self, id: str) -> AuditLogDetail:
         """Get audit log details"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'audit-logs/{id}/',
@@ -170,6 +174,7 @@ class _GeneratedEndpoints:
 
     def canonical_devices_get(self, id: str) -> CanonicalDeviceDetail:
         """Get canonical device details"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'canonical-devices/{id}/',
@@ -181,6 +186,7 @@ class _GeneratedEndpoints:
         self, id: str, data: JsonMapping | None = None, **fields: Any
     ) -> CanonicalDeviceDetail:
         """Update canonical device"""
+        id = self._path_param(id)
         return self._request(
             'PATCH',
             f'canonical-devices/{id}/',
@@ -191,6 +197,7 @@ class _GeneratedEndpoints:
 
     def canonical_devices_delete(self, id: str) -> None:
         """Delete canonical device"""
+        id = self._path_param(id)
         return self._request(
             'DELETE',
             f'canonical-devices/{id}/',
@@ -199,6 +206,7 @@ class _GeneratedEndpoints:
 
     def canonical_devices_history(self, id: str, **params: Any) -> PaginatedDeviceListList:
         """Get device history"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'canonical-devices/{id}/history/',
@@ -219,6 +227,7 @@ class _GeneratedEndpoints:
 
     def canonical_endpoints_get(self, id: str) -> CanonicalEndpoint:
         """Get canonical endpoint details"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'canonical-endpoints/{id}/',
@@ -228,6 +237,7 @@ class _GeneratedEndpoints:
 
     def canonical_endpoints_history(self, id: str, **params: Any) -> PaginatedEndpointListList:
         """Get endpoint history"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'canonical-endpoints/{id}/history/',
@@ -248,6 +258,7 @@ class _GeneratedEndpoints:
 
     def collectors_get(self, id: str) -> CollectorDetail:
         """Get collector details"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'collectors/{id}/',
@@ -259,6 +270,7 @@ class _GeneratedEndpoints:
         self, id: str, data: JsonMapping | None = None, **fields: Any
     ) -> CollectorDetail:
         """Update collector"""
+        id = self._path_param(id)
         return self._request(
             'PATCH',
             f'collectors/{id}/',
@@ -269,6 +281,7 @@ class _GeneratedEndpoints:
 
     def collectors_delete(self, id: str) -> None:
         """Delete collector"""
+        id = self._path_param(id)
         return self._request(
             'DELETE',
             f'collectors/{id}/',
@@ -309,6 +322,7 @@ class _GeneratedEndpoints:
 
     def credentials_get(self, id: str) -> CredentialDetail:
         """Get credential details"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'credentials/{id}/',
@@ -320,6 +334,7 @@ class _GeneratedEndpoints:
         self, id: str, data: JsonMapping | None = None, **fields: Any
     ) -> CredentialDetail:
         """Update credential"""
+        id = self._path_param(id)
         return self._request(
             'PATCH',
             f'credentials/{id}/',
@@ -330,6 +345,7 @@ class _GeneratedEndpoints:
 
     def credentials_delete(self, id: str) -> None:
         """Delete credential"""
+        id = self._path_param(id)
         return self._request(
             'DELETE',
             f'credentials/{id}/',
@@ -348,6 +364,7 @@ class _GeneratedEndpoints:
 
     def devices_get(self, id: str, **params: Any) -> DeviceDetail:
         """Get device details"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'devices/{id}/',
@@ -360,6 +377,7 @@ class _GeneratedEndpoints:
         self, id: str
     ) -> list[AggregationMemberStateReport]:
         """List device aggregation member state reports"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'devices/{id}/aggregation_member_state_reports/',
@@ -369,6 +387,7 @@ class _GeneratedEndpoints:
 
     def devices_cache_sources_get(self, id: str, **params: Any) -> DeviceCacheSources:
         """Inspect current ARP, IPv6 ND, FDB and owned address sources"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'devices/{id}/cache-sources/',
@@ -379,6 +398,7 @@ class _GeneratedEndpoints:
 
     def devices_interfaces_list(self, id: str, **params: Any) -> PaginatedInterfaceListList:
         """List device interfaces"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'devices/{id}/interfaces/',
@@ -391,6 +411,7 @@ class _GeneratedEndpoints:
         self, id: str, **params: Any
     ) -> list[IPForwardingControl]:
         """Inspect current native IP forwarding controls"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'devices/{id}/ip-forwarding-sources/',
@@ -401,6 +422,7 @@ class _GeneratedEndpoints:
 
     def devices_ipv6_sources_get(self, id: str, **params: Any) -> IPv6DeviceSources:
         """devices_ipv6_sources_get"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'devices/{id}/ipv6-sources/',
@@ -411,6 +433,7 @@ class _GeneratedEndpoints:
 
     def devices_mtu_sources_get(self, id: str, **params: Any) -> MTUSourceInspection:
         """Inspect current native MTU sources"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'devices/{id}/mtu-sources/',
@@ -423,6 +446,7 @@ class _GeneratedEndpoints:
         self, id: str
     ) -> list[MultiChassisLAGForwardingReport]:
         """List device multi-chassis LAG forwarding reports"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'devices/{id}/multi_chassis_lag_forwarding_reports/',
@@ -432,6 +456,7 @@ class _GeneratedEndpoints:
 
     def devices_routes_list(self, id: str, **params: Any) -> PaginatedRouteEntryList:
         """List device routes"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'devices/{id}/routes/',
@@ -472,6 +497,7 @@ class _GeneratedEndpoints:
 
     def discoveries_get(self, id: str) -> DiscoveryRunDetail:
         """Get discovery run details"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'discoveries/{id}/',
@@ -481,6 +507,7 @@ class _GeneratedEndpoints:
 
     def discoveries_cancel(self, id: str, data: JsonMapping | None = None, **fields: Any) -> None:
         """Cancel a discovery"""
+        id = self._path_param(id)
         return self._request(
             'POST',
             f'discoveries/{id}/cancel/',
@@ -490,6 +517,7 @@ class _GeneratedEndpoints:
 
     def discoveries_jobs_list(self, id: str, **params: Any) -> PaginatedDiscoveryJobDetailList:
         """Get jobs"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'discoveries/{id}/jobs/',
@@ -502,6 +530,7 @@ class _GeneratedEndpoints:
         self, id: str, claim_token: str, data: JsonMapping | None = None, **fields: Any
     ) -> None:
         """Close a job"""
+        id = self._path_param(id)
         headers = {'X-Claim-Token': claim_token}
         return self._request(
             'POST',
@@ -513,6 +542,7 @@ class _GeneratedEndpoints:
 
     def discovery_jobs_logs(self, id: str, **params: Any) -> PaginatedRawOutputListList:
         """Get logs"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'discovery-jobs/{id}/logs/',
@@ -525,6 +555,7 @@ class _GeneratedEndpoints:
         self, id: str, claim_token: str, data: JsonMapping | None = None, **fields: Any
     ) -> DiscoveryJobStatus:
         """Push a discovered device"""
+        id = self._path_param(id)
         headers = {'X-Claim-Token': claim_token}
         return self._request(
             'POST',
@@ -571,6 +602,7 @@ class _GeneratedEndpoints:
 
     def discovery_schedules_get(self, id: str) -> DiscoverySchedule:
         """discovery_schedules_get"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'discovery-schedules/{id}/',
@@ -582,6 +614,7 @@ class _GeneratedEndpoints:
         self, id: str, data: JsonMapping | None = None, **fields: Any
     ) -> DiscoverySchedule:
         """discovery_schedules_update"""
+        id = self._path_param(id)
         return self._request(
             'PATCH',
             f'discovery-schedules/{id}/',
@@ -592,6 +625,7 @@ class _GeneratedEndpoints:
 
     def discovery_schedules_delete(self, id: str) -> None:
         """discovery_schedules_delete"""
+        id = self._path_param(id)
         return self._request(
             'DELETE',
             f'discovery-schedules/{id}/',
@@ -610,6 +644,7 @@ class _GeneratedEndpoints:
 
     def endpoints_get(self, id: str) -> EndpointDetail:
         """Get endpoint details"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'endpoints/{id}/',
@@ -619,6 +654,7 @@ class _GeneratedEndpoints:
 
     def endpoints_by_device_list(self, device_id: str, **params: Any) -> PaginatedEndpointListList:
         """Get endpoints by device"""
+        device_id = self._path_param(device_id)
         return self._request(
             'GET',
             f'endpoints/by-device/{device_id}/',
@@ -649,6 +685,7 @@ class _GeneratedEndpoints:
 
     def interfaces_get(self, id: str) -> InterfaceDetail:
         """Get interface details"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'interfaces/{id}/',
@@ -660,6 +697,7 @@ class _GeneratedEndpoints:
         self, id: str
     ) -> list[EffectiveL2Forwarding]:
         """Effective Layer 2 forwarding by VLAN"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'interfaces/{id}/effective_l2_forwarding_reports/',
@@ -671,6 +709,7 @@ class _GeneratedEndpoints:
         self, id: str, **params: Any
     ) -> list[IPForwardingControl]:
         """Inspect current native IP forwarding controls"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'interfaces/{id}/ip-forwarding-sources/',
@@ -681,6 +720,7 @@ class _GeneratedEndpoints:
 
     def interfaces_mtu_sources_get(self, id: str, **params: Any) -> MTUSourceInspection:
         """Inspect current native MTU sources"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'interfaces/{id}/mtu-sources/',
@@ -693,6 +733,7 @@ class _GeneratedEndpoints:
         self, id: str
     ) -> list[MultiChassisLAGForwardingReport]:
         """Interface multi-chassis LAG forwarding reports"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'interfaces/{id}/multi_chassis_lag_forwarding_reports/',
@@ -704,6 +745,7 @@ class _GeneratedEndpoints:
         self, id: str
     ) -> list[InterfaceVLANForwardingReport]:
         """Interface VLAN forwarding reports"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'interfaces/{id}/vlan_forwarding_reports/',
@@ -723,6 +765,7 @@ class _GeneratedEndpoints:
 
     def ip_addresses_get(self, id: str) -> IPAddress:
         """Get IP address details"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'ip-addresses/{id}/',
@@ -742,6 +785,7 @@ class _GeneratedEndpoints:
 
     def logs_get(self, id: str) -> LogRecordDetail:
         """Get audit log details"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'logs/{id}/',
@@ -761,6 +805,7 @@ class _GeneratedEndpoints:
 
     def mac_entries_get(self, id: str) -> MACEntry:
         """Get MAC address details"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'mac-entries/{id}/',
@@ -780,6 +825,7 @@ class _GeneratedEndpoints:
 
     def routes_get(self, id: str) -> RouteEntry:
         """Get route entry details"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'routes/{id}/',
@@ -819,6 +865,7 @@ class _GeneratedEndpoints:
 
     def sites_get(self, id: str) -> SiteDetail:
         """Get site details"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'sites/{id}/',
@@ -828,6 +875,7 @@ class _GeneratedEndpoints:
 
     def sites_update(self, id: str, data: JsonMapping | None = None, **fields: Any) -> SiteDetail:
         """Update site"""
+        id = self._path_param(id)
         return self._request(
             'PATCH',
             f'sites/{id}/',
@@ -838,6 +886,7 @@ class _GeneratedEndpoints:
 
     def sites_delete(self, id: str) -> None:
         """Delete site"""
+        id = self._path_param(id)
         return self._request(
             'DELETE',
             f'sites/{id}/',
@@ -846,6 +895,7 @@ class _GeneratedEndpoints:
 
     def sites_child_sites_list(self, id: str, **params: Any) -> PaginatedSiteListList:
         """Get child sites"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'sites/{id}/child-sites/',
@@ -866,6 +916,7 @@ class _GeneratedEndpoints:
 
     def snapshots_get(self, id: str) -> SnapshotDetail:
         """Get snapshot details"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'snapshots/{id}/',
@@ -877,6 +928,7 @@ class _GeneratedEndpoints:
         self, id: str, data: JsonMapping | None = None, **fields: Any
     ) -> SnapshotDetail:
         """Update snapshot"""
+        id = self._path_param(id)
         return self._request(
             'PATCH',
             f'snapshots/{id}/',
@@ -887,6 +939,7 @@ class _GeneratedEndpoints:
 
     def snapshots_delete(self, id: str) -> None:
         """Delete snapshot"""
+        id = self._path_param(id)
         return self._request(
             'DELETE',
             f'snapshots/{id}/',
@@ -897,6 +950,7 @@ class _GeneratedEndpoints:
         self, id: str, data: JsonMapping | None = None, **fields: Any
     ) -> TenantDetail:
         """Pin snapshot"""
+        id = self._path_param(id)
         return self._request(
             'POST',
             f'snapshots/{id}/pin/',
@@ -907,6 +961,7 @@ class _GeneratedEndpoints:
 
     def snapshots_stats(self, id: str) -> SnapshotDetail:
         """Get snapshot statistics"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'snapshots/{id}/stats/',
@@ -918,6 +973,7 @@ class _GeneratedEndpoints:
         self, id: str, data: JsonMapping | None = None, **fields: Any
     ) -> TenantDetail:
         """Unpin snapshot"""
+        id = self._path_param(id)
         return self._request(
             'POST',
             f'snapshots/{id}/unpin/',
@@ -957,6 +1013,7 @@ class _GeneratedEndpoints:
 
     def tenants_get(self, id: str) -> TenantDetail:
         """Get tenant details"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'tenants/{id}/',
@@ -968,6 +1025,7 @@ class _GeneratedEndpoints:
         self, id: str, data: JsonMapping | None = None, **fields: Any
     ) -> TenantDetail:
         """Update tenant"""
+        id = self._path_param(id)
         return self._request(
             'PATCH',
             f'tenants/{id}/',
@@ -978,6 +1036,7 @@ class _GeneratedEndpoints:
 
     def tenants_delete(self, id: str) -> None:
         """Delete tenant"""
+        id = self._path_param(id)
         return self._request(
             'DELETE',
             f'tenants/{id}/',
@@ -1035,6 +1094,7 @@ class _GeneratedEndpoints:
 
     def topology_findings_get(self, finding_id: str, **params: Any) -> TopologyFinding:
         """Inspect one typed Topology finding"""
+        finding_id = self._path_param(finding_id)
         return self._request(
             'GET',
             f'topology/findings/{finding_id}/',
@@ -1045,6 +1105,7 @@ class _GeneratedEndpoints:
 
     def topology_nodes_get(self, node_id: str, **params: Any) -> TopologyNodeDetail:
         """Inspect one Topology Node"""
+        node_id = self._path_param(node_id)
         return self._request(
             'GET',
             f'topology/nodes/{node_id}/',
@@ -1057,6 +1118,7 @@ class _GeneratedEndpoints:
         self, node_id: str, **params: Any
     ) -> EffectiveMTUInspection:
         """Inspect scoped Effective MTU in the active Topology Projection"""
+        node_id = self._path_param(node_id)
         return self._request(
             'GET',
             f'topology/nodes/{node_id}/effective-mtu/',
@@ -1067,6 +1129,7 @@ class _GeneratedEndpoints:
 
     def topology_nodes_glbp_sources_list(self, node_id: str, **params: Any) -> list[GLBPGroup]:
         """Inspect winning native GLBP sources for a Device"""
+        node_id = self._path_param(node_id)
         return self._request(
             'GET',
             f'topology/nodes/{node_id}/glbp-sources/',
@@ -1077,6 +1140,7 @@ class _GeneratedEndpoints:
 
     def topology_nodes_hsrp_sources_list(self, node_id: str, **params: Any) -> list[HSRPGroup]:
         """Inspect winning native HSRP sources for a Device"""
+        node_id = self._path_param(node_id)
         return self._request(
             'GET',
             f'topology/nodes/{node_id}/hsrp-sources/',
@@ -1089,6 +1153,7 @@ class _GeneratedEndpoints:
         self, node_id: str, **params: Any
     ) -> IPForwardingInspection:
         """Inspect IP Forwarding Enablement in the active Topology Projection"""
+        node_id = self._path_param(node_id)
         return self._request(
             'GET',
             f'topology/nodes/{node_id}/ip-forwarding/',
@@ -1101,6 +1166,7 @@ class _GeneratedEndpoints:
         self, node_id: str, **params: Any
     ) -> BroadcastDomainPathInspection:
         """Inspect supported Broadcast Domain crossings"""
+        node_id = self._path_param(node_id)
         return self._request(
             'GET',
             f'topology/nodes/{node_id}/l2-paths/',
@@ -1113,6 +1179,7 @@ class _GeneratedEndpoints:
         self, node_id: str, **params: Any
     ) -> SubnetSourceInspection:
         """Inspect Subnet source addresses and Interface state reports"""
+        node_id = self._path_param(node_id)
         return self._request(
             'GET',
             f'topology/nodes/{node_id}/subnet-sources/',
@@ -1123,6 +1190,7 @@ class _GeneratedEndpoints:
 
     def topology_nodes_vrrp_sources_list(self, node_id: str, **params: Any) -> list[VRRPGroup]:
         """Inspect winning native VRRP sources for a Device"""
+        node_id = self._path_param(node_id)
         return self._request(
             'GET',
             f'topology/nodes/{node_id}/vrrp-sources/',
@@ -1135,6 +1203,7 @@ class _GeneratedEndpoints:
         self, relationship_id: str, **params: Any
     ) -> TopologyRelationshipDetail:
         """Inspect one Topology Relationship"""
+        relationship_id = self._path_param(relationship_id)
         return self._request(
             'GET',
             f'topology/relationships/{relationship_id}/',
@@ -1165,6 +1234,7 @@ class _GeneratedEndpoints:
 
     def users_get(self, id: str) -> UserDetail:
         """Get user details"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'users/{id}/',
@@ -1174,6 +1244,7 @@ class _GeneratedEndpoints:
 
     def users_update(self, id: str, data: JsonMapping | None = None, **fields: Any) -> UserDetail:
         """Update user"""
+        id = self._path_param(id)
         return self._request(
             'PATCH',
             f'users/{id}/',
@@ -1184,6 +1255,7 @@ class _GeneratedEndpoints:
 
     def users_delete(self, id: str) -> None:
         """Delete tenant"""
+        id = self._path_param(id)
         return self._request(
             'DELETE',
             f'users/{id}/',
@@ -1221,6 +1293,7 @@ class _GeneratedEndpoints:
 
     def vlans_get(self, id: str) -> VLAN:
         """Get VLAN details"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'vlans/{id}/',
@@ -1240,6 +1313,7 @@ class _GeneratedEndpoints:
 
     def vrfs_get(self, id: str) -> VRFDetail:
         """Get VRF details"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'vrfs/{id}/',
@@ -1249,6 +1323,7 @@ class _GeneratedEndpoints:
 
     def vrfs_ip_forwarding_sources_list(self, id: str, **params: Any) -> list[IPForwardingControl]:
         """Inspect current native IP forwarding controls"""
+        id = self._path_param(id)
         return self._request(
             'GET',
             f'vrfs/{id}/ip-forwarding-sources/',

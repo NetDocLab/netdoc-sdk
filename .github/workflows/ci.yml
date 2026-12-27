@@ -60,6 +60,9 @@ jobs:
       - name: make lint
         run: make lint
         working-directory: netdoc-sdk
+      - name: make doc
+        run: make doc
+        working-directory: netdoc-sdk
   unit-test:
     needs: lint
     runs-on: ubuntu-24.04
@@ -152,7 +155,7 @@ jobs:
       - name: Checkout (SDK)
         uses: actions/checkout@v6
       - name: Run Snyk
-        uses: snyk/actions/python@master
+        uses: snyk/actions/python@11b673cfb4b0dc0d860a1323caa199d54950dcce  # master
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         with:
