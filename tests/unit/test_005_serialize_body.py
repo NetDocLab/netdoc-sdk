@@ -58,3 +58,7 @@ class TestSerializeBody:
     def test_only_none_keywords_with_no_body_returns_none(self):
         """Only None keywords with no body should return None."""
         assert NetDocClient._serialize_body(None, code=None) is None
+
+    def test_none_in_a_mapping_is_sent(self):
+        """A mapping is sent as it is: it is how to send an explicit null."""
+        assert NetDocClient._serialize_body({'site': None}) == {'site': None}
