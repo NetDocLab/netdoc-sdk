@@ -100,7 +100,7 @@ class NetDocClient(_NetDocClientBase):
                 )
             except httpx.TimeoutException as exc:
                 raise ConnectionError(f'Request timed out: {exc}') from exc
-            except httpx.TransportError as exc:
+            except httpx.RequestError as exc:
                 raise ConnectionError(f'Failed to connect: {exc}') from exc
 
             if self._is_ok(response.status_code, expected):
@@ -207,7 +207,7 @@ class NetDocSyncClient(_NetDocClientBase):
                 )
             except httpx.TimeoutException as exc:
                 raise ConnectionError(f'Request timed out: {exc}') from exc
-            except httpx.TransportError as exc:
+            except httpx.RequestError as exc:
                 raise ConnectionError(f'Failed to connect: {exc}') from exc
 
             if self._is_ok(response.status_code, expected):
