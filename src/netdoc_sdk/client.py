@@ -38,7 +38,6 @@ class NetDocClient(_NetDocClientBase):
     def _make_client(self) -> httpx.AsyncClient:
         return httpx.AsyncClient(
             base_url=self.base_url,
-            cookies=self.cookies,
             headers=self._build_headers(),
             timeout=self.timeout,
             transport=self.transport,
@@ -143,7 +142,6 @@ class NetDocSyncClient(_NetDocClientBase):
     def _make_client(self) -> httpx.Client:
         return httpx.Client(
             base_url=self.base_url,
-            cookies=self.cookies,
             headers=self._build_headers(),
             timeout=self.timeout,
             transport=self.transport,

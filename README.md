@@ -97,7 +97,7 @@ client = await NetDocClient.from_credentials('https://netdoc.example.com', 'user
 | `timeout` | `30.0` | Request timeout in seconds |
 | `max_retries` | `5` | Retries after a `429` response, honouring `Retry-After` |
 | `verify` | `True` | TLS certificate verification; keep it enabled in production |
-| `headers`, `cookies` | `None` | Added to every request |
+| `headers` | `None` | Added to every request |
 | `transport`, `client_kwargs` | `None` | Passed to the underlying `httpx2` client |
 
 The base URL may be given with or without the `/api/v1` suffix.
