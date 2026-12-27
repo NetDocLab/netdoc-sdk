@@ -60,7 +60,8 @@ def test_role_permissions(client_as, role, allowed):
 
 
 def test_only_a_superuser_manages_tenants(client_as):
-    assert client_as('superuser').tenants_list().count >= 0
+    tenants = client_as('superuser').tenants_list()
+    assert 'tenant-a' in [tenant.name for tenant in tenants.results]
 
 
 def test_only_a_collector_claims_jobs(admin):
