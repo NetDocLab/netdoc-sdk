@@ -68,7 +68,7 @@ mypy = ">=1.7"
 ruff = ">=0.1"
 
 # Development tools
-datamodel-code-generator = {extras = ["http"], version = ">=0.66.3,<0.82.0"}
+datamodel-code-generator = ">=0.66.3,<0.82.0"
 pyyaml = ">=6.0"
 
 # Documentation
