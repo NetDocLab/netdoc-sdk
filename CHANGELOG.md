@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.0](https://github.com/NetDocLab/netdoc-sdk/compare/v0.8.3...v1.0.0) (2026-12-27)
+
+
+### ⚠ BREAKING CHANGES
+
+* Severity is removed from netdoc_sdk.models.core. Use LogLevelEnum from the generated models.
+
+### Bug Fixes
+
+* second SDK code review ([#119](https://github.com/NetDocLab/netdoc-sdk/issues/119)) ([52ba7ef](https://github.com/NetDocLab/netdoc-sdk/commit/52ba7eff6c9d2de1ca8cb7ec8d377a3b43c97956))
+
 ## [0.8.3](https://github.com/NetDocLab/netdoc-sdk/compare/v0.8.2...v0.8.3) (2026-12-27)
 
 
