@@ -53,16 +53,6 @@ def admin_sync_client(db, live_server):
 
 
 @pytest.fixture
-def collector_client(db, live_server):
-    return _token_client(NetDocClient, live_server, 'collector')
-
-
-@pytest.fixture
-def collector_sync_client(db, live_server):
-    return _token_client(NetDocSyncClient, live_server, 'collector')
-
-
-@pytest.fixture
 async def admin_client_by_password(db, live_server):
     """Async admin client authenticated through `from_credentials()`."""
     user = await sync_to_async(_create_user)('admin')
