@@ -22,26 +22,34 @@ workflow, tooling, and conventions used in this project.
 
 - Python `>=3.12, <3.14`
 - [Poetry](https://python-poetry.org/) for dependency management
-- [pre-commit](https://pre-commit.com/) for local code quality hooks
+- A checkout of the private backend `NetDocLab/netdoc` next to this repository
+  (`../netdoc`): Poetry installs it as a development dependency, the tests load its
+  Django settings and `update_data.py` reads its `openapi.yaml`
+- PostgreSQL and Redis for the integration tests
 
 ---
 
 ## Local Setup
 
 ```bash
-# Clone the repository
-git clone https://github.com/netdoclab/netdoc-sdk.git
+git clone https://github.com/NetDocLab/netdoc.git
+git clone https://github.com/NetDocLab/netdoc-sdk.git
 cd netdoc-sdk
 
-# Install dependencies (including dev extras)
-poetry install
+make install
+poetry run pre-commit install --hook-type pre-commit --hook-type commit-msg
+```
 
-# Install pre-commit hooks
-pre-commit install
-pre-commit install --hook-type commit-msg
+Both test suites need the backend settings in the environment. These are the values
+used by the CI (`.github/workflows/ci.yml`), for a local PostgreSQL whose user can
+create databases:
 
-# Verify the setup
-make check
+```bash
+export DB_NAME=netdoc_db DB_USERNAME=netdoc_user DB_PASSWORD=netdoc_pass DB_HOST=localhost
+export DJANGO_ALLOWED_HOSTS='*' SECURE_SSL_REDIRECT=false CELERY_BROKER_URL=not-used-in-tests
+export DJANGO_SECRET_KEY=django-insecure-CHANGE-ME-IN-PRODUCTION
+export DJANGO_ENCRYPTION_KEY=django-insecure-CHANGE-ME-IN-PRODUCTION-ERR=
+export SDK_STRICT=true  # reject response fields unknown to the models
 ```
 
 ---
@@ -49,28 +57,27 @@ make check
 ## Project Structure
 
 ```text
-├── src/
-│   └── netdoc_sdk/         # Production package
-│       ├── __init__.py
-│       ├── client.py
-│       ├── exceptions.py
-│       ├── models
-│           ├── __init__.py
-│           ├── core.py
-│           └── snapshots.py
+├── src/netdoc_sdk/         # Package, see docs/reference/netdoc_sdk.md
 ├── tests/
-│   ├── conftest.py
-│   ├── factories.py
-│   ├── core/               # Integration tests
-│   ├── sdk/                # Contract tests
-│   └── unit/               # Unit tests
-├── .github/
-│   └── workflows/
-│       ├── ci.yml          # Runs on every pull request
-│       └── release.yml     # Runs on merge to main
+│   ├── unit/               # No server: structure and mocked HTTP
+│   └── integration/        # Against the real backend (core, discovery, inventory)
+├── docs/                   # MkDocs sources (README and CONTRIBUTING are symlinks)
+├── .github/workflows/
+│   ├── ci.yml              # Lint, tests and Snyk on every pull request
+│   └── cd.yml              # release-please and PyPI publishing on main
+├── update_data.py          # Generates models and endpoint methods
 ├── .pre-commit-config.yaml
 ├── pyproject.toml
 └── Makefile
+```
+
+Tests come in pairs: `test_*.py` for the async client and `test_*-sync.py` for the
+sync one.
+
+To update the generated files after a backend API change:
+
+```bash
+poetry run python update_data.py
 ```
 
 ---
@@ -86,7 +93,7 @@ Branch names should reflect the type and scope of the change:
 ```bash
 git checkout -b fix/null-value-credential-serializer
 git checkout -b feat/retry-logic-5xx
-git checkout -b chore/bump-httpx-0-27
+git checkout -b chore/bump-ruff
 ```
 
 ### 2. Make your change
@@ -96,14 +103,13 @@ Add or update tests in `tests/` to cover your change.
 
 ### 3. Check locally
 
-Run all pre-commit hooks before pushing:
-
 ```bash
-make check       # pre-commit run --all-files
-make test        # pytest with coverage
+make lint        # ruff, pre-commit hooks and mypy
+make test        # lint, unit tests and integration tests
+make doc         # mkdocs build --strict
 ```
 
-Both commands must pass cleanly before opening a pull request.
+All of them must pass before opening a pull request.
 
 ### 4. Commit
 
@@ -114,12 +120,11 @@ The `conventional-pre-commit` hook will reject commits that do not comply.
 
 - Target branch: `main`
 - The CI pipeline runs automatically on every push
-- The pull request cannot be merged until CI is green and at least one review is approved
+- CI must be green and at least one review approved before merging
 
 ### 6. Merge
 
-Merges use **squash merge** to keep `main` linear.
-The branch is deleted after merge.
+Delete the branch after the merge.
 
 ### 7. Release
 
@@ -162,14 +167,8 @@ The format is:
 
 ### Scope
 
-Use the module name as scope:
-
-```text
-feat(client):     src/netdoc_sdk/client.py
-fix(models):      src/netdoc_sdk/models.py
-fix(exceptions):  src/netdoc_sdk/exceptions.py
-chore(builders):  src/netdoc_sdk/builders.py
-```
+Use the module or area name as scope, for example `client`, `models`, `exceptions`
+or `deps`.
 
 ### Examples
 
@@ -178,10 +177,10 @@ chore(builders):  src/netdoc_sdk/builders.py
 git commit -m "feat(client): add retry logic on 5xx responses"
 
 # Bug fix → 0.1.9 → 0.1.10
-git commit -m "fix(models): handle null value in credential serializer"
+git commit -m "fix(client): map proxy errors to ConnectionError"
 
 # Dependencies
-git commit -m "chore(deps): bump httpx from 0.26 to 0.27"
+git commit -m "chore(deps): bump ruff"
 
 # Documentation
 git commit -m "docs: add authentication example to README"
@@ -190,10 +189,9 @@ git commit -m "docs: add authentication example to README"
 git commit -m "feat!: remove deprecated v1 authentication method"
 
 # Breaking change with migration notes
-git commit -m "feat(auth): replace API key with OAuth2 token
+git commit -m "feat(client): return typed pages
 
-BREAKING CHANGE: ApiKeyClient removed, use OAuth2Client instead.
-See the migration guide: https://github.com/dainok/netdoc/wiki/migration-v2"
+BREAKING CHANGE: list methods no longer return plain dictionaries."
 ```
 
 ---
@@ -201,59 +199,38 @@ See the migration guide: https://github.com/dainok/netdoc/wiki/migration-v2"
 ## Running Tests
 
 ```bash
-# Run full test suite with coverage report
-make test
+make unit-test           # unit tests with coverage
+make integration-test    # requires PostgreSQL
 
-# Run a specific test file
-pytest tests/unit/test_001_normalize_base_url.py -v
-
-# Run a specific test function
-pytest tests/unit/test_001_normalize_base_url.py::test_trailing_slash -v
-
-# Run only unit tests
-pytest tests/unit/ -v
-
-# Run with coverage and open the HTML report
-pytest --cov=netdoc_sdk --cov-report=html
-open htmlcov/index.html
+# A single file or test
+poetry run pytest tests/unit/test_001_normalize_base_url.py
+poetry run pytest tests/unit/test_012_public_api.py::test_every_exported_name_exists --no-cov
 ```
 
-The minimum required coverage is **80%**. The CI pipeline enforces this threshold
-and will fail if it is not met.
+The minimum required coverage is **80%**, measured on the unit tests. A test marked
+`xfail` documents a known defect: remove the marker once it is fixed.
 
 ---
 
 ## Code Quality
 
-All checks are configured in `pyproject.toml` and run automatically on commit
-via `pre-commit`. You can also run them manually:
+Checks are configured in `pyproject.toml` and `.pre-commit-config.yaml`.
+`make lint` runs all of them; outside CI it also fixes what it can. Single tools:
 
 ```bash
-# Run all hooks on all files (same as CI)
-make check
-
-# Run only the linter with autofix
-ruff check . --fix
-
-# Run only the formatter
-ruff format .
-
-# Run type checking
-mypy src/
-
-# Run security analysis
-bandit -c pyproject.toml -r src/
+poetry run ruff check . --fix
+poetry run ruff format .
+poetry run mypy src/
+poetry run pre-commit run bandit --all-files
 ```
-
-### Tools in use
 
 | Tool | Purpose |
 |---|---|
-| `ruff` | Linting and formatting (replaces flake8, black, isort, pyupgrade) |
+| `ruff` | Linting and formatting |
 | `mypy` | Static type checking |
 | `bandit` | Security analysis |
 | `markdownlint` | Markdown linting |
-| `pre-commit` | Runs all of the above automatically on commit |
+| `yamlfmt` | YAML formatting |
 
 ---
 
@@ -280,5 +257,4 @@ version numbers or changelogs manually.
    - Uploads the package to PyPI
 
 > **Note:** `chore:`, `docs:`, `test:`, `ci:`, and `refactor:` commits do not
-> trigger a version bump on their own. They are included in the changelog under
-> the next release caused by a `feat:` or `fix:` commit.
+> trigger a release on their own.

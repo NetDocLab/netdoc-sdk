@@ -91,3 +91,9 @@ class TestResponseParsingSyncClient:
         respx.get(f'{BASE}/api/v1/sites/').mock(return_value=httpx.Response(200, content=b''))
         with pytest.raises(ValidationError):
             sync_client.sites_list()
+
+    @respx.mock
+    def test_empty_body_on_optional_model_raises_validation_error(self, sync_client):
+        respx.get(f'{BASE}/api/v1/snapshots/latest/').mock(return_value=httpx.Response(200))
+        with pytest.raises(ValidationError):
+            sync_client.snapshots_latest()

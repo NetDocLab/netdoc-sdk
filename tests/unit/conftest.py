@@ -4,8 +4,8 @@ This module provides pytest fixtures and constants used across all unit tests.
 Unit tests focus on isolated behavior and API contracts using mocked HTTP responses.
 
 Fixtures:
-    - client: Synchronous NetDocClient for testing static attributes
-    - client: Async NetDocClient for HTTP mocking tests
+    - sync_client: NetDocSyncClient for static attributes and HTTP mocking
+    - client: async NetDocClient for HTTP mocking tests
 
 Constants:
     - BASE: Fake NetDoc server URL for all unit tests
@@ -31,7 +31,7 @@ def sync_client():
     that don't require HTTP calls. No mocking or fixtures needed.
 
     Returns:
-        NetDocClient: Client configured with test BASE URL and TOKEN.
+        NetDocSyncClient: Client configured with test BASE URL and TOKEN.
     """
     return NetDocSyncClient(base_url=BASE, token=TOKEN)
 

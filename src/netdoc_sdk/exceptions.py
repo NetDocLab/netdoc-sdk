@@ -19,7 +19,7 @@ Usage:
     from netdoc_sdk import NotFoundError, ValidationError
 
     try:
-        snapshot = await client.snapshots_retrieve("missing")
+        snapshot = await client.snapshots_get("missing")
     except NotFoundError as exc:
         print(f"Not found (status {exc.status_code}): {exc.detail}")
     except ValidationError as exc:
@@ -152,7 +152,7 @@ class NotFoundError(NetDocError):
 
     Example:
         try:
-            snapshot = await client.snapshots_retrieve("missing-id")
+            snapshot = await client.snapshots_get("missing-id")
         except NotFoundError:
             print("Snapshot does not exist")
     """
@@ -269,7 +269,7 @@ class ValidationError(NetDocError):
 
     Example:
         try:
-            site = await client.site_create(SiteCreate(name=""))
+            site = await client.sites_add(SiteDetailRequest(name=""))
         except ValidationError as exc:
             print(f"Validation failed: {exc.errors}")
             # Output: {"name": ["This field may not be blank"]}

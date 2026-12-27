@@ -51,3 +51,10 @@ class TestContextManagerSyncClient:
         _ = c.client  # force initialisation
         c.close()
         assert c._client is None
+
+    def test_enter_reuses_an_open_client(self):
+        """Entering the context must not leak a pool that is already open."""
+        c = NetDocClient(base_url=BASE, token=TOKEN)
+        opened = c.client
+        with c:
+            assert c.client is opened

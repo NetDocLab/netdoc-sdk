@@ -123,3 +123,13 @@ class TestErrorMappingrSyncClient:
         )
         with pytest.raises(ServerError):
             client.sites_list()
+
+    @respx.mock
+    def test_429_negative_retry_after_does_not_break_the_retry(self, client):
+        client.max_retries = 1
+        route = respx.get(f'{BASE}/api/v1/sites/').mock(
+            return_value=httpx.Response(429, headers={'Retry-After': '-1'})
+        )
+        with pytest.raises(RateLimitError):
+            client.sites_list()
+        assert route.call_count == 2

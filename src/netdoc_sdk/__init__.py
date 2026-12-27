@@ -8,7 +8,7 @@ Quick Start:
     from netdoc_sdk import NetDocClient
 
     async with NetDocClient(base_url="https://netdoc.example.com", token="...") as client:
-        snapshots = await client.snapshots_list()
+        page = await client.snapshots_list()
 
 Available Exports:
 
@@ -28,12 +28,13 @@ Available Exports:
         - MethodNotAllowedError: The endpoint does not support the requested method (405)
 
     Models:
-        Pydantic models for request and response payloads are exported automatically.
+        Pydantic models for request and response payloads live in
+        ``netdoc_sdk.models._generated_models``.
 
 See https://github.com/netdoclab/netdoc-sdk for documentation.
 """
 
-from netdoc_sdk.client import NetDocClient
+from netdoc_sdk.client import NetDocClient, NetDocSyncClient
 from netdoc_sdk.exceptions import (
     AuthenticationError,
     ConnectionError,
@@ -45,10 +46,6 @@ from netdoc_sdk.exceptions import (
     ServerError,
     ValidationError,
 )
-from netdoc_sdk.models import _generated_models  # noqa: F401
-
-models = [name for name in dir('_generated_models') if not name.startswith('_')]
-
 
 __all__ = [
     'AuthenticationError',
@@ -56,10 +53,10 @@ __all__ = [
     'MethodNotAllowedError',
     'NetDocClient',
     'NetDocError',
+    'NetDocSyncClient',
     'NotFoundError',
     'PermissionDeniedError',
     'RateLimitError',
     'ServerError',
     'ValidationError',
-    *models,
 ]

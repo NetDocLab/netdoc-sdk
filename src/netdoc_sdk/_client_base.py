@@ -16,7 +16,7 @@ from collections.abc import Iterable, Mapping
 from typing import Any
 
 import httpx2 as httpx
-from pydantic import BaseModel
+from pydantic import BaseModel, TypeAdapter
 
 from netdoc_sdk._generated_endpoints import JsonMapping, _GeneratedEndpoints
 from netdoc_sdk.exceptions import (
@@ -145,8 +145,8 @@ class _NetDocClientBase(_GeneratedEndpoints):
             logger.warning('Retry-After header missing; using %.1fs', default)
             return default
         try:
-            return float(value)
-        except (ValueError, TypeError):
+            return max(float(value), 0.0)
+        except ValueError:
             logger.warning('Retry-After value %r is invalid; using %.1fs', value, default)
             return default
 
@@ -193,8 +193,6 @@ class _NetDocClientBase(_GeneratedEndpoints):
         This logic is shared by both sync and async implementations so that the
         same validation and edge-case handling is applied consistently.
         """
-        from pydantic import TypeAdapter
-
         if not response_model and not response.content:
             return None
 
@@ -205,7 +203,7 @@ class _NetDocClientBase(_GeneratedEndpoints):
         if response_model and not response.content:
             req = response.request
             raise ValidationError(
-                f'Expected {response_model.__name__} but got nothing',
+                f'Expected {response_model} but got nothing',
                 errors='',
                 detail=f'{req.method} {req.url}',
                 body='',
