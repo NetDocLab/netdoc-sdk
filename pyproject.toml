@@ -49,6 +49,10 @@ build-backend = "hatchling.build"
 # Poetry
 # ---------------------------------------------------------------------------
 
+# Required by `cyclonedx-py poetry` to build the dev SBOM (see `make update`).
+[tool.poetry]
+name = "netdoc-sdk"
+
 [tool.poetry.group.dev.dependencies]
 # Testing (unit tests)
 pre-commit = "^4.5.1"
