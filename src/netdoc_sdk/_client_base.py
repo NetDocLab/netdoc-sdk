@@ -1,14 +1,6 @@
-"""Shared base implementation for the sync and async NetDoc clients.
+"""Logic shared by the two clients, without I/O.
 
-All endpoint methods are defined here as plain ``def`` calls that delegate to
-``self._request(...)``. This keeps the public API consistent whether the
-underlying transport is synchronous or asynchronous.
-
-Subclasses must implement:
-    - ``_request`` (sync or async)
-    - ``_make_client`` (returns ``httpx.Client`` or ``httpx.AsyncClient``)
-    - the context manager protocol (``__enter__``/``__exit__`` or async equivalents)
-    - ``from_credentials`` as a classmethod
+The endpoint methods come from the generated mixin; each client implements `_request`.
 """
 
 import logging
@@ -35,7 +27,7 @@ logger = logging.getLogger('netdoc_sdk')
 
 
 class _NetDocClientBase(_GeneratedEndpoints):
-    """Shared logic for both the sync and async NetDoc clients."""
+    """Settings, URLs, bodies and responses common to both clients."""
 
     api_prefix = 'api/v1'
 
@@ -51,6 +43,7 @@ class _NetDocClientBase(_GeneratedEndpoints):
         transport: Any | None = None,
         verify: bool = True,
     ) -> None:
+        """Store the connection settings; nothing is opened yet."""
         self.base_url = self._normalize_base_url(base_url)
         self.extra_headers = dict(headers or {})
         self.tenant_id = tenant_id
@@ -69,6 +62,7 @@ class _NetDocClientBase(_GeneratedEndpoints):
 
     @staticmethod
     def _normalize_base_url(base_url: str) -> str:
+        """Strip the trailing slash and `/api/v1`, keeping any proxy prefix."""
         url = httpx.URL(base_url.rstrip('/') or 'http://localhost')
         path = url.path.rstrip('/')
         if path.endswith('/api/v1'):
@@ -86,6 +80,7 @@ class _NetDocClientBase(_GeneratedEndpoints):
         return headers
 
     def _api_path(self, path: str) -> str:
+        """Return the endpoint path under the API prefix."""
         return f'{self.api_prefix}/{path.lstrip("/")}'
 
     @staticmethod
@@ -97,6 +92,7 @@ class _NetDocClientBase(_GeneratedEndpoints):
 
     @staticmethod
     def _clean_params(params: Mapping[str, Any] | None) -> dict[str, Any] | None:
+        """Drop the query parameters that are None."""
         if not params:
             return None
         cleaned = {k: v for k, v in params.items() if v is not None}
@@ -104,6 +100,7 @@ class _NetDocClientBase(_GeneratedEndpoints):
 
     @staticmethod
     def _serialize_body(body: JsonMapping | None = None, **fields: Any) -> dict[str, Any] | None:
+        """Merge a mapping or model with the keyword fields into a JSON body."""
         merged: dict[str, Any] = {}
         if body is not None:
             if isinstance(body, BaseModel):
@@ -131,6 +128,7 @@ class _NetDocClientBase(_GeneratedEndpoints):
     def _expected_set(
         expected_status: int | Iterable[int],
     ) -> set[int]:
+        """Return the accepted status codes as a set."""
         if isinstance(expected_status, int):
             return {expected_status}
         return set(expected_status)
@@ -199,11 +197,7 @@ class _NetDocClientBase(_GeneratedEndpoints):
         response_model: Any,
         expected: set[int],
     ) -> Any:
-        """Deserialize a successful response into the expected model.
-
-        This logic is shared by both sync and async implementations so that the
-        same validation and edge-case handling is applied consistently.
-        """
+        """Turn a successful response into its model, or None if empty."""
         if not response_model and not response.content:
             return None
 

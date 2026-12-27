@@ -17,22 +17,19 @@ if TYPE_CHECKING:
 
 
 class NetDocClient(_NetDocClientBase):
-    """Asynchronous client for the NetDoc API.
-
-    Intended for use in asyncio environments such as async collectors, FastAPI
-    applications, and other non-blocking services. Endpoint methods inherited
-    from ``_NetDocClientBase`` must be awaited by the caller.
-    """
+    """Client for asyncio code: endpoint methods must be awaited."""
 
     _client: httpx.AsyncClient | None = None
 
     @property
     def client(self) -> httpx.AsyncClient:
+        """The async HTTP client, created on first use."""
         if self._client is None:
             self._client = self._make_client()
         return self._client
 
     def _make_client(self) -> httpx.AsyncClient:
+        """Build the async HTTP client from the settings."""
         return httpx.AsyncClient(
             base_url=self.base_url,
             headers=self._build_headers(),
@@ -48,10 +45,12 @@ class NetDocClient(_NetDocClientBase):
             self._client = None
 
     async def __aenter__(self) -> NetDocClient:
+        """Open the connection pool."""
         _ = self.client  # reuse the connection pool if it is already open
         return self
 
     async def __aexit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:
+        """Close the connection pool."""
         await self.close()
 
     @classmethod
@@ -78,6 +77,7 @@ class NetDocClient(_NetDocClientBase):
         params: Mapping[str, Any] | None = None,
         response_model: Any = None,
     ) -> Any:
+        """Send a request, retrying when rate limited, and parse the response."""
         request_headers = self._request_headers(method, headers)
         expected = self._expected_set(expected_status)
 
@@ -102,23 +102,19 @@ class NetDocClient(_NetDocClientBase):
 
 
 class NetDocSyncClient(_NetDocClientBase):
-    """Synchronous client for the NetDoc API.
-
-    Intended for use in thread-based collectors, scripts, and other contexts
-    where an asyncio event loop is not available or desirable. Endpoint methods
-    inherited from ``_NetDocClientBase`` return values directly and do not
-    require ``await``.
-    """
+    """Client for blocking code: endpoint methods return values directly."""
 
     _client: httpx.Client | None = None
 
     @property
     def client(self) -> httpx.Client:
+        """The sync HTTP client, created on first use."""
         if self._client is None:
             self._client = self._make_client()
         return self._client
 
     def _make_client(self) -> httpx.Client:
+        """Build the sync HTTP client from the settings."""
         return httpx.Client(
             base_url=self.base_url,
             headers=self._build_headers(),
@@ -134,10 +130,12 @@ class NetDocSyncClient(_NetDocClientBase):
             self._client = None
 
     def __enter__(self) -> NetDocSyncClient:
+        """Open the connection pool."""
         _ = self.client  # reuse the connection pool if it is already open
         return self
 
     def __exit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:
+        """Close the connection pool."""
         self.close()
 
     @classmethod
@@ -164,6 +162,7 @@ class NetDocSyncClient(_NetDocClientBase):
         params: Mapping[str, Any] | None = None,
         response_model: Any = None,
     ) -> Any:
+        """Send a request, retrying when rate limited, and parse the response."""
         request_headers = self._request_headers(method, headers)
         expected = self._expected_set(expected_status)
 
