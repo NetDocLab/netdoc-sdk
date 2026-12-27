@@ -95,7 +95,7 @@ class _GeneratedEndpoints:
         method: str,
         path: str,
         *,
-        expected_status: int | Iterable[int] | None = None,
+        expected_status: int | Iterable[int],
         headers: Mapping[str, str] | None = None,
         json: Any | None = None,
         params: Mapping[str, Any] | None = None,

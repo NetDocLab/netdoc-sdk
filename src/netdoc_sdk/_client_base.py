@@ -131,19 +131,11 @@ class _NetDocClientBase(_GeneratedEndpoints):
 
     @staticmethod
     def _expected_set(
-        expected_status: int | Iterable[int] | None,
+        expected_status: int | Iterable[int],
     ) -> set[int]:
-        if expected_status is None:
-            return set()
         if isinstance(expected_status, int):
             return {expected_status}
         return set(expected_status)
-
-    @staticmethod
-    def _is_ok(status_code: int, expected: set[int]) -> bool:
-        if not expected:
-            return 200 <= status_code < 300
-        return status_code in expected
 
     def _parse_retry_after(self, value: str | None) -> float:
         """Return the number of seconds to wait before retrying a 429 response."""

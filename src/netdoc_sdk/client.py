@@ -77,7 +77,7 @@ class NetDocClient(_NetDocClientBase):
         method: str,
         path: str,
         *,
-        expected_status: int | Iterable[int] | None = None,
+        expected_status: int | Iterable[int],
         headers: Mapping[str, str] | None = None,
         json: Any | None = None,
         params: Mapping[str, Any] | None = None,
@@ -101,7 +101,7 @@ class NetDocClient(_NetDocClientBase):
             except httpx.RequestError as exc:
                 raise ConnectionError(f'Failed to connect: {exc}') from exc
 
-            if self._is_ok(response.status_code, expected):
+            if response.status_code in expected:
                 break
 
             if response.status_code == 429 and attempt < self.max_retries:
@@ -182,7 +182,7 @@ class NetDocSyncClient(_NetDocClientBase):
         method: str,
         path: str,
         *,
-        expected_status: int | Iterable[int] | None = None,
+        expected_status: int | Iterable[int],
         headers: Mapping[str, str] | None = None,
         json: Any | None = None,
         params: Mapping[str, Any] | None = None,
@@ -206,7 +206,7 @@ class NetDocSyncClient(_NetDocClientBase):
             except httpx.RequestError as exc:
                 raise ConnectionError(f'Failed to connect: {exc}') from exc
 
-            if self._is_ok(response.status_code, expected):
+            if response.status_code in expected:
                 break
 
             if response.status_code == 429 and attempt < self.max_retries:
