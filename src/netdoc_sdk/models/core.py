@@ -29,7 +29,11 @@ _HIDDEN_IN_REPR = ('token', 'claim_token', 'inventory', 'credentials')
 class APIModel(BaseModel):
     """Base model that tolerates additional API fields and logs them."""
 
-    model_config = ConfigDict(extra='forbid' if _STRICT_EXTRA else 'ignore')
+    model_config = ConfigDict(
+        extra='forbid' if _STRICT_EXTRA else 'ignore',
+        # Validation errors end up in logs: they must not quote passwords or tokens
+        hide_input_in_errors=True,
+    )
 
     @model_validator(mode='before')
     @classmethod
