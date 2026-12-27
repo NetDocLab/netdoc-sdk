@@ -23,9 +23,11 @@ workflow, tooling, and conventions used in this project.
 - Python `>=3.12, <3.14`
 - [Poetry](https://python-poetry.org/) for dependency management
 - A checkout of the private backend `NetDocLab/netdoc` next to this repository
-  (`../netdoc`): Poetry installs it as a development dependency, the tests load its
-  Django settings and `update_data.py` reads its `openapi.yaml`
-- PostgreSQL and Redis for the integration tests
+  (`../netdoc`): Poetry installs it as a development dependency, the integration
+  tests load its Django settings and `update_data.py` reads its `openapi.yaml`.
+  Without access to the backend you can edit code and documentation, but not run
+  `make install`
+- PostgreSQL for the integration tests
 
 ---
 
@@ -40,7 +42,7 @@ make install
 poetry run pre-commit install --hook-type pre-commit --hook-type commit-msg
 ```
 
-Both test suites need the backend settings in the environment. These are the values
+The integration tests need the backend settings in the environment. These are the values
 used by the CI (`.github/workflows/ci.yml`), for a local PostgreSQL whose user can
 create databases:
 
@@ -50,6 +52,8 @@ export DJANGO_ALLOWED_HOSTS='*' SECURE_SSL_REDIRECT=false CELERY_BROKER_URL=not-
 export DJANGO_SECRET_KEY=django-insecure-CHANGE-ME-IN-PRODUCTION
 export DJANGO_ENCRYPTION_KEY=django-insecure-CHANGE-ME-IN-PRODUCTION-ERR=
 export SDK_STRICT=true  # reject response fields unknown to the models
+# Only to run pytest by hand: make integration-test sets it
+export DJANGO_SETTINGS_MODULE=netdoc.settings.test
 ```
 
 ---
@@ -59,8 +63,9 @@ export SDK_STRICT=true  # reject response fields unknown to the models
 ```text
 ├── src/netdoc_sdk/         # Package, see docs/reference/netdoc_sdk.md
 ├── tests/
-│   ├── unit/               # No server: structure and mocked HTTP
-│   └── integration/        # Against the real backend (core, discovery, inventory)
+│   ├── conftest.py         # Runs every test with both clients
+│   ├── unit/               # No backend, no network: structure and mocked HTTP
+│   └── integration/        # Against the real backend and its database
 ├── docs/                   # MkDocs sources (README and CONTRIBUTING are symlinks)
 ├── .github/workflows/
 │   ├── ci.yml              # Lint, tests and Snyk on every pull request
@@ -71,8 +76,9 @@ export SDK_STRICT=true  # reject response fields unknown to the models
 └── Makefile
 ```
 
-Most tests come in pairs: `test_*.py` for the async client and `test_*-sync.py` for
-the sync one.
+Write each test once: ask for the `client_factory` fixture, or one built on it
+(`client`, `client_as`, `admin`), and it runs with both clients. Tests are plain
+functions, also for the async client.
 
 To update the generated files after a backend API change:
 
@@ -203,8 +209,8 @@ make unit-test           # unit tests with coverage
 make integration-test    # requires PostgreSQL
 
 # A single file or test
-poetry run pytest tests/unit/test_001_normalize_base_url.py
-poetry run pytest tests/unit/test_012_public_api.py::test_every_exported_name_exists --no-cov
+poetry run pytest tests/unit/test_client.py
+poetry run pytest tests/unit/test_public_api.py::test_every_exported_name_exists --no-cov
 ```
 
 The minimum required coverage is **80%**, measured on the unit tests. A test marked

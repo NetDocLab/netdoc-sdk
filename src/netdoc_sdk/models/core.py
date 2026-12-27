@@ -21,14 +21,19 @@ logger = logging.getLogger('netdoc_sdk')
 # Serialization context that reveals SecretStr values, used only for request bodies
 SEND_CONTEXT = 'send'
 
-# Fields the SDK and its users read as plain strings, but that repr() must not show
-_HIDDEN_IN_REPR = ('token', 'claim_token')
+# Fields the SDK and its users read as plain values, but that repr() must not show.
+# A job claim carries the device passwords in 'inventory' and 'credentials'.
+_HIDDEN_IN_REPR = ('token', 'claim_token', 'inventory', 'credentials')
 
 
 class APIModel(BaseModel):
     """Base model that tolerates additional API fields and logs them."""
 
-    model_config = ConfigDict(extra='forbid' if _STRICT_EXTRA else 'ignore')
+    model_config = ConfigDict(
+        extra='forbid' if _STRICT_EXTRA else 'ignore',
+        # Validation errors end up in logs: they must not quote passwords or tokens
+        hide_input_in_errors=True,
+    )
 
     @model_validator(mode='before')
     @classmethod

@@ -193,38 +193,6 @@
       "version": "3.11.1"
     },
     {
-      "bom-ref": "asttokens@3.0.1",
-      "description": "Annotate AST trees with source code positions",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "15a3ebc0f43c2d0a50eeafea25e19046c68398e487b9f1f5b517f7c0f40f976a"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/asttokens/#asttokens-3.0.1-py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "71a4ee5de0bde6a31d64f6b13f2293ac190344478f081c3d1bccfcf5eacb0cb7"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/asttokens/#asttokens-3.0.1.tar.gz"
-        }
-      ],
-      "name": "asttokens",
-      "purl": "pkg:pypi/asttokens@3.0.1",
-      "type": "library",
-      "version": "3.0.1"
-    },
-    {
       "bom-ref": "attrs@26.1.0",
       "description": "Classes Without Boilerplate",
       "externalReferences": [
@@ -5341,47 +5309,11 @@
         {
           "name": "cdx:poetry:group",
           "value": "dev"
-        },
-        {
-          "name": "cdx:python:package:required-extra",
-          "value": "http"
         }
       ],
       "purl": "pkg:pypi/datamodel-code-generator@0.81.0",
       "type": "library",
       "version": "0.81.0"
-    },
-    {
-      "bom-ref": "decorator@5.2.1",
-      "description": "Decorators for Humans",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "d316bb415a2d9e2d2b3abcc4084c6502fc09240e292cd76a76afc106a1c8e04a"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/decorator/#decorator-5.2.1-py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "65f266143752f734b0a7cc83c46f4618af75b8c5911b00ccb61d0ac9b6da0360"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/decorator/#decorator-5.2.1.tar.gz"
-        }
-      ],
-      "name": "decorator",
-      "purl": "pkg:pypi/decorator@5.2.1",
-      "type": "library",
-      "version": "5.2.1"
     },
     {
       "bom-ref": "defusedxml@0.7.1",
@@ -5597,38 +5529,6 @@
       "version": "0.29.0"
     },
     {
-      "bom-ref": "executing@2.2.1",
-      "description": "Get the currently executing AST node of a frame, and other information",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "760643d3452b4d777d295bb167ccc74c64a81df23fb5e08eff250c425a4b2017"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/executing/#executing-2.2.1-py2.py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "3632cc370565f6648cc328b32435bd120a1e4ebb20c77e3fdde9a13cd1e533c4"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/executing/#executing-2.2.1.tar.gz"
-        }
-      ],
-      "name": "executing",
-      "purl": "pkg:pypi/executing@2.2.1",
-      "type": "library",
-      "version": "2.2.1"
-    },
-    {
       "bom-ref": "filelock@4.7.0",
       "description": "A platform independent file lock.",
       "externalReferences": [
@@ -5757,38 +5657,6 @@
       "version": "2.1.0"
     },
     {
-      "bom-ref": "griffelib@2.0.2",
-      "description": "Signatures for entire Python programs. Extract the structure, the frame, the skeleton of your project, to generate API documentation or find breaking changes in your API.",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "925c857658fb1ba40c0772c37acbc2ab650bd794d9c1b9726922e36ea4117ea1"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/griffelib/#griffelib-2.0.2-py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "3cf20b3bc470e83763ffbf236e0076b1211bac1bc67de13daf494640f2de707e"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/griffelib/#griffelib-2.0.2.tar.gz"
-        }
-      ],
-      "name": "griffelib",
-      "purl": "pkg:pypi/griffelib@2.0.2",
-      "type": "library",
-      "version": "2.0.2"
-    },
-    {
       "bom-ref": "h11@0.16.0",
       "description": "A pure-Python, bring-your-own-I/O implementation of HTTP/1.1",
       "externalReferences": [
@@ -5821,7 +5689,7 @@
       "version": "0.16.0"
     },
     {
-      "bom-ref": "httpcore@1.0.9",
+      "bom-ref": "httpcore2@2.18.2",
       "description": "A minimal low-level HTTP client.",
       "externalReferences": [
         {
@@ -5829,63 +5697,31 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55"
+              "content": "cd1679a427a9ae15145b8c5489d38f1a2e3eaf800c6172ad5047c4eb0fececf9"
             }
           ],
           "type": "distribution",
-          "url": "https://pypi.org/simple/httpcore/#httpcore-1.0.9-py3-none-any.whl"
+          "url": "https://pypi.org/simple/httpcore2/#httpcore2-2.18.2-py3-none-any.whl"
         },
         {
           "comment": "from legacy-api",
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "6e34463af53fd2ab5d807f399a9b45ea31c3dfa2276f15a2c3f00afff6e176e8"
+              "content": "a794e9d7aecebfa87b67cb0d1b4db07eb307ffb7775c6c95c7f9de2e7b1c791d"
             }
           ],
           "type": "distribution",
-          "url": "https://pypi.org/simple/httpcore/#httpcore-1.0.9.tar.gz"
-        }
-      ],
-      "name": "httpcore",
-      "purl": "pkg:pypi/httpcore@1.0.9",
-      "type": "library",
-      "version": "1.0.9"
-    },
-    {
-      "bom-ref": "httpcore2@2.18.1",
-      "description": "A minimal low-level HTTP client.",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "7efa2a2bb6ee1c499859276252e65083b7ac434f9781a96c9a6d7178b9eec252"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/httpcore2/#httpcore2-2.18.1-py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/httpcore2/#httpcore2-2.18.1.tar.gz"
+          "url": "https://pypi.org/simple/httpcore2/#httpcore2-2.18.2.tar.gz"
         }
       ],
       "name": "httpcore2",
-      "purl": "pkg:pypi/httpcore2@2.18.1",
+      "purl": "pkg:pypi/httpcore2@2.18.2",
       "type": "library",
-      "version": "2.18.1"
+      "version": "2.18.2"
     },
     {
-      "bom-ref": "httpx@0.29.0",
+      "bom-ref": "httpx2@2.18.2",
       "description": "The next generation HTTP client.",
       "externalReferences": [
         {
@@ -5893,60 +5729,28 @@
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1"
+              "content": "fd5a5442460e9ee9ca8c20cb8a804353a6405b53ede0deb63eecc530e357acc9"
             }
           ],
           "type": "distribution",
-          "url": "https://pypi.org/simple/httpx/#httpx-0.29.0-py3-none-any.whl"
+          "url": "https://pypi.org/simple/httpx2/#httpx2-2.18.2-py3-none-any.whl"
         },
         {
           "comment": "from legacy-api",
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593"
+              "content": "2efbda213d2f2d3dc92516b7269b18f038fde2abdaaec9a57f14fa169fee22db"
             }
           ],
           "type": "distribution",
-          "url": "https://pypi.org/simple/httpx/#httpx-0.29.0.tar.gz"
-        }
-      ],
-      "name": "httpx",
-      "purl": "pkg:pypi/httpx@0.29.0",
-      "type": "library",
-      "version": "0.29.0"
-    },
-    {
-      "bom-ref": "httpx2@2.18.1",
-      "description": "The next generation HTTP client.",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "72412b3d2491b60287ed0d261b197e3b1b884212a2054925cc486a8f3d878372"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/httpx2/#httpx2-2.18.1-py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/httpx2/#httpx2-2.18.1.tar.gz"
+          "url": "https://pypi.org/simple/httpx2/#httpx2-2.18.2.tar.gz"
         }
       ],
       "name": "httpx2",
-      "purl": "pkg:pypi/httpx2@2.18.1",
+      "purl": "pkg:pypi/httpx2@2.18.2",
       "type": "library",
-      "version": "2.18.1"
+      "version": "2.18.2"
     },
     {
       "bom-ref": "httpx2-jsfetch@1.0",
@@ -6141,76 +5945,6 @@
       "version": "2.3.0"
     },
     {
-      "bom-ref": "ipython@9.13.0",
-      "description": "IPython: Productive Interactive Computing",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "57f9d4639e20818d328d287c7b549af3d05f12486ea8f2e7f73e52a36ec4d201"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/ipython/#ipython-9.13.0-py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "7e834b6afc99f020e3f05966ced34792f40267d64cb1ea9043886dab0dde5967"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/ipython/#ipython-9.13.0.tar.gz"
-        }
-      ],
-      "name": "ipython",
-      "properties": [
-        {
-          "name": "cdx:poetry:group",
-          "value": "dev"
-        }
-      ],
-      "purl": "pkg:pypi/ipython@9.13.0",
-      "type": "library",
-      "version": "9.13.0"
-    },
-    {
-      "bom-ref": "ipython-pygments-lexers@1.1.1",
-      "description": "Defines a variety of Pygments lexers for highlighting IPython code.",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "a9462224a505ade19a605f71f8fa63c2048833ce50abc86768a0d81d876dc81c"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/ipython-pygments-lexers/#ipython_pygments_lexers-1.1.1-py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "09c0138009e56b6854f9535736f4171d855c8c08a563a0dcd8022f78355c7e81"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/ipython-pygments-lexers/#ipython_pygments_lexers-1.1.1.tar.gz"
-        }
-      ],
-      "name": "ipython-pygments-lexers",
-      "purl": "pkg:pypi/ipython-pygments-lexers@1.1.1",
-      "type": "library",
-      "version": "1.1.1"
-    },
-    {
       "bom-ref": "isoduration@20.11.0",
       "description": "Operations with ISO 8601 durations",
       "externalReferences": [
@@ -6275,38 +6009,6 @@
       "version": "8.0.1"
     },
     {
-      "bom-ref": "jedi@0.19.2",
-      "description": "An autocompletion tool for Python that can be used for text editors.",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "a8ef22bde8490f57fe5c7681a3c83cb58874daf72b4784de3cce5b6ef6edb5b9"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/jedi/#jedi-0.19.2-py2.py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "4770dc3de41bde3966b02eb84fbcf557fb33cce26ad23da12c742fb50ecb11f0"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/jedi/#jedi-0.19.2.tar.gz"
-        }
-      ],
-      "name": "jedi",
-      "purl": "pkg:pypi/jedi@0.19.2",
-      "type": "library",
-      "version": "0.19.2"
-    },
-    {
       "bom-ref": "jinja2@3.1.6",
       "description": "A very fast and expressive template engine.",
       "externalReferences": [
@@ -6334,12 +6036,6 @@
         }
       ],
       "name": "jinja2",
-      "properties": [
-        {
-          "name": "cdx:poetry:group",
-          "value": "dev"
-        }
-      ],
       "purl": "pkg:pypi/jinja2@3.1.6",
       "type": "library",
       "version": "3.1.6"
@@ -10054,38 +9750,6 @@
       "version": "3.0.3"
     },
     {
-      "bom-ref": "matplotlib-inline@0.2.1",
-      "description": "Inline Matplotlib backend for Jupyter",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "d56ce5156ba6085e00a9d54fead6ed29a9c47e215cd1bba2e976ef39f5710a76"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/matplotlib-inline/#matplotlib_inline-0.2.1-py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "e1ee949c340d771fc39e241ea75683deb94762c8fa5f2927ec57c83c4dffa9fe"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/matplotlib-inline/#matplotlib_inline-0.2.1.tar.gz"
-        }
-      ],
-      "name": "matplotlib-inline",
-      "purl": "pkg:pypi/matplotlib-inline@0.2.1",
-      "type": "library",
-      "version": "0.2.1"
-    },
-    {
       "bom-ref": "mergedeep@1.3.4",
       "description": "A deep merge function for \ud83d\udc0d.",
       "externalReferences": [
@@ -10154,38 +9818,6 @@
       "purl": "pkg:pypi/mkdocs@1.6.1",
       "type": "library",
       "version": "1.6.1"
-    },
-    {
-      "bom-ref": "mkdocs-autorefs@1.4.4",
-      "description": "Automatically link across pages in MkDocs.",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "834ef5408d827071ad1bc69e0f39704fa34c7fc05bc8e1c72b227dfdc5c76089"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/mkdocs-autorefs/#mkdocs_autorefs-1.4.4-py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "d54a284f27a7346b9c38f1f852177940c222da508e66edc816a0fa55fc6da197"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/mkdocs-autorefs/#mkdocs_autorefs-1.4.4.tar.gz"
-        }
-      ],
-      "name": "mkdocs-autorefs",
-      "purl": "pkg:pypi/mkdocs-autorefs@1.4.4",
-      "type": "library",
-      "version": "1.4.4"
     },
     {
       "bom-ref": "mkdocs-get-deps@0.2.2",
@@ -10288,80 +9920,6 @@
       "purl": "pkg:pypi/mkdocs-material-extensions@1.3.1",
       "type": "library",
       "version": "1.3.1"
-    },
-    {
-      "bom-ref": "mkdocstrings@1.0.4",
-      "description": "Automatic documentation from sources, for MkDocs.",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "63464b4b29053514f32a1dbbf604e52876d5e638111b0c295ab7ed3cac73ca9b"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/mkdocstrings/#mkdocstrings-1.0.4-py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "3969a6515b77db65fd097b53c1b7aa4ae840bd71a2ee62a6a3e89503446d7172"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/mkdocstrings/#mkdocstrings-1.0.4.tar.gz"
-        }
-      ],
-      "name": "mkdocstrings",
-      "properties": [
-        {
-          "name": "cdx:poetry:group",
-          "value": "dev"
-        },
-        {
-          "name": "cdx:python:package:required-extra",
-          "value": "python"
-        }
-      ],
-      "purl": "pkg:pypi/mkdocstrings@1.0.4",
-      "type": "library",
-      "version": "1.0.4"
-    },
-    {
-      "bom-ref": "mkdocstrings-python@2.0.3",
-      "description": "A Python handler for mkdocstrings.",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "0b83513478bdfd803ff05aa43e9b1fca9dd22bcd9471f09ca6257f009bc5ee12"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/mkdocstrings-python/#mkdocstrings_python-2.0.3-py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "c518632751cc869439b31c9d3177678ad2bfa5c21b79b863956ad68fc92c13b8"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/mkdocstrings-python/#mkdocstrings_python-2.0.3.tar.gz"
-        }
-      ],
-      "name": "mkdocstrings-python",
-      "purl": "pkg:pypi/mkdocstrings-python@2.0.3",
-      "type": "library",
-      "version": "2.0.3"
     },
     {
       "bom-ref": "more-itertools@11.1.0",
@@ -10928,7 +10486,7 @@
       "version": "1.1.0"
     },
     {
-      "bom-ref": "netdoc@0.7.2",
+      "bom-ref": "netdoc@0.7.3",
       "description": "Network Documentation Platform - Application",
       "externalReferences": [
         {
@@ -10945,7 +10503,7 @@
         }
       ],
       "type": "library",
-      "version": "0.7.2"
+      "version": "0.7.3"
     },
     {
       "bom-ref": "netutils@1.17.2",
@@ -10975,12 +10533,6 @@
         }
       ],
       "name": "netutils",
-      "properties": [
-        {
-          "name": "cdx:poetry:group",
-          "value": "dev"
-        }
-      ],
       "purl": "pkg:pypi/netutils@1.17.2",
       "type": "library",
       "version": "1.17.2"
@@ -11114,38 +10666,6 @@
       "version": "0.5.7"
     },
     {
-      "bom-ref": "parso@0.8.6",
-      "description": "A Python Parser",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "2c549f800b70a5c4952197248825584cb00f033b29c692671d3bf08bf380baff"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/parso/#parso-0.8.6-py2.py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "2b9a0332696df97d454fa67b81618fd69c35a7b90327cbe6ba5c92d2c68a7bfd"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/parso/#parso-0.8.6.tar.gz"
-        }
-      ],
-      "name": "parso",
-      "purl": "pkg:pypi/parso@0.8.6",
-      "type": "library",
-      "version": "0.8.6"
-    },
-    {
       "bom-ref": "pathspec@1.1.1",
       "description": "Utility library for gitignore style pattern matching of file paths.",
       "externalReferences": [
@@ -11176,38 +10696,6 @@
       "purl": "pkg:pypi/pathspec@1.1.1",
       "type": "library",
       "version": "1.1.1"
-    },
-    {
-      "bom-ref": "pexpect@4.9.0",
-      "description": "Pexpect allows easy control of interactive console applications.",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "7236d1e080e4936be2dc3e326cec0af72acf9212a7e1d060210e70a47e253523"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/pexpect/#pexpect-4.9.0-py2.py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/pexpect/#pexpect-4.9.0.tar.gz"
-        }
-      ],
-      "name": "pexpect",
-      "purl": "pkg:pypi/pexpect@4.9.0",
-      "type": "library",
-      "version": "4.9.0"
     },
     {
       "bom-ref": "pip-requirements-parser@32.0.1",
@@ -11376,247 +10864,6 @@
       "version": "3.0.52"
     },
     {
-      "bom-ref": "psutil@7.2.2",
-      "description": "Cross-platform lib for process and system monitoring.",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "2edccc433cbfa046b980b0df0171cd25bcaeb3a68fe9022db0979e7aa74a826b"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/psutil/#psutil-7.2.2-cp313-cp313t-macosx_10_13_x86_64.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "e78c8603dcd9a04c7364f1a3e670cea95d51ee865e4efb3556a3a63adef958ea"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/psutil/#psutil-7.2.2-cp313-cp313t-macosx_11_0_arm64.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "1a571f2330c966c62aeda00dd24620425d4b0cc86881c89861fbc04549e5dc63"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/psutil/#psutil-7.2.2-cp313-cp313t-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "917e891983ca3c1887b4ef36447b1e0873e70c933afc831c6b6da078ba474312"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/psutil/#psutil-7.2.2-cp313-cp313t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "ab486563df44c17f5173621c7b198955bd6b613fb87c71c161f827d3fb149a9b"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/psutil/#psutil-7.2.2-cp313-cp313t-win_amd64.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "ae0aefdd8796a7737eccea863f80f81e468a1e4cf14d926bd9b6f5f2d5f90ca9"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/psutil/#psutil-7.2.2-cp313-cp313t-win_arm64.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "eed63d3b4d62449571547b60578c5b2c4bcccc5387148db46e0c2313dad0ee00"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/psutil/#psutil-7.2.2-cp314-cp314t-macosx_10_15_x86_64.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "7b6d09433a10592ce39b13d7be5a54fbac1d1228ed29abc880fb23df7cb694c9"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/psutil/#psutil-7.2.2-cp314-cp314t-macosx_11_0_arm64.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "1fa4ecf83bcdf6e6c8f4449aff98eefb5d0604bf88cb883d7da3d8d2d909546a"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/psutil/#psutil-7.2.2-cp314-cp314t-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "e452c464a02e7dc7822a05d25db4cde564444a67e58539a00f929c51eddda0cf"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/psutil/#psutil-7.2.2-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "c7663d4e37f13e884d13994247449e9f8f574bc4655d509c3b95e9ec9e2b9dc1"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/psutil/#psutil-7.2.2-cp314-cp314t-win_amd64.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "11fe5a4f613759764e79c65cf11ebdf26e33d6dd34336f8a337aa2996d71c841"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/psutil/#psutil-7.2.2-cp314-cp314t-win_arm64.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "ed0cace939114f62738d808fdcecd4c869222507e266e574799e9c0faa17d486"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/psutil/#psutil-7.2.2-cp36-abi3-macosx_10_9_x86_64.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "1a7b04c10f32cc88ab39cbf606e117fd74721c831c98a27dc04578deb0c16979"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/psutil/#psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/psutil/#psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "b0726cecd84f9474419d67252add4ac0cd9811b04d61123054b9fb6f57df6e9e"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/psutil/#psutil-7.2.2-cp36-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "fd04ef36b4a6d599bbdb225dd1d3f51e00105f6d48a28f006da7f9822f2606d8"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/psutil/#psutil-7.2.2-cp36-abi3-musllinux_1_2_aarch64.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "b58fabe35e80b264a4e3bb23e6b96f9e45a3df7fb7eed419ac0e5947c61e47cc"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/psutil/#psutil-7.2.2-cp36-abi3-musllinux_1_2_x86_64.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/psutil/#psutil-7.2.2-cp37-abi3-win_amd64.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "8c233660f575a5a89e6d4cb65d9f938126312bca76d8fe087b947b3a1aaac9ee"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/psutil/#psutil-7.2.2-cp37-abi3-win_arm64.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/psutil/#psutil-7.2.2.tar.gz"
-        }
-      ],
-      "name": "psutil",
-      "purl": "pkg:pypi/psutil@7.2.2",
-      "type": "library",
-      "version": "7.2.2"
-    },
-    {
       "bom-ref": "psycopg@3.3.4",
       "description": "PostgreSQL database adapter for Python",
       "externalReferences": [
@@ -11645,10 +10892,6 @@
       ],
       "name": "psycopg",
       "properties": [
-        {
-          "name": "cdx:poetry:group",
-          "value": "dev"
-        },
         {
           "name": "cdx:python:package:required-extra",
           "value": "binary"
@@ -12308,70 +11551,6 @@
       "purl": "pkg:pypi/psycopg-pool@3.3.1",
       "type": "library",
       "version": "3.3.1"
-    },
-    {
-      "bom-ref": "ptyprocess@0.7.0",
-      "description": "Run a subprocess in a pseudo terminal",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "4b41f3967fce3af57cc7e94b888626c18bf37a083e3651ca8feeb66d492fef35"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/ptyprocess/#ptyprocess-0.7.0-py2.py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "5c5d0a3b48ceee0b48485e0c26037c0acd7d29765ca3fbb5cb3831d347423220"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/ptyprocess/#ptyprocess-0.7.0.tar.gz"
-        }
-      ],
-      "name": "ptyprocess",
-      "purl": "pkg:pypi/ptyprocess@0.7.0",
-      "type": "library",
-      "version": "0.7.0"
-    },
-    {
-      "bom-ref": "pure-eval@0.2.3",
-      "description": "Safely evaluate AST nodes without side effects",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "1db8e35b67b3d218d818ae653e27f06c3aa420901fa7b081ca98cbedc874e0d0"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/pure-eval/#pure_eval-0.2.3-py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "5f4e983f40564c576c7c8635ae88db5956bb2229d7e9237d03b3c0b0190eaf42"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/pure-eval/#pure_eval-0.2.3.tar.gz"
-        }
-      ],
-      "name": "pure-eval",
-      "purl": "pkg:pypi/pure-eval@0.2.3",
-      "type": "library",
-      "version": "0.2.3"
     },
     {
       "bom-ref": "py-serializable@2.1.0",
@@ -13932,44 +13111,6 @@
       "purl": "pkg:pypi/pytest@9.2.0",
       "type": "library",
       "version": "9.2.0"
-    },
-    {
-      "bom-ref": "pytest-asyncio@1.3.0",
-      "description": "Pytest support for asyncio",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "611e26147c7f77640e6d0a92a38ed17c3e9848063698d5c93d5aa7aa11cebff5"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/pytest-asyncio/#pytest_asyncio-1.3.0-py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "d7f52f36d231b80ee124cd216ffb19369aa168fc10095013c6b014a34d3ee9e5"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/pytest-asyncio/#pytest_asyncio-1.3.0.tar.gz"
-        }
-      ],
-      "name": "pytest-asyncio",
-      "properties": [
-        {
-          "name": "cdx:poetry:group",
-          "value": "dev"
-        }
-      ],
-      "purl": "pkg:pypi/pytest-asyncio@1.3.0",
-      "type": "library",
-      "version": "1.3.0"
     },
     {
       "bom-ref": "pytest-cov@7.1.0",
@@ -17352,70 +16493,6 @@
       "version": "0.6.1"
     },
     {
-      "bom-ref": "stack-data@0.6.3",
-      "description": "Extract data from python stack frames and tracebacks for informative displays",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "d5558e0c25a4cb0853cddad3d77da9891a08cb85dd9f9f91b9f8cd66e511e695"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/stack-data/#stack_data-0.6.3-py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "836a778de4fec4dcd1dcd89ed8abff8a221f58308462e1c4aa2a3cf30148f0b9"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/stack-data/#stack_data-0.6.3.tar.gz"
-        }
-      ],
-      "name": "stack-data",
-      "purl": "pkg:pypi/stack-data@0.6.3",
-      "type": "library",
-      "version": "0.6.3"
-    },
-    {
-      "bom-ref": "traitlets@5.14.3",
-      "description": "Traitlets Python configuration system",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "b74e89e397b1ed28cc831db7aea759ba6640cb3de13090ca145426688ff1ac4f"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/traitlets/#traitlets-5.14.3-py3-none-any.whl"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "9ed0579d3502c94b4b3732ac120375cda96f923114522847de4b3bb98b96b6b7"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/traitlets/#traitlets-5.14.3.tar.gz"
-        }
-      ],
-      "name": "traitlets",
-      "purl": "pkg:pypi/traitlets@5.14.3",
-      "type": "library",
-      "version": "5.14.3"
-    },
-    {
       "bom-ref": "truststore@0.10.5",
       "description": "Verify certificates using native system trust stores",
       "externalReferences": [
@@ -18103,12 +17180,6 @@
         }
       ],
       "name": "watchdog",
-      "properties": [
-        {
-          "name": "cdx:poetry:group",
-          "value": "dev"
-        }
-      ],
       "purl": "pkg:pypi/watchdog@6.0.0",
       "type": "library",
       "version": "6.0.0"
@@ -18241,9 +17312,6 @@
       "ref": "asgiref@3.11.1"
     },
     {
-      "ref": "asttokens@3.0.1"
-    },
-    {
       "ref": "attrs@26.1.0"
     },
     {
@@ -18366,7 +17434,6 @@
         "argcomplete@3.7.0",
         "black@26.10.1",
         "genson@1.3.0",
-        "httpx@0.29.0",
         "inflect@7.5.0",
         "isort@8.0.1",
         "jinja2@3.1.6",
@@ -18375,9 +17442,6 @@
         "typing-extensions@4.16.0"
       ],
       "ref": "datamodel-code-generator@0.81.0"
-    },
-    {
-      "ref": "decorator@5.2.1"
     },
     {
       "ref": "defusedxml@0.7.1"
@@ -18423,9 +17487,6 @@
       "ref": "drf-spectacular@0.29.0"
     },
     {
-      "ref": "executing@2.2.1"
-    },
-    {
       "ref": "filelock@4.7.0"
     },
     {
@@ -18441,9 +17502,6 @@
       "ref": "ghp-import@2.1.0"
     },
     {
-      "ref": "griffelib@2.0.2"
-    },
-    {
       "ref": "h11@0.16.0"
     },
     {
@@ -18451,14 +17509,7 @@
         "h11@0.16.0",
         "truststore@0.10.5"
       ],
-      "ref": "httpcore2@2.18.1"
-    },
-    {
-      "dependsOn": [
-        "certifi@2026.11.20",
-        "h11@0.16.0"
-      ],
-      "ref": "httpcore@1.0.9"
+      "ref": "httpcore2@2.18.2"
     },
     {
       "ref": "httpx2-jsfetch@1.0"
@@ -18466,22 +17517,13 @@
     {
       "dependsOn": [
         "anyio@4.14.2",
-        "httpcore2@2.18.1",
+        "httpcore2@2.18.2",
         "httpx2-jsfetch@1.0",
         "idna@3.20",
         "truststore@0.10.5",
         "typing-extensions@4.16.0"
       ],
-      "ref": "httpx2@2.18.1"
-    },
-    {
-      "dependsOn": [
-        "anyio@4.14.2",
-        "certifi@2026.11.20",
-        "httpcore@1.0.9",
-        "idna@3.20"
-      ],
-      "ref": "httpx@0.29.0"
+      "ref": "httpx2@2.18.2"
     },
     {
       "ref": "identify@2.6.19"
@@ -18504,40 +17546,12 @@
     },
     {
       "dependsOn": [
-        "pygments@2.20.0"
-      ],
-      "ref": "ipython-pygments-lexers@1.1.1"
-    },
-    {
-      "dependsOn": [
-        "colorama@0.4.6",
-        "decorator@5.2.1",
-        "ipython-pygments-lexers@1.1.1",
-        "jedi@0.19.2",
-        "matplotlib-inline@0.2.1",
-        "pexpect@4.9.0",
-        "prompt-toolkit@3.0.52",
-        "psutil@7.2.2",
-        "pygments@2.20.0",
-        "stack-data@0.6.3",
-        "traitlets@5.14.3"
-      ],
-      "ref": "ipython@9.13.0"
-    },
-    {
-      "dependsOn": [
         "arrow@1.4.0"
       ],
       "ref": "isoduration@20.11.0"
     },
     {
       "ref": "isort@8.0.1"
-    },
-    {
-      "dependsOn": [
-        "parso@0.8.6"
-      ],
-      "ref": "jedi@0.19.2"
     },
     {
       "dependsOn": [
@@ -18604,21 +17618,7 @@
       "ref": "markupsafe@3.0.3"
     },
     {
-      "dependsOn": [
-        "traitlets@5.14.3"
-      ],
-      "ref": "matplotlib-inline@0.2.1"
-    },
-    {
       "ref": "mergedeep@1.3.4"
-    },
-    {
-      "dependsOn": [
-        "markdown@3.10.2",
-        "markupsafe@3.0.3",
-        "mkdocs@1.6.1"
-      ],
-      "ref": "mkdocs-autorefs@1.4.4"
     },
     {
       "dependsOn": [
@@ -18666,26 +17666,6 @@
       "ref": "mkdocs@1.6.1"
     },
     {
-      "dependsOn": [
-        "griffelib@2.0.2",
-        "mkdocs-autorefs@1.4.4",
-        "mkdocstrings@1.0.4"
-      ],
-      "ref": "mkdocstrings-python@2.0.3"
-    },
-    {
-      "dependsOn": [
-        "jinja2@3.1.6",
-        "markdown@3.10.2",
-        "markupsafe@3.0.3",
-        "mkdocs-autorefs@1.4.4",
-        "mkdocs@1.6.1",
-        "mkdocstrings-python@2.0.3",
-        "pymdown-extensions@11.0.1"
-      ],
-      "ref": "mkdocstrings@1.0.4"
-    },
-    {
       "ref": "more-itertools@11.1.0"
     },
     {
@@ -18704,25 +17684,18 @@
       "dependsOn": [
         "cyclonedx-bom@7.3.0",
         "datamodel-code-generator@0.81.0",
-        "ipython@9.13.0",
-        "jinja2@3.1.6",
         "mkdocs-material@9.7.7",
         "mkdocs@1.6.1",
-        "mkdocstrings@1.0.4",
         "mypy@1.20.2",
-        "netdoc@0.7.2",
-        "netutils@1.17.2",
+        "netdoc@0.7.3",
         "pre-commit@4.6.0",
-        "psycopg@3.3.4",
-        "pytest-asyncio@1.3.0",
         "pytest-cov@7.1.0",
         "pytest-django@4.12.0",
         "pytest-env@1.6.0",
         "pytest@9.2.0",
         "pyyaml@6.0.3",
         "respx2@2.0.0",
-        "ruff@0.15.12",
-        "watchdog@6.0.0"
+        "ruff@0.15.12"
       ],
       "ref": "netdoc-sdk"
     },
@@ -18737,7 +17710,7 @@
         "djangorestframework@3.18.2",
         "dotenv@0.9.9",
         "drf-spectacular@0.29.0",
-        "httpx2@2.18.1",
+        "httpx2@2.18.2",
         "netutils@1.17.2",
         "psycopg@3.3.4",
         "python-decouple@3.8",
@@ -18745,7 +17718,7 @@
         "sqlparse@0.6.1",
         "whitenoise@6.12.0"
       ],
-      "ref": "netdoc@0.7.2"
+      "ref": "netdoc@0.7.3"
     },
     {
       "ref": "netutils@1.17.2"
@@ -18763,16 +17736,7 @@
       "ref": "paginate@0.5.7"
     },
     {
-      "ref": "parso@0.8.6"
-    },
-    {
       "ref": "pathspec@1.1.1"
-    },
-    {
-      "dependsOn": [
-        "ptyprocess@0.7.0"
-      ],
-      "ref": "pexpect@4.9.0"
     },
     {
       "dependsOn": [
@@ -18804,9 +17768,6 @@
       "ref": "prompt-toolkit@3.0.52"
     },
     {
-      "ref": "psutil@7.2.2"
-    },
-    {
       "ref": "psycopg-binary@3.3.4"
     },
     {
@@ -18823,12 +17784,6 @@
         "tzdata@2026.2"
       ],
       "ref": "psycopg@3.3.4"
-    },
-    {
-      "ref": "ptyprocess@0.7.0"
-    },
-    {
-      "ref": "pure-eval@0.2.3"
     },
     {
       "dependsOn": [
@@ -18866,13 +17821,6 @@
     },
     {
       "ref": "pyparsing@3.3.2"
-    },
-    {
-      "dependsOn": [
-        "pytest@9.2.0",
-        "typing-extensions@4.16.0"
-      ],
-      "ref": "pytest-asyncio@1.3.0"
     },
     {
       "dependsOn": [
@@ -18957,8 +17905,8 @@
     },
     {
       "dependsOn": [
-        "httpcore2@2.18.1",
-        "httpx2@2.18.1"
+        "httpcore2@2.18.2",
+        "httpx2@2.18.2"
       ],
       "ref": "respx2@2.0.0"
     },
@@ -18991,17 +17939,6 @@
     },
     {
       "ref": "sqlparse@0.6.1"
-    },
-    {
-      "dependsOn": [
-        "asttokens@3.0.1",
-        "executing@2.2.1",
-        "pure-eval@0.2.3"
-      ],
-      "ref": "stack-data@0.6.3"
-    },
-    {
-      "ref": "traitlets@5.14.3"
     },
     {
       "ref": "truststore@0.10.5"
@@ -19071,7 +18008,7 @@
       "name": "netdoc-sdk",
       "type": "application"
     },
-    "timestamp": "2026-12-26T11:03:45.224318+00:00",
+    "timestamp": "2026-12-27T17:52:41.958059+00:00",
     "tools": {
       "components": [
         {
@@ -19175,7 +18112,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:eaf31fc2-d6c8-414f-8a4a-05383bb0d6e1",
+  "serialNumber": "urn:uuid:d2882917-50cd-4cf2-96b9-600d4623e4cc",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",

@@ -255,18 +255,18 @@
       "version": "3.22"
     },
     {
-      "bom-ref": "netdoc-sdk==0.8.2",
+      "bom-ref": "netdoc-sdk==1.1.0",
       "description": "Network Documentation Platform - SDK",
       "externalReferences": [
         {
           "comment": "PackageSource: Local",
           "type": "distribution",
-          "url": "file:///home/claude/netdoc-sdk"
+          "url": "file:///src/netdoc-sdk"
         },
         {
           "comment": "from packaging metadata Project-URL: documentation",
           "type": "documentation",
-          "url": "https://github.com/NetDocLab/netdoc-sdk/wiki"
+          "url": "https://github.com/NetDocLab/netdoc-sdk#readme"
         },
         {
           "comment": "from packaging metadata Project-URL: issues",
@@ -276,7 +276,7 @@
         {
           "comment": "from packaging metadata Project-URL: repository",
           "type": "vcs",
-          "url": "https://github.com/NetDocLab/netdoc-sdk/releases"
+          "url": "https://github.com/NetDocLab/netdoc-sdk"
         },
         {
           "comment": "from packaging metadata Project-URL: homepage",
@@ -294,10 +294,10 @@
       ],
       "name": "netdoc-sdk",
       "type": "library",
-      "version": "0.8.2"
+      "version": "1.1.0"
     },
     {
-      "bom-ref": "pip==24.0",
+      "bom-ref": "pip==25.0.1",
       "description": "The PyPA recommended tool for installing Python packages.",
       "externalReferences": [
         {
@@ -330,9 +330,9 @@
         }
       ],
       "name": "pip",
-      "purl": "pkg:pypi/pip@24.0",
+      "purl": "pkg:pypi/pip@25.0.1",
       "type": "library",
-      "version": "24.0"
+      "version": "25.0.1"
     },
     {
       "bom-ref": "pydantic==2.14.4",
@@ -592,10 +592,10 @@
         "httpx2==2.18.2",
         "pydantic==2.14.4"
       ],
-      "ref": "netdoc-sdk==0.8.2"
+      "ref": "netdoc-sdk==1.1.0"
     },
     {
-      "ref": "pip==24.0"
+      "ref": "pip==25.0.1"
     },
     {
       "dependsOn": [
@@ -627,7 +627,7 @@
     }
   ],
   "metadata": {
-    "timestamp": "2026-12-26T11:03:40.516614+00:00",
+    "timestamp": "2026-12-27T17:52:37.956073+00:00",
     "tools": {
       "components": [
         {
@@ -731,7 +731,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:c923c9be-0af5-45d8-808a-bd37fff2f9c6",
+  "serialNumber": "urn:uuid:84d08622-e6a2-4572-8536-b831ec4f4654",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",

@@ -1,7 +1,4 @@
-import pytest
-from apps.discovery.models import RawOutput
-
-from netdoc_sdk.client import NetDocSyncClient as NetDocClient
+"""Outputs of a Cisco IOS device, as a collector would push them."""
 
 RAW_SHOW_VERSION = """
 Cisco IOS Software, Catalyst 4500 L3 Switch Software (cat4500e-ENTSERVICESK9-M), Version 12.2(54)SG1, RELEASE SOFTWARE (fc1)
@@ -45,6 +42,7 @@ Last reset from Reload
 
 Configuration register is 0x2102
 """
+
 PARSED_SHOW_VERSION = [
     {
         'config_register': '0x2102',
@@ -67,6 +65,7 @@ PARSED_SHOW_VERSION = [
         'version': '12.2(54)SG1',
     }
 ]
+
 RAW_SHOW_INTERFACES = """
 GigabitEthernet0/0 is reset, line protocol is down (notconnect)
   Hardware is iGbE, address is fa16.3e57.336f (bia fa16.3e57.336f)
@@ -319,6 +318,7 @@ GigabitEthernet0/2 is administratively down, line protocol is down
      0 lost carrier, 0 no carrier, 0 pause output
      0 output buffer failures, 0 output buffers swapped out
 """
+
 PARSED_SHOW_INTERFACES = [
     {
         'abort': '',
@@ -718,265 +718,13 @@ PARSED_SHOW_INTERFACES = [
     },
 ]
 
-
-@pytest.mark.django_db(databases=['default', 'logs'])
-class TestScanWorkflowSyncClient:
-    def test_workflow_existent(self, admin_sync_client, live_server):
-        collector_username = 'test-collector-user'
-        collector_password = 'test-password'
-
-        # Add collector user
-        admin_sync_client.users_add(
-            username=collector_username, password=collector_password, role='collector'
-        )
-        collector_client = NetDocClient.from_credentials(
-            base_url=live_server.url,
-            username=collector_username,
-            password=collector_password,
-        )
-
-        # Create canonical device
-        credential = admin_sync_client.credentials_add(
-            label='test', username='admin', password='cisco'
-        )
-        site = admin_sync_client.sites_add(name='test-site')
-        canonical_device = admin_sync_client.canonical_devices_add(
-            label='router1.example.com',
-            discovery_mode='netmiko:cisco:ios:ssh',
-            is_discoverable=True,
-            identifiers={'hostname': 'router1'},
-            site=site.id,
-            credential=credential.id,
-        )
-
-        # Create collector (heartbeat)
-        collector = collector_client.collectors_heartbeat(
-            name='collector@host.example.com',
-            version='0.1.0',
-        )
-
-        # Activate collector
-        admin_sync_client.collectors_update(
-            collector.id,
-            is_active=True,
-            scan_networks=True,
-            network_ranges=['10.0.1.0/24', '10.0.2.0/24'],
-        )
-
-        # Create run
-        discoveries_run = admin_sync_client.discoveries_add()
-        res = admin_sync_client.discoveries_list()
-        assert res.count == 1
-        admin_sync_client.discoveries_get(id=discoveries_run.id)
-
-        # Verify jobs
-        admin_sync_client.discoveries_jobs_list(id=discoveries_run.id)
-
-        # Claim job
-        res = collector_client.discovery_jobs_claim()
-        claim_token = res.claim_token
-        idempotency_key = res.idempotency_key
-        job_id = res.id
-
-        # Verify inventory
-        inventory = res.inventory
-        assert len(inventory['all']['hosts']) == 1
-
-        # Push discovered devices
-        discovery_payload = {
-            'canonical_device': canonical_device.id,
-            'raw_payload': {
-                'raw_outputs': {
-                    'show version': RAW_SHOW_VERSION,
-                    'show interfaces': RAW_SHOW_INTERFACES,
-                },
-                'parsed_outputs': {
-                    'show version': PARSED_SHOW_VERSION,
-                    'show interfaces': PARSED_SHOW_INTERFACES,
-                },
-            },
-            'idempotency_key': idempotency_key,
-        }
-        scan_payload = {
-            'raw_payload': {
-                'raw_outputs': {
-                    'show version': RAW_SHOW_VERSION,
-                    'show interfaces': RAW_SHOW_INTERFACES,
-                },
-                'parsed_outputs': {
-                    'show version': PARSED_SHOW_VERSION,
-                    'show interfaces': PARSED_SHOW_INTERFACES,
-                },
-            },
-            'idempotency_key': idempotency_key,
-            'discovery_mode': 'netmiko:cisco:ios:ssh',
-            'discovery_address': '10.0.3.254',
-            'credential': str(credential.id),
-        }
-        collector_client.discovery_jobs_push_discovered_device(
-            id=job_id, claim_token=claim_token, **discovery_payload
-        )
-        collector_client.discovery_jobs_push_discovered_device(
-            id=job_id, claim_token=claim_token, **scan_payload
-        )
-
-        # Complete job
-        payload = {
-            'status': 'completed',
-        }
-        collector_client.discovery_jobs_complete(id=job_id, claim_token=claim_token, **payload)
-
-        # Verify run
-        run = admin_sync_client.discoveries_get(id=discoveries_run.id)
-        assert run.status.value == 'completed'
-
-        # Verify jobs
-        jobs = admin_sync_client.discoveries_jobs_list(id=discoveries_run.id)
-        assert jobs.count == 1
-        assert jobs.results[0].status.value == 'completed'
-
-        # Verify raw logs
-        raw_outputs = RawOutput.objects.unfiltered().all()
-        assert len(raw_outputs) == 2
-
-        discovery_raw_output = raw_outputs.first()
-        raw_payload = discovery_raw_output.raw_payload
-        assert raw_payload is not None
-        assert discovery_raw_output.status == 'parsed'
-        # Check canonical device
-        assert discovery_raw_output.canonical_device is not None
-        # Check raw output
-        assert 'raw_outputs' in raw_payload
-        assert 'show version' in raw_payload['raw_outputs']
-        assert len(raw_payload['raw_outputs']['show version']) > 10
-        # Check parsed output
-        assert 'parsed_outputs' in raw_payload
-        assert 'show version' in raw_payload['parsed_outputs']
-
-        scan_raw_output = raw_outputs.last()
-        raw_payload = scan_raw_output.raw_payload
-        assert raw_payload is not None
-        assert scan_raw_output.status == 'duplicated'
-        # Check canonical device
-        assert scan_raw_output.canonical_device is None
-
-        # Verify devices
-        devices = admin_sync_client.devices_list()
-        assert devices.count == 1
-
-        # Verify canonical devices
-        canonical_devices = admin_sync_client.canonical_devices_list()
-        assert canonical_devices.count == 1
-        canonical_device = canonical_devices.results[0]
-        assert '10.0.3.254' in canonical_device.secondary_ip_addresses
-
-    def test_workflow_new(self, admin_sync_client, live_server):
-        collector_username = 'test-collector-user'
-        collector_password = 'test-password'
-
-        # Add collector user
-        admin_sync_client.users_add(
-            username=collector_username, password=collector_password, role='collector'
-        )
-        collector_client = NetDocClient.from_credentials(
-            base_url=live_server.url,
-            username=collector_username,
-            password=collector_password,
-        )
-
-        # Create credential
-        credential = admin_sync_client.credentials_add(
-            label='test', username='admin', password='cisco'
-        )
-        admin_sync_client.sites_add(name='test-site')
-
-        # Create collector (heartbeat)
-        collector = collector_client.collectors_heartbeat(
-            name='collector@host.example.com',
-            version='0.1.0',
-        )
-
-        # Activate collector
-        admin_sync_client.collectors_update(
-            collector.id,
-            is_active=True,
-            scan_networks=True,
-            network_ranges=['10.0.1.0/24', '10.0.2.0/24'],
-        )
-
-        # Create run
-        discoveries_run = admin_sync_client.discoveries_add()
-        res = admin_sync_client.discoveries_list()
-        assert res.count == 1
-        admin_sync_client.discoveries_get(id=discoveries_run.id)
-
-        # Verify jobs
-        admin_sync_client.discoveries_jobs_list(id=discoveries_run.id)
-
-        # Claim job
-        res = collector_client.discovery_jobs_claim()
-        claim_token = res.claim_token
-        idempotency_key = res.idempotency_key
-        job_id = res.id
-
-        # Push discovered devices
-        payload = {
-            'raw_payload': {
-                'raw_outputs': {
-                    'show version': RAW_SHOW_VERSION,
-                    'show interfaces': RAW_SHOW_INTERFACES,
-                },
-                'parsed_outputs': {
-                    'show version': PARSED_SHOW_VERSION,
-                    'show interfaces': PARSED_SHOW_INTERFACES,
-                },
-            },
-            'idempotency_key': idempotency_key,
-            'discovery_mode': 'netmiko:cisco:ios:ssh',
-            'discovery_address': '10.0.3.254',
-            'credential': str(credential.id),
-        }
-        collector_client.discovery_jobs_push_discovered_device(
-            id=job_id, claim_token=claim_token, **payload
-        )
-
-        # Complete job
-        payload = {
-            'status': 'completed',
-        }
-        collector_client.discovery_jobs_complete(id=job_id, claim_token=claim_token, **payload)
-
-        # Verify run
-        run = admin_sync_client.discoveries_get(id=discoveries_run.id)
-        assert run.status.value == 'completed'
-
-        # Verify jobs
-        jobs = admin_sync_client.discoveries_jobs_list(id=discoveries_run.id)
-        assert jobs.count == 1
-        assert jobs.results[0].status.value == 'completed'
-
-        # Verify raw logs
-        raw_outputs = RawOutput.objects.unfiltered().all()
-        raw_output = raw_outputs.first()
-        raw_payload = raw_output.raw_payload
-        assert raw_payload is not None
-        assert raw_output.status == 'parsed'
-        # Check canonical device
-        assert raw_output.canonical_device is None
-        # Check raw output
-        assert 'raw_outputs' in raw_payload
-        assert 'show version' in raw_payload['raw_outputs']
-        assert len(raw_payload['raw_outputs']['show version']) > 10
-        # Check parsed output
-        assert 'parsed_outputs' in raw_payload
-        assert 'show version' in raw_payload['parsed_outputs']
-
-        # Verify devices
-        devices = admin_sync_client.devices_list()
-        assert devices.count == 1
-
-        # Verify canonical devices
-        canonical_devices = admin_sync_client.canonical_devices_list()
-        assert canonical_devices.count == 1
-        canonical_device = canonical_devices.results[0]
-        assert '10.0.3.254' in canonical_device.mgmt_address
+RAW_PAYLOAD = {
+    'raw_outputs': {
+        'show version': RAW_SHOW_VERSION,
+        'show interfaces': RAW_SHOW_INTERFACES,
+    },
+    'parsed_outputs': {
+        'show version': PARSED_SHOW_VERSION,
+        'show interfaces': PARSED_SHOW_INTERFACES,
+    },
+}

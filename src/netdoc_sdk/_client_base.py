@@ -13,7 +13,7 @@ Subclasses must implement:
 
 import logging
 from collections.abc import Iterable, Mapping
-from typing import Any
+from typing import Any, NoReturn
 
 import httpx2 as httpx
 from pydantic import BaseModel, TypeAdapter
@@ -86,10 +86,7 @@ class _NetDocClientBase(_GeneratedEndpoints):
         return headers
 
     def _api_path(self, path: str) -> str:
-        path = path.lstrip('/')
-        if path.startswith(f'{self.api_prefix}/'):
-            return path
-        return f'{self.api_prefix}/{path}'
+        return f'{self.api_prefix}/{path.lstrip("/")}'
 
     @staticmethod
     def _path_param(value: str) -> str:
@@ -150,7 +147,21 @@ class _NetDocClientBase(_GeneratedEndpoints):
             logger.warning('Retry-After value %r is invalid; using %.1fs', value, default)
             return default
 
-    def _raise_for_error(self, response: httpx.Response) -> None:
+    def _retry_wait(self, response: httpx.Response, attempt: int) -> float:
+        """Return the wait before retrying a rate-limited request, or raise the error."""
+        if response.status_code != 429 or attempt >= self.max_retries:
+            self._raise_for_error(response)
+
+        wait = self._parse_retry_after(response.headers.get('Retry-After'))
+        logger.warning(
+            'Rate limited (attempt %d/%d), retrying in %.1fs',
+            attempt + 1,
+            self.max_retries,
+            wait,
+        )
+        return wait
+
+    def _raise_for_error(self, response: httpx.Response) -> NoReturn:
         """Translate a non-successful HTTP response into an SDK exception."""
         body: Any
         try:

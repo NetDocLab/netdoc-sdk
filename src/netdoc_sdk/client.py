@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import asyncio
-import logging
 import time
+from itertools import count
 from typing import TYPE_CHECKING, Any
 
 import httpx2 as httpx
@@ -14,9 +14,6 @@ from netdoc_sdk.exceptions import ConnectionError
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
-
-
-logger = logging.getLogger('netdoc_sdk')
 
 
 class NetDocClient(_NetDocClientBase):
@@ -83,9 +80,8 @@ class NetDocClient(_NetDocClientBase):
     ) -> Any:
         request_headers = self._request_headers(method, headers)
         expected = self._expected_set(expected_status)
-        response: httpx.Response | None = None
 
-        for attempt in range(self.max_retries + 1):
+        for attempt in count():
             try:
                 response = await self.client.request(
                     method=method,
@@ -100,25 +96,9 @@ class NetDocClient(_NetDocClientBase):
                 raise ConnectionError(f'Failed to connect: {exc}') from exc
 
             if response.status_code in expected:
-                break
+                return self._parse_response(response, response_model, expected)
 
-            if response.status_code == 429 and attempt < self.max_retries:
-                wait = self._parse_retry_after(response.headers.get('Retry-After'))
-                logger.warning(
-                    'Rate limited (attempt %d/%d), retrying in %.1fs',
-                    attempt + 1,
-                    self.max_retries,
-                    wait,
-                )
-                await asyncio.sleep(wait)
-                continue
-
-            self._raise_for_error(response)
-
-        if response:
-            return self._parse_response(response, response_model, expected)
-
-        raise ValueError('Should not be here - guaranteed by range(max_retries + 1) >= 1')
+            await asyncio.sleep(self._retry_wait(response, attempt))
 
 
 class NetDocSyncClient(_NetDocClientBase):
@@ -186,9 +166,8 @@ class NetDocSyncClient(_NetDocClientBase):
     ) -> Any:
         request_headers = self._request_headers(method, headers)
         expected = self._expected_set(expected_status)
-        response: httpx.Response | None = None
 
-        for attempt in range(self.max_retries + 1):
+        for attempt in count():
             try:
                 response = self.client.request(
                     method=method,
@@ -203,22 +182,6 @@ class NetDocSyncClient(_NetDocClientBase):
                 raise ConnectionError(f'Failed to connect: {exc}') from exc
 
             if response.status_code in expected:
-                break
+                return self._parse_response(response, response_model, expected)
 
-            if response.status_code == 429 and attempt < self.max_retries:
-                wait = self._parse_retry_after(response.headers.get('Retry-After'))
-                logger.warning(
-                    'Rate limited (attempt %d/%d), retrying in %.1fs',
-                    attempt + 1,
-                    self.max_retries,
-                    wait,
-                )
-                time.sleep(wait)
-                continue
-
-            self._raise_for_error(response)
-
-        if response:
-            return self._parse_response(response, response_model, expected)
-
-        raise ValueError('Should not be here - guaranteed by range(max_retries + 1) >= 1')
+            time.sleep(self._retry_wait(response, attempt))

@@ -49,11 +49,14 @@ build-backend = "hatchling.build"
 # Poetry
 # ---------------------------------------------------------------------------
 
+# Required by `cyclonedx-py poetry` to build the dev SBOM (see `make update`).
+[tool.poetry]
+name = "netdoc-sdk"
+
 [tool.poetry.group.dev.dependencies]
 # Testing (unit tests)
 pre-commit = "^4.5.1"
 pytest = ">=7.4"
-pytest-asyncio = "^1.3.0"
 pytest-cov = ">=4.1"
 pytest-env = "^1.6.0"
 respx2 = "^2.0.0"
@@ -68,7 +71,7 @@ mypy = ">=1.7"
 ruff = ">=0.1"
 
 # Development tools
-datamodel-code-generator = {extras = ["http"], version = ">=0.66.3,<0.82.0"}
+datamodel-code-generator = ">=0.66.3,<0.82.0"
 pyyaml = ">=6.0"
 
 # Documentation
@@ -137,19 +140,16 @@ warn_unused_ignores = true
 # ---------------------------------------------------------------------------
 
 [tool.pytest.ini_options]
-DJANGO_SETTINGS_MODULE = "netdoc.settings.test"
 env = ["DJANGO_ENV=test"]
 minversion = "7.0"
 addopts = "-v -ra --strict-markers --strict-config --cov=netdoc_sdk --cov-report=term-missing"
 filterwarnings = [
     "ignore::DeprecationWarning",
 ]
-python_classes = ["Test*"]
 python_files = ["test_*.py"]
 python_functions = ["test_*"]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 testpaths = ["tests"]
-asyncio_mode = "auto"
 
 
 # ---------------------------------------------------------------------------
@@ -206,6 +206,5 @@ section-order = ["future", "standard-library", "third-party", "first-party", "lo
 
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**/*.py" = ["S101", "ARG001", "ARG002"]
 "src/netdoc_sdk/models/_generated_models.py" = ["TC003"]
 "src/netdoc_sdk/_generated_endpoints.py" = ["TC001", "TC003"]
