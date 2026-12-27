@@ -283,7 +283,7 @@ def generate_endpoints() -> None:
         '    """',
         '',
         '    @abstractmethod',
-        '    def _request(self, method: str, path: str, *, content: bytes | str | None = None, expected_status: int | Iterable[int] | None = None, headers: Mapping[str, str] | None = None, json: Any | None = None, params: Mapping[str, Any] | None = None, response_model: Any = None) -> Any: ...',
+        '    def _request(self, method: str, path: str, *, expected_status: int | Iterable[int] | None = None, headers: Mapping[str, str] | None = None, json: Any | None = None, params: Mapping[str, Any] | None = None, response_model: Any = None) -> Any: ...',
         '',
         '    @abstractmethod',
         '    def _serialize_body(self, body: JsonMapping | None = None, **fields: Any) -> dict[str, Any] | None: ...',

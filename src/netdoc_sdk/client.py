@@ -77,7 +77,6 @@ class NetDocClient(_NetDocClientBase):
         method: str,
         path: str,
         *,
-        content: bytes | str | None = None,
         expected_status: int | Iterable[int] | None = None,
         headers: Mapping[str, str] | None = None,
         json: Any | None = None,
@@ -93,7 +92,6 @@ class NetDocClient(_NetDocClientBase):
                 response = await self.client.request(
                     method=method,
                     url=self._api_path(path),
-                    content=content,
                     headers=request_headers,
                     json=json,
                     params=self._clean_params(params),
@@ -184,7 +182,6 @@ class NetDocSyncClient(_NetDocClientBase):
         method: str,
         path: str,
         *,
-        content: bytes | str | None = None,
         expected_status: int | Iterable[int] | None = None,
         headers: Mapping[str, str] | None = None,
         json: Any | None = None,
@@ -200,7 +197,6 @@ class NetDocSyncClient(_NetDocClientBase):
                 response = self.client.request(
                     method=method,
                     url=self._api_path(path),
-                    content=content,
                     headers=request_headers,
                     json=json,
                     params=self._clean_params(params),
