@@ -1,3 +1,4 @@
+# Documentation site, built from docs/.
 site_name: NetDoc SDK
 site_description: "NetDoc SDK - Python client for the NetDoc API"
 repo_url: https://github.com/NetDocLab/netdoc-sdk
