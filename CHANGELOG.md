@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.1.1](https://github.com/NetDocLab/netdoc-sdk/compare/v1.1.0...v1.1.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **build:** restore the tool.poetry name needed by the dev SBOM ([f23997b](https://github.com/NetDocLab/netdoc-sdk/commit/f23997beb3301a636f2a86574f3499275584c601))
+* code review of the SDK (secret redaction, tests, docs) ([f43324e](https://github.com/NetDocLab/netdoc-sdk/commit/f43324e749d370ac3ce82b64e996505ac6e55893))
+* **models:** do not quote input values in validation errors ([b77c103](https://github.com/NetDocLab/netdoc-sdk/commit/b77c1038a468727d0afa17193f1604b1f1020f28))
+* **models:** hide job claim credentials from repr ([cb39451](https://github.com/NetDocLab/netdoc-sdk/commit/cb394514f3d743cad53f0cb7ddde38e7f18f5a0f))
+
+
+### Documentation
+
+* describe where the field errors of a ValidationError are ([6b8ba56](https://github.com/NetDocLab/netdoc-sdk/commit/6b8ba56794ae77958cd4b1d2bb416c8a5931460a))
+* update contributing guide for the new test layout ([1d7daa9](https://github.com/NetDocLab/netdoc-sdk/commit/1d7daa91603be6c2a21a8a662a4cf23b0aafacc2))
+* update SBOM ([506d748](https://github.com/NetDocLab/netdoc-sdk/commit/506d748ef68b9aa44c203c2923e1b57b911cce18))
+
 ## [1.1.0](https://github.com/NetDocLab/netdoc-sdk/compare/v1.0.0...v1.1.0) (2026-12-27)
 
 
