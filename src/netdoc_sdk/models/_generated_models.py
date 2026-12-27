@@ -8,9 +8,10 @@ from __future__ import annotations
 
 from datetime import time
 from enum import Enum, IntEnum
+from ipaddress import IPv4Address, IPv6Address
 from typing import Annotated, Any, Literal
 
-from pydantic import AnyUrl, AwareDatetime, EmailStr, Field, RootModel
+from pydantic import AnyUrl, AwareDatetime, EmailStr, Field, RootModel, SecretStr
 
 from netdoc_sdk.models.core import APIModel
 
@@ -71,7 +72,7 @@ class AuthToken(APIModel):
 
 class AuthTokenRequest(APIModel):
     username: Annotated[str, Field(min_length=1)]
-    password: Annotated[str, Field(min_length=1)]
+    password: Annotated[SecretStr, Field(min_length=1)]
 
 
 class AvailabilityEnum(Enum):
@@ -317,8 +318,8 @@ class CredentialDetailRequest(APIModel):
     username: Annotated[
         str | None, Field(description='Username used to login.', max_length=100)
     ] = None
-    password: Annotated[str | None, Field(min_length=1)] = None
-    secret: Annotated[str | None, Field(min_length=1)] = None
+    password: Annotated[SecretStr | None, Field(min_length=1)] = None
+    secret: Annotated[SecretStr | None, Field(min_length=1)] = None
     verify_cert: Annotated[
         bool | None, Field(description='Validate certificate', title='Verify cert?')
     ] = None
@@ -1046,8 +1047,8 @@ class PatchedCredentialDetailRequest(APIModel):
     username: Annotated[
         str | None, Field(description='Username used to login.', max_length=100)
     ] = None
-    password: Annotated[str | None, Field(min_length=1)] = None
-    secret: Annotated[str | None, Field(min_length=1)] = None
+    password: Annotated[SecretStr | None, Field(min_length=1)] = None
+    secret: Annotated[SecretStr | None, Field(min_length=1)] = None
     verify_cert: Annotated[
         bool | None, Field(description='Validate certificate', title='Verify cert?')
     ] = None
@@ -1130,7 +1131,7 @@ class PatchedTenantDetailRequest(APIModel):
 class PatchedUserProfileRequest(APIModel):
     first_name: Annotated[str | None, Field(max_length=150)] = None
     last_name: Annotated[str | None, Field(max_length=150)] = None
-    password: Annotated[str | None, Field(min_length=1)] = None
+    password: Annotated[SecretStr | None, Field(min_length=1)] = None
 
 
 class Argument(RootModel[str]):
@@ -1679,7 +1680,7 @@ class ARPEntry(APIModel):
     device_hostname: str
     vrf: Annotated[str | None, Field(description='VRF context.')] = None
     vrf_name: str | None = None
-    ip_address: Annotated[str, Field(description='IP address.')]
+    ip_address: Annotated[IPv4Address, Field(description='IP address.')]
     mac_address: Annotated[
         str | None, Field(description='Resolved MAC address (AA:BB:CC:DD:EE:FF).', max_length=17)
     ] = None
@@ -3006,7 +3007,7 @@ class NDEntry(APIModel):
     context_reference_reason: Annotated[str | None, Field(max_length=255)] = None
     interface_zone: Annotated[str | None, Field(max_length=255)] = None
     native_value: str | None = None
-    ip_address: str
+    ip_address: IPv6Address
     mac_address: Annotated[str | None, Field(max_length=50)] = None
     state: NDEntryStateEnum | None = None
     native_state: Annotated[str | None, Field(max_length=100)] = None
@@ -3316,7 +3317,7 @@ class PatchedUserDetailRequest(APIModel):
             pattern='^[\\w.@+-]+$',
         ),
     ] = None
-    password: Annotated[str | None, Field(min_length=1)] = None
+    password: Annotated[SecretStr | None, Field(min_length=1)] = None
     is_active: Annotated[
         bool | None,
         Field(
@@ -3676,7 +3677,7 @@ class UserDetailRequest(APIModel):
             pattern='^[\\w.@+-]+$',
         ),
     ]
-    password: Annotated[str, Field(min_length=1)]
+    password: Annotated[SecretStr, Field(min_length=1)]
     is_active: Annotated[
         bool | None,
         Field(
