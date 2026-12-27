@@ -86,10 +86,7 @@ class _NetDocClientBase(_GeneratedEndpoints):
         return headers
 
     def _api_path(self, path: str) -> str:
-        path = path.lstrip('/')
-        if path.startswith(f'{self.api_prefix}/'):
-            return path
-        return f'{self.api_prefix}/{path}'
+        return f'{self.api_prefix}/{path.lstrip("/")}'
 
     @staticmethod
     def _path_param(value: str) -> str:

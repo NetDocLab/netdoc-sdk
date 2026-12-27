@@ -19,7 +19,6 @@ client_base = _NetDocClientBase(base_url=BASE)
     [
         ('sites/', 'api/v1/sites/'),
         ('/sites/', 'api/v1/sites/'),
-        ('api/v1/sites/', 'api/v1/sites/'),
         ('devices/42/interfaces/', 'api/v1/devices/42/interfaces/'),
         ('sites/99/', 'api/v1/sites/99/'),
     ],
