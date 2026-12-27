@@ -60,6 +60,9 @@ jobs:
       - name: make lint
         run: make lint
         working-directory: netdoc-sdk
+      - name: make doc
+        run: make doc
+        working-directory: netdoc-sdk
   unit-test:
     needs: lint
     runs-on: ubuntu-24.04
