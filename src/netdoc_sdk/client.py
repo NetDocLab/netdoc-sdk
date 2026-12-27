@@ -42,7 +42,6 @@ class NetDocClient(_NetDocClientBase):
             timeout=self.timeout,
             transport=self.transport,
             verify=self.verify,
-            **self.client_kwargs,
         )
 
     async def close(self) -> None:
@@ -146,7 +145,6 @@ class NetDocSyncClient(_NetDocClientBase):
             timeout=self.timeout,
             transport=self.transport,
             verify=self.verify,
-            **self.client_kwargs,
         )
 
     def close(self) -> None:

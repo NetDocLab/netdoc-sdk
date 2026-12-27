@@ -43,7 +43,6 @@ class _NetDocClientBase(_GeneratedEndpoints):
         base_url: str,
         token: str | None = None,
         *,
-        client_kwargs: Mapping[str, Any] | None = None,
         headers: Mapping[str, str] | None = None,
         tenant_id: str | None = None,
         max_retries: int = 5,
@@ -52,7 +51,6 @@ class _NetDocClientBase(_GeneratedEndpoints):
         verify: bool = True,
     ) -> None:
         self.base_url = self._normalize_base_url(base_url)
-        self.client_kwargs = dict(client_kwargs or {})
         self.extra_headers = dict(headers or {})
         self.tenant_id = tenant_id
         self.max_retries = max_retries

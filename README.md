@@ -98,7 +98,7 @@ client = await NetDocClient.from_credentials('https://netdoc.example.com', 'user
 | `max_retries` | `5` | Retries after a `429` response, honouring `Retry-After` |
 | `verify` | `True` | TLS certificate verification; keep it enabled in production |
 | `headers` | `None` | Added to every request |
-| `transport`, `client_kwargs` | `None` | Passed to the underlying `httpx2` client |
+| `transport` | `None` | Passed to the underlying `httpx2` client |
 
 The base URL may be given with or without the `/api/v1` suffix.
 
