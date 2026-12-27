@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.1.0](https://github.com/NetDocLab/netdoc-sdk/compare/v1.0.0...v1.1.0) (2026-12-27)
+
+
+### Features
+
+* **models:** use IP address types for ARP and ND entries ([#117](https://github.com/NetDocLab/netdoc-sdk/issues/117)) ([2c64994](https://github.com/NetDocLab/netdoc-sdk/commit/2c649941b61c7d82eb41aa90d913d0ae910f2b6a))
+* **models:** use SecretStr for passwords and secrets ([5a6dce6](https://github.com/NetDocLab/netdoc-sdk/commit/5a6dce66d42e97d4ef3688916cf68e4edb5c8758))
+
+
+### Bug Fixes
+
+* **models:** hide tokens from repr ([359eaf6](https://github.com/NetDocLab/netdoc-sdk/commit/359eaf6741dd0c64a9db03c91ca16752aa3ebb8d))
+
 ## [1.0.0](https://github.com/NetDocLab/netdoc-sdk/compare/v0.8.3...v1.0.0) (2026-12-27)
 
 
