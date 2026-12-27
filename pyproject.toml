@@ -49,9 +49,6 @@ build-backend = "hatchling.build"
 # Poetry
 # ---------------------------------------------------------------------------
 
-[tool.poetry]
-name = "netdoc-sdk"
-
 [tool.poetry.group.dev.dependencies]
 # Testing (unit tests)
 pre-commit = "^4.5.1"
@@ -136,14 +133,6 @@ warn_unused_ignores = true
 
 
 # ---------------------------------------------------------------------------
-# pyright — kept off as mypy is the primary type checker
-# ---------------------------------------------------------------------------
-
-[tool.pyright]
-typeCheckingMode = "off"
-
-
-# ---------------------------------------------------------------------------
 # pytest
 # ---------------------------------------------------------------------------
 
@@ -156,7 +145,7 @@ filterwarnings = [
     "ignore::DeprecationWarning",
 ]
 python_classes = ["Test*"]
-python_files = ["test_*.py", "*_test.py"]
+python_files = ["test_*.py"]
 python_functions = ["test_*"]
 pythonpath = ["src"]
 testpaths = ["tests"]
@@ -178,8 +167,6 @@ exclude = [
     "build",
     "dist",
     "env",
-    "migrations",
-    "scripts",
     "venv",
 ]
 
@@ -220,6 +207,5 @@ section-order = ["future", "standard-library", "third-party", "first-party", "lo
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**/*.py" = ["S101", "ARG001", "ARG002"]
-"tests/factories.py" = ["F401"]
 "src/netdoc_sdk/models/_generated_models.py" = ["TC003"]
 "src/netdoc_sdk/_generated_endpoints.py" = ["TC001", "TC003"]
