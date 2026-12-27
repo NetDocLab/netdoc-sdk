@@ -63,7 +63,6 @@ respx2 = "^2.0.0"
 
 # Testing (integration tests)
 netdoc = {path = "../netdoc", develop = true}
-psycopg = {extras = ["binary", "pool"], version = "^3.3.4"}
 pytest-django = "^4.12.0"
 
 # Code quality
@@ -73,16 +72,11 @@ ruff = ">=0.1"
 
 # Development tools
 datamodel-code-generator = {extras = ["http"], version = ">=0.66.3,<0.82.0"}
-ipython = ">=8.18"
-jinja2 = ">=3.0"
-netutils = "1.17.2"
 pyyaml = ">=6.0"
-watchdog = ">=3.0"
 
 # Documentation
 mkdocs = ">=1.5"
 mkdocs-material = ">=9.5"
-mkdocstrings = {version = ">=0.24", extras = ["python"]}
 
 
 # ---------------------------------------------------------------------------
