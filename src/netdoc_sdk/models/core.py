@@ -2,7 +2,6 @@
 
 import logging
 import os
-from enum import Enum
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, model_validator
@@ -10,13 +9,6 @@ from pydantic import BaseModel, ConfigDict, model_validator
 _STRICT_EXTRA = os.getenv('SDK_STRICT', '').lower() in ('1', 'true', 'yes', 'on')
 
 logger = logging.getLogger('netdoc_sdk')
-
-
-class Severity(Enum):
-    DEBUG = 'DEBUG'
-    ERROR = 'ERROR'
-    INFO = 'INFO'
-    WARNING = 'WARNING'
 
 
 class APIModel(BaseModel):
