@@ -65,6 +65,7 @@ respx2 = "^2.0.0"
 # Testing (integration tests)
 netdoc = {path = "../netdoc", develop = true}
 pytest-django = "^4.12.0"
+pytest-xdist = "^3.8.0"
 
 # Code quality
 cyclonedx-bom = "^7.3.0"
