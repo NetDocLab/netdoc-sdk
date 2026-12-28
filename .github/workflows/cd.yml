@@ -1,16 +1,14 @@
-# Release: release-please, then publication of the package on PyPI.
+# Release with release-please and publication to PyPI.
 name: Release (CD)
 on:
   push:
     branches: [main]
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
 jobs:
   release:
     runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-      pull-requests: write
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
     steps:
@@ -24,11 +22,13 @@ jobs:
     needs: release
     if: ${{ needs.release.outputs.release_created }}
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Setup Python3
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install Twine
