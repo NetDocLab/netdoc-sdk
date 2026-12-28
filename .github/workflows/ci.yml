@@ -15,7 +15,7 @@ env:
 on:
   pull_request:
     types: [opened, synchronize, reopened]
-    # Skips PRs that only change these files, as release-please PRs do
+    # Skip release-please PRs: they only touch these files
     paths-ignore:
       - CHANGELOG.md
       - .release-please-manifest.json
@@ -35,8 +35,10 @@ jobs:
         with:
           repository: NetDocLab/netdoc
           path: netdoc
-          # Personal access token with read access to the backend contents
+          # Personal access token with read access to the private backend
           token: ${{ secrets.NETDOC_REPO_TOKEN }}
+          # Do not leave the token in .git/config, readable by the code under test
+          persist-credentials: false
       - name: Checkout (SDK)
         uses: actions/checkout@v6
         with:
@@ -74,8 +76,10 @@ jobs:
         with:
           repository: NetDocLab/netdoc
           path: netdoc
-          # Personal access token with read access to the backend contents
+          # Personal access token with read access to the private backend
           token: ${{ secrets.NETDOC_REPO_TOKEN }}
+          # Do not leave the token in .git/config, readable by the code under test
+          persist-credentials: false
       - name: Checkout (SDK)
         uses: actions/checkout@v6
         with:
@@ -120,8 +124,10 @@ jobs:
         with:
           repository: NetDocLab/netdoc
           path: netdoc
-          # Personal access token with read access to the backend contents
+          # Personal access token with read access to the private backend
           token: ${{ secrets.NETDOC_REPO_TOKEN }}
+          # Do not leave the token in .git/config, readable by the code under test
+          persist-credentials: false
       - name: Checkout (SDK)
         uses: actions/checkout@v6
         with:
@@ -168,7 +174,7 @@ jobs:
       - name: Checkout (SDK)
         uses: actions/checkout@v6
       - name: Run Snyk
-        uses: snyk/actions/python@11b673cfb4b0dc0d860a1323caa199d54950dcce  # master
+        uses: snyk/actions/python@11b673cfb4b0dc0d860a1323caa199d54950dcce
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         with:
