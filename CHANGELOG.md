@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.1.2](https://github.com/NetDocLab/netdoc-sdk/compare/v1.1.1...v1.1.2) (2026-12-28)
+
+
+### Documentation
+
+* add and shorten the comments of the library ([6c139fd](https://github.com/NetDocLab/netdoc-sdk/commit/6c139fd5ec33cf9b68c438e548605cc2d79851bf))
+* add short comments across the repository ([f45621f](https://github.com/NetDocLab/netdoc-sdk/commit/f45621fc018b1bee8aa982ce05bacddec28dd21f))
+* **generator:** emit docstrings in the generated files ([5ea1a55](https://github.com/NetDocLab/netdoc-sdk/commit/5ea1a55bc1f9ee56a757b4aa00dd7f204c726094))
+
 ## [1.1.1](https://github.com/NetDocLab/netdoc-sdk/compare/v1.1.0...v1.1.1) (2026-12-27)
 
 
