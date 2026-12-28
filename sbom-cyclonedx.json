@@ -1,7 +1,7 @@
 {
   "components": [
     {
-      "bom-ref": "annotated-types==0.8.0",
+      "bom-ref": "annotated-types==0.9.0",
       "description": "Reusable constraint types to use with typing.Annotated",
       "externalReferences": [
         {
@@ -29,9 +29,9 @@
         }
       ],
       "name": "annotated-types",
-      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "purl": "pkg:pypi/annotated-types@0.9.0",
       "type": "library",
-      "version": "0.8.0"
+      "version": "0.9.0"
     },
     {
       "bom-ref": "anyio==4.16.0",
@@ -255,7 +255,7 @@
       "version": "3.22"
     },
     {
-      "bom-ref": "netdoc-sdk==1.1.0",
+      "bom-ref": "netdoc-sdk==1.1.1",
       "description": "Network Documentation Platform - SDK",
       "externalReferences": [
         {
@@ -294,7 +294,7 @@
       ],
       "name": "netdoc-sdk",
       "type": "library",
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "bom-ref": "pip==25.0.1",
@@ -538,7 +538,7 @@
   ],
   "dependencies": [
     {
-      "ref": "annotated-types==0.8.0"
+      "ref": "annotated-types==0.9.0"
     },
     {
       "dependsOn": [
@@ -592,14 +592,14 @@
         "httpx2==2.18.2",
         "pydantic==2.14.4"
       ],
-      "ref": "netdoc-sdk==1.1.0"
+      "ref": "netdoc-sdk==1.1.1"
     },
     {
       "ref": "pip==25.0.1"
     },
     {
       "dependsOn": [
-        "annotated-types==0.8.0",
+        "annotated-types==0.9.0",
         "email-validator==2.4.0",
         "pydantic_core==2.50.5",
         "typing-inspection==0.4.5",
@@ -627,7 +627,7 @@
     }
   ],
   "metadata": {
-    "timestamp": "2026-12-27T17:52:37.956073+00:00",
+    "timestamp": "2026-12-28T07:38:11.901939+00:00",
     "tools": {
       "components": [
         {
@@ -731,7 +731,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:84d08622-e6a2-4572-8536-b831ec4f4654",
+  "serialNumber": "urn:uuid:a538e1c3-25b4-4897-b122-7036ba965317",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",

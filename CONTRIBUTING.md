@@ -42,18 +42,38 @@ make install
 poetry run pre-commit install --hook-type pre-commit --hook-type commit-msg
 ```
 
-The integration tests need the backend settings in the environment. These are the values
-used by the CI (`.github/workflows/ci.yml`), for a local PostgreSQL whose user can
-create databases:
+The integration tests need the backend settings. Create a `.env` file in the repository
+root, next to `pyproject.toml`. It is ignored by git: never commit it.
 
 ```bash
-export DB_NAME=netdoc_db DB_USERNAME=netdoc_user DB_PASSWORD=netdoc_pass DB_HOST=localhost
-export DJANGO_ALLOWED_HOSTS='*' SECURE_SSL_REDIRECT=false CELERY_BROKER_URL=not-used-in-tests
-export DJANGO_SECRET_KEY=django-insecure-CHANGE-ME-IN-PRODUCTION
-export DJANGO_ENCRYPTION_KEY=django-insecure-CHANGE-ME-IN-PRODUCTION-ERR=
-export SDK_STRICT=true  # reject response fields unknown to the models
-# Only to run pytest by hand: make integration-test sets it
-export DJANGO_SETTINGS_MODULE=netdoc.settings.test
+# For local scripting (not needed by the tests)
+DJANGO_DEFAULT_ADDR=0.0.0.0
+DJANGO_DEFAULT_PORT=8000
+DJANGO_USERNAME=superuser
+DJANGO_PASSWORD=change-me
+
+# Database configuration: a PostgreSQL user that can create databases
+DB_NAME=netdoc
+DB_USERNAME=netdoc
+DB_PASSWORD=change-me
+# Use host.docker.internal from a container, when PostgreSQL runs on the host
+DB_HOST=localhost
+
+# Django configuration for testing
+DJANGO_ALLOWED_HOSTS='*'
+DJANGO_SECRET_KEY='django-insecure-CHANGE-ME-IN-PRODUCTION'
+DJANGO_ENCRYPTION_KEY='django-insecure-CHANGE-ME-IN-PRODUCTION-ERR='
+CELERY_BROKER_URL='not-used-in-tests'
+SECURE_SSL_REDIRECT='false'
+```
+
+Variables already exported in the shell take precedence over `.env`.
+
+The CI also sets `SDK_STRICT=true`, to reject response fields unknown to the models. It is
+read before `.env` is loaded, so export it in the shell:
+
+```bash
+export SDK_STRICT=true
 ```
 
 ---

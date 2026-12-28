@@ -3,8 +3,19 @@
 Every test runs once with each client. Users are created in the database and get
 a client authenticated with their token.
 """
+# Django must be set up before the backend modules are imported
+# ruff: noqa: E402
 
+import os
+
+import django
 import pytest
+from dotenv import load_dotenv
+
+load_dotenv()
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'netdoc.settings.test')
+django.setup()
+
 from apps.core.models import Tenant
 from device_outputs import RAW_PAYLOAD
 from django.contrib.auth import get_user_model

@@ -35,7 +35,7 @@ unit-test:
 	poetry run pytest tests/unit --tb=short --cov=src --cov-report=term-missing
 
 integration-test:
-	DJANGO_ENV=test DJANGO_SETTINGS_MODULE=netdoc.settings.test poetry run pytest tests/integration --tb=short --no-cov
+	poetry run pytest tests/integration --tb=short --no-cov
 
 test: lint unit-test integration-test
 
