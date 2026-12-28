@@ -38,6 +38,7 @@ class APIModel(BaseModel):
     @model_validator(mode='before')
     @classmethod
     def _warn_extra_fields(cls, values: Any) -> Any:
+        """Log the response fields the model does not know."""
         if isinstance(values, dict):
             known = cls.model_fields.keys()
             for key in values:
@@ -53,9 +54,11 @@ class APIModel(BaseModel):
     def _reveal_secrets(
         self, value: Any, handler: SerializerFunctionWrapHandler, info: SerializationInfo
     ) -> Any:
+        """Serialize secrets in clear only for request bodies."""
         if isinstance(value, SecretStr) and info.context == SEND_CONTEXT:
             return value.get_secret_value()
         return handler(value)
 
     def __repr_args__(self) -> list[tuple[str | None, Any]]:
+        """Leave the sensitive fields out of repr()."""
         return [(k, v) for k, v in super().__repr_args__() if k not in _HIDDEN_IN_REPR]

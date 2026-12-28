@@ -1,6 +1,8 @@
 # GENERATED FILE - do not edit manually.
 # Run: python update_data.py
 
+"""One method for each API operation."""
+
 from __future__ import annotations
 
 from abc import abstractmethod
@@ -100,15 +102,18 @@ class _GeneratedEndpoints:
         json: Any | None = None,
         params: Mapping[str, Any] | None = None,
         response_model: Any = None,
-    ) -> Any: ...
+    ) -> Any:
+        """Send a request and parse the response."""
 
     @abstractmethod
     def _serialize_body(
         self, body: JsonMapping | None = None, **fields: Any
-    ) -> dict[str, Any] | None: ...
+    ) -> dict[str, Any] | None:
+        """Build the JSON body of a request."""
 
     @abstractmethod
-    def _path_param(self, value: str) -> str: ...
+    def _path_param(self, value: str) -> str:
+        """Validate a value placed in the URL path."""
 
     def arp_entries_list(self, **params: Any) -> PaginatedARPEntryList:
         """List ARP entries"""
@@ -421,7 +426,7 @@ class _GeneratedEndpoints:
         )
 
     def devices_ipv6_sources_get(self, id: str, **params: Any) -> IPv6DeviceSources:
-        """devices_ipv6_sources_get"""
+        """IPv6 sources of a device"""
         id = self._path_param(id)
         return self._request(
             'GET',
@@ -579,7 +584,7 @@ class _GeneratedEndpoints:
         )
 
     def discovery_schedules_list(self, **params: Any) -> PaginatedDiscoveryScheduleList:
-        """discovery_schedules_list"""
+        """List the discovery schedules"""
         return self._request(
             'GET',
             'discovery-schedules/',
@@ -591,7 +596,7 @@ class _GeneratedEndpoints:
     def discovery_schedules_add(
         self, data: JsonMapping | None = None, **fields: Any
     ) -> DiscoverySchedule:
-        """discovery_schedules_add"""
+        """Create a discovery schedule"""
         return self._request(
             'POST',
             'discovery-schedules/',
@@ -601,7 +606,7 @@ class _GeneratedEndpoints:
         )
 
     def discovery_schedules_get(self, id: str) -> DiscoverySchedule:
-        """discovery_schedules_get"""
+        """Read a discovery schedule"""
         id = self._path_param(id)
         return self._request(
             'GET',
@@ -613,7 +618,7 @@ class _GeneratedEndpoints:
     def discovery_schedules_update(
         self, id: str, data: JsonMapping | None = None, **fields: Any
     ) -> DiscoverySchedule:
-        """discovery_schedules_update"""
+        """Update a discovery schedule"""
         id = self._path_param(id)
         return self._request(
             'PATCH',
@@ -624,7 +629,7 @@ class _GeneratedEndpoints:
         )
 
     def discovery_schedules_delete(self, id: str) -> None:
-        """discovery_schedules_delete"""
+        """Delete a discovery schedule"""
         id = self._path_param(id)
         return self._request(
             'DELETE',
@@ -834,7 +839,7 @@ class _GeneratedEndpoints:
         )
 
     def routes_lookup_get(self, **params: Any) -> RouteLookupResponse:
-        """routes_lookup_get"""
+        """Longest-prefix match in one forwarding context"""
         return self._request(
             'GET',
             'routes/lookup/',
@@ -1053,7 +1058,7 @@ class _GeneratedEndpoints:
         )
 
     def tokens_add(self, data: JsonMapping | None = None, **fields: Any) -> AuthToken:
-        """tokens_add"""
+        """Get the API token for a username and password"""
         return self._request(
             'POST',
             'tokens/',

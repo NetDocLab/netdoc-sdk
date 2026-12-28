@@ -1,3 +1,4 @@
+# Settings of the YAML formatter run by pre-commit.
 formatter:
   type: basic                     # Use the basic formatter type
   include_document_start: false   # Do not insert '---' at the beginning of files

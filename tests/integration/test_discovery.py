@@ -11,6 +11,7 @@ pytestmark = pytest.mark.django_db(transaction=True, databases='__all__')
 
 
 def _log(message):
+    """Return a log entry as a collector sends it."""
     return {
         'level': 'INFO',
         'message': message,
@@ -25,6 +26,7 @@ def _log(message):
 
 
 def _canonical_device(admin, **fields):
+    """Create a discoverable device in a new site."""
     site = admin.sites_add(name='test-site')
     return admin.canonical_devices_add(
         label='router1.example.com',
@@ -37,6 +39,7 @@ def _canonical_device(admin, **fields):
 
 
 def test_collectors(admin, collector):
+    """A registered collector can be read, updated and deleted."""
     registered = admin.collectors_list()
     assert registered.count == 1
     collector_id = registered.results[0].id
@@ -48,10 +51,12 @@ def test_collectors(admin, collector):
 
 
 def test_claim_without_queued_jobs(collector):
+    """Claiming with nothing queued returns None."""
     assert collector.discovery_jobs_claim() is None
 
 
 def test_cancel_a_run(admin, collector):
+    """Only one run may be open, and it can be cancelled."""
     run = admin.discoveries_add()
     assert admin.discoveries_list().count == 1
     assert admin.discoveries_get(run.id).id == run.id
@@ -66,6 +71,7 @@ def test_cancel_a_run(admin, collector):
 
 
 def test_discovery_job(admin, collector):
+    """A claimed job stores the pushed output and builds a snapshot."""
     device = _canonical_device(admin)
     run = admin.discoveries_add()
 
@@ -104,6 +110,7 @@ def test_discovery_job(admin, collector):
 
 
 def test_failed_job(admin, collector):
+    """A job completed as failed is reported as such."""
     _canonical_device(admin)
     run = admin.discoveries_add()
     job = collector.discovery_jobs_claim()
@@ -129,6 +136,7 @@ def _scanning_job(admin, collector):
 
 
 def _push_scanned(collector, job, credential):
+    """Push the output of a device found by scanning."""
     collector.discovery_jobs_push_discovered_device(
         id=job.id,
         claim_token=job.claim_token,
@@ -141,12 +149,14 @@ def _push_scanned(collector, job, credential):
 
 
 def _assert_completed(admin, job):
+    """Check that the run and its job are completed."""
     assert admin.discoveries_get(job.run).status.value == 'completed'
     jobs = admin.discoveries_jobs_list(job.run)
     assert [item.status.value for item in jobs.results] == ['completed']
 
 
 def test_scan_of_a_known_device(admin, collector):
+    """A scanned known device is a duplicate and gains the address."""
     credential = admin.credentials_add(label='test', username='admin', password='cisco')
     device = _canonical_device(admin, credential=credential.id)
     job = _scanning_job(admin, collector)
@@ -174,6 +184,7 @@ def test_scan_of_a_known_device(admin, collector):
 
 
 def test_scan_of_a_new_device(admin, collector):
+    """A scanned new device is added to the inventory."""
     credential = admin.credentials_add(label='test', username='admin', password='cisco')
     admin.sites_add(name='test-site')
     job = _scanning_job(admin, collector)
@@ -192,6 +203,7 @@ def test_scan_of_a_new_device(admin, collector):
 
 
 def test_schedules(admin):
+    """A discovery schedule can be created, changed and deleted."""
     schedule = admin.discovery_schedules_add(name='nightly', daily_time='01:00:00')
     assert admin.discovery_schedules_list().count == 1
     assert admin.discovery_schedules_get(schedule.id).name == 'nightly'

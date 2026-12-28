@@ -1,45 +1,16 @@
-"""SDK-specific exceptions.
-
-This module defines the exception hierarchy raised by the NetDoc clients when
-API operations fail. All exceptions inherit from ``NetDocError`` and preserve
-HTTP status codes, error details, and raw response bodies for easier debugging.
-
-Exception Hierarchy:
-    - NetDocError (base) - All SDK exceptions inherit from this
-    - AuthenticationError (401) - Token or credentials are invalid or expired
-    - ConnectionError - Network-level failures (not HTTP)
-    - MethodNotAllowedError (405) - The endpoint does not support the requested method
-    - NotFoundError (404) - The requested resource does not exist
-    - PermissionDeniedError (403) - The caller lacks permission for the operation
-    - RateLimitError (429) - Too many requests were sent; retry after the delay
-    - ServerError (5xx) - The server encountered an error
-    - ValidationError (400) - The request payload failed validation
-
-Usage:
-    from netdoc_sdk import NotFoundError, ValidationError
-
-    try:
-        snapshot = await client.snapshots_get("missing")
-    except NotFoundError as exc:
-        print(f"Not found (status {exc.status_code}): {exc.detail}")
-    except ValidationError as exc:
-        print(f"Validation errors: {exc.errors}")
-"""
+"""Exceptions raised by the clients, all derived from `NetDocError`."""
 
 from typing import Any
 
 
 class NetDocError(Exception):
-    """Base exception for all NetDoc SDK errors.
-
-    Preserves HTTP status code, error details, and raw response body for
-    detailed error inspection and handling.
+    """Base class of all SDK errors.
 
     Attributes:
         message (str): Human-readable error message
-        status_code (int | None): HTTP status code (None for network errors)
-        detail (Any): Server-provided error detail (string or dict)
-        body (Any): Full parsed response body from server
+        status_code (int | None): HTTP status code, None for network errors
+        detail (Any): Error detail sent by the server
+        body (Any): Parsed response body
     """
 
     def __init__(
@@ -50,14 +21,7 @@ class NetDocError(Exception):
         detail: Any = None,
         body: Any = None,
     ):
-        """Initialize NetDocError.
-
-        Args:
-            message: Error message
-            status_code: HTTP status code if applicable
-            detail: Server error detail (keyword-only)
-            body: Full response body (keyword-only)
-        """
+        """Store the message and what the server answered."""
         super().__init__(message)
         self.message = message
         self.status_code = status_code
@@ -66,14 +30,7 @@ class NetDocError(Exception):
 
 
 class AuthenticationError(NetDocError):
-    """Raised when authentication fails (HTTP 401).
-
-    Indicates the token is missing, invalid, or expired. Check token
-    configuration and regenerate if necessary.
-
-    Attributes:
-        status_code (int): Always 401
-    """
+    """The token or the credentials are missing or invalid (401)."""
 
     def __init__(
         self,
@@ -82,47 +39,20 @@ class AuthenticationError(NetDocError):
         detail: Any = None,
         body: Any = None,
     ):
-        """Initialize AuthenticationError.
-
-        Args:
-            message: Error message (default: "Authentication failed")
-            detail: Server error detail (keyword-only)
-            body: Full response body (keyword-only)
-        """
+        """Set the status code and message of the error."""
         super().__init__(message, status_code=401, detail=detail, body=body)
 
 
 class ConnectionError(NetDocError):
-    """Raised when network communication fails.
-
-    Indicates the client cannot reach the API server. This is not an HTTP
-    error but a network-level failure (DNS, connection timeout, etc.).
-
-    Causes:
-        - Server is unreachable or down
-        - Network connectivity issue
-        - Firewall blocking connection
-        - Incorrect base_url
-    """
+    """The server could not be reached, or did not answer properly."""
 
     def __init__(self, message: str = 'Failed to connect to NetDoc API'):
-        """Initialize ConnectionError.
-
-        Args:
-            message: Error message (default describes connection failure)
-        """
+        """Set the message; there is no status code."""
         super().__init__(message)
 
 
 class MethodNotAllowedError(NetDocError):
-    """Raised when HTTP method is not allowed on endpoint (HTTP 405).
-
-    The endpoint exists but does not support the HTTP method used
-    (GET, POST, PATCH, DELETE, etc.).
-
-    Attributes:
-        status_code (int): Always 405
-    """
+    """The endpoint does not support the HTTP method (405)."""
 
     def __init__(
         self,
@@ -131,31 +61,12 @@ class MethodNotAllowedError(NetDocError):
         detail: Any = None,
         body: Any = None,
     ):
-        """Initialize MethodNotAllowedError.
-
-        Args:
-            message: Error message (default: "Method not allowed")
-            detail: Server error detail (keyword-only)
-            body: Full response body (keyword-only)
-        """
+        """Set the status code and message of the error."""
         super().__init__(message, status_code=405, detail=detail, body=body)
 
 
 class NotFoundError(NetDocError):
-    """Raised when API resource does not exist (HTTP 404).
-
-    The endpoint exists but the specific resource (identified by ID or filter)
-    was not found in the database.
-
-    Attributes:
-        status_code (int): Always 404
-
-    Example:
-        try:
-            snapshot = await client.snapshots_get("missing-id")
-        except NotFoundError:
-            print("Snapshot does not exist")
-    """
+    """The resource does not exist (404)."""
 
     def __init__(
         self,
@@ -164,29 +75,12 @@ class NotFoundError(NetDocError):
         detail: Any = None,
         body: Any = None,
     ):
-        """Initialize NotFoundError.
-
-        Args:
-            message: Error message (default: "Resource not found")
-            detail: Server error detail (keyword-only)
-            body: Full response body (keyword-only)
-        """
+        """Set the status code and message of the error."""
         super().__init__(message, status_code=404, detail=detail, body=body)
 
 
 class PermissionDeniedError(NetDocError):
-    """Raised when user lacks permission for operation (HTTP 403).
-
-    The authenticated user exists and the request is valid, but they do not
-    have permission to perform this action. This may be due to:
-
-    - User role (e.g., read-only user attempting write)
-    - Tenant isolation (user cannot access other tenant's data)
-    - Resource-level permissions
-
-    Attributes:
-        status_code (int): Always 403
-    """
+    """The role or the tenant of the user does not allow this (403)."""
 
     def __init__(
         self,
@@ -195,48 +89,25 @@ class PermissionDeniedError(NetDocError):
         detail: Any = None,
         body: Any = None,
     ):
-        """Initialize PermissionDeniedError.
-
-        Args:
-            message: Error message (default: "Permission denied")
-            detail: Server error detail (keyword-only)
-            body: Full response body (keyword-only)
-        """
+        """Set the status code and message of the error."""
         super().__init__(message, status_code=403, detail=detail, body=body)
 
 
 class RateLimitError(NetDocError):
-    """Raised when client exceeds rate limits (HTTP 429).
-
-    The API has rate-limiting enabled and this client has exceeded the limit.
-    The retry_after attribute indicates how long to wait before retrying.
+    """Too many requests (429).
 
     Attributes:
-        status_code (int): Always 429
-        retry_after (int | None): Seconds to wait before retrying (if provided)
+        retry_after (int | None): Seconds to wait, if the server said so
     """
 
     def __init__(self, retry_after: int | None = None, *, detail: Any = None, body: Any = None):
-        """Initialize RateLimitError.
-
-        Args:
-            retry_after: Seconds to wait before retrying (optional)
-            detail: Server error detail (keyword-only)
-            body: Full response body (keyword-only)
-        """
+        """Set the status code and message of the error."""
         super().__init__('Rate limit exceeded', status_code=429, detail=detail, body=body)
         self.retry_after = retry_after
 
 
 class ServerError(NetDocError):
-    """Raised when API returns server error (HTTP 5xx).
-
-    Indicates a server-side error: 500, 502, 503, 504, etc. These are
-    typically transient and may succeed if retried.
-
-    Attributes:
-        status_code (int): 500, 502, 503, 504, or other 5xx code
-    """
+    """The server failed (5xx); `status_code` tells which error."""
 
     def __init__(
         self,
@@ -246,50 +117,24 @@ class ServerError(NetDocError):
         detail: Any = None,
         body: Any = None,
     ):
-        """Initialize ServerError.
-
-        Args:
-            message: Error message (default: "NetDoc API server error")
-            status_code: Specific 5xx status code (default: 500)
-            detail: Server error detail (keyword-only)
-            body: Full response body (keyword-only)
-        """
+        """Set the status code and message of the error."""
         super().__init__(message, status_code=status_code, detail=detail, body=body)
 
 
 class ValidationError(NetDocError):
-    """Raised when request data fails validation (HTTP 400).
+    """The request data was refused (400).
 
-    The request was malformed or the data fails validation constraints.
-    The errors attribute is the response body; the NetDoc backend nests the
-    per-field errors under its 'detail' key.
-
-    Attributes:
-        status_code (int): Always 400
-        errors (Any): Structured validation errors (dict or raw response)
-
-    Example:
-        try:
-            site = await client.sites_add(name='')
-        except ValidationError as exc:
-            print(f"Validation failed: {exc.errors}")
-            # Output: {"detail": {"name": ["This field may not be blank."]}}
+    `errors` is the response body; the backend nests the field errors under its 'detail'
+    key, for example `{"detail": {"name": ["This field may not be blank."]}}`.
     """
 
     def __init__(self, message: str, errors: Any = None, *, detail: Any = None, body: Any = None):
-        """Initialize ValidationError.
-
-        Args:
-            message: Error message
-            errors: Structured validation errors (dict, optional)
-            detail: Server error detail (keyword-only)
-            body: Full response body (keyword-only)
-        """
+        """Set the status code and message of the error."""
         super().__init__(message, status_code=400, detail=detail, body=body)
         self.errors = errors if errors is not None else body
 
     def __str__(self) -> str:
-        """Include errors in string representation for better error messages."""
+        """Append the field errors to the message."""
         if self.errors:
             return f'{self.message}: {self.errors}'
         return self.message

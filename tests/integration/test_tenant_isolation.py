@@ -30,6 +30,7 @@ def intruder(client_as, db):
     ],
 )
 def test_resources_are_isolated(admin, intruder, resource, model, field, fields):
+    """Another tenant cannot list, read, change or delete a resource."""
     if resource == 'canonical_devices':
         fields = fields | {'site': admin.sites_add(name='test-site').id}
     created = getattr(admin, f'{resource}_add')(**fields)
@@ -43,6 +44,7 @@ def test_resources_are_isolated(admin, intruder, resource, model, field, fields)
 
 
 def test_users_are_isolated(admin, intruder):
+    """Another tenant cannot see or delete a user."""
     own = admin.users_current_get()
     assert own.id not in [user.id for user in intruder.users_list().results]
     with pytest.raises(NotFoundError):

@@ -10,6 +10,7 @@ pytestmark = pytest.mark.django_db(transaction=True, databases='__all__')
 
 
 def test_tenants(client_as):
+    """Tenant create, read, update and delete."""
     client = client_as('superuser')
     before = client.tenants_list().count
     tenant = client.tenants_add(name='test-tenant', is_active=True, max_snapshots=3)
@@ -38,6 +39,7 @@ def test_tenants(client_as):
     ],
 )
 def test_tenant_filters(client_as, filters, matches):
+    """Tenant filters select by exact and partial name."""
     client = client_as('superuser')
     for name in ('test-tenant-01', 'test-tenant-02', 'test-03'):
         client.tenants_add(name=name, is_active=True, max_snapshots=3)
@@ -46,6 +48,7 @@ def test_tenant_filters(client_as, filters, matches):
 
 
 def test_users(admin):
+    """User create, read, update and delete."""
     users = get_user_model().objects
     user = admin.users_add(
         username='test-user',
@@ -83,6 +86,7 @@ def test_users(admin):
 
 
 def test_own_profile(admin):
+    """A user changes their own password."""
     assert admin.users_current_get().username == 'admin-tenant-a'
     admin.users_current_update(password='new-password')
     user = get_user_model().objects.get(username='admin-tenant-a')
@@ -90,6 +94,7 @@ def test_own_profile(admin):
 
 
 def test_sites(admin):
+    """Site create, read, update and delete."""
     existing = admin.sites_list().count
     site = admin.sites_add(name='test-site')
 
@@ -104,6 +109,7 @@ def test_sites(admin):
 
 
 def test_credentials(admin):
+    """Credential create, read, update and delete."""
     credential = admin.credentials_add(
         label='test-credential', username='user', password='test-password'
     )
@@ -120,6 +126,7 @@ def test_credentials(admin):
 
 
 def test_canonical_devices(admin):
+    """Canonical device create, read, update and delete."""
     site = admin.sites_add(name='test-site')
     device = admin.canonical_devices_add(
         label='test-canonical-device', identifiers={'hostname': 'r1'}, site=site.id
@@ -135,6 +142,7 @@ def test_canonical_devices(admin):
 
 
 def test_audit_logs(admin):
+    """A write is recorded in the audit log."""
     admin.users_add(username='test-user', password='test-password', role='admin')
 
     logs = admin.audit_logs_list()

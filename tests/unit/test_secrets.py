@@ -13,6 +13,7 @@ from netdoc_sdk.models._generated_models import (
 
 
 def _claim(**fields):
+    """Build a job claim carrying passwords."""
     values = {
         'id': '1',
         'run': '2',
@@ -27,6 +28,7 @@ def _claim(**fields):
 
 
 def test_request_secrets_are_masked():
+    """Passwords do not show in repr or dumps."""
     request = PatchedCredentialDetailRequest(password='hunter2', secret='enable-me')
     dumps = f'{request!r} {request} {request.model_dump()} {request.model_dump_json()}'
     assert 'hunter2' not in dumps
@@ -34,6 +36,7 @@ def test_request_secrets_are_masked():
 
 
 def test_request_secrets_are_sent_in_clear():
+    """The backend receives the real password."""
     request = AuthTokenRequest(username='admin', password='hunter2')
     assert _NetDocClientBase._serialize_body(request) == {
         'username': 'admin',
@@ -42,6 +45,7 @@ def test_request_secrets_are_sent_in_clear():
 
 
 def test_tokens_are_readable_but_not_in_repr():
+    """Tokens are plain attributes hidden from repr."""
     token = AuthToken(token='abc123')
     claim = _claim()
     assert (token.token, claim.claim_token) == ('abc123', 'def456')
@@ -50,6 +54,7 @@ def test_tokens_are_readable_but_not_in_repr():
 
 
 def test_claimed_credentials_are_readable_but_not_in_repr():
+    """Device passwords are hidden from repr."""
     claim = _claim()
     assert claim.credentials == [{'password': 'credential-pw'}]
     assert claim.inventory['all']['vars']['ansible_password'] == 'inventory-pw'
@@ -58,6 +63,7 @@ def test_claimed_credentials_are_readable_but_not_in_repr():
 
 
 def test_validation_errors_do_not_quote_the_input():
+    """Error messages name the field, not its value."""
     with pytest.raises(pydantic.ValidationError) as exc:
         _claim(credentials='leaked-pw')
     assert 'leaked-pw' not in str(exc.value)

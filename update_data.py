@@ -11,6 +11,7 @@ Both output files are generated artifacts — do not edit them manually.
 
 from __future__ import annotations
 
+import ast
 import re
 import subprocess
 import sys
@@ -47,6 +48,18 @@ _OPERATION_ID_OVERRIDES = {
     'tenants_current_get': 'tenants_current',
 }
 
+# Docstrings of the operations that have no summary in the spec
+_MISSING_SUMMARIES = {
+    'devices_ipv6_sources_get': 'IPv6 sources of a device',
+    'discovery_schedules_list': 'List the discovery schedules',
+    'discovery_schedules_add': 'Create a discovery schedule',
+    'discovery_schedules_get': 'Read a discovery schedule',
+    'discovery_schedules_update': 'Update a discovery schedule',
+    'discovery_schedules_delete': 'Delete a discovery schedule',
+    'routes_lookup_get': 'Longest-prefix match in one forwarding context',
+    'tokens_add': 'Get the API token for a username and password',
+}
+
 # Mapping from OpenAPI operationId suffix → SDK method suffix
 _OPERATION_SUFFIX_MAP = {
     'create': 'add',
@@ -65,15 +78,7 @@ _SUCCESS_CODES = ('200', '201', '202', '204')
 
 
 def _normalize_operation_id(operation_id: str) -> str:
-    """Remap OpenAPI operationId suffixes to SDK naming conventions.
-
-    Examples:
-        canonical_devices_create        → canonical_devices_add
-        canonical_devices_partial_update → canonical_devices_update
-        canonical_devices_retrieve      → canonical_devices_get
-        canonical_devices_destroy       → canonical_devices_delete
-        canonical_devices_list          → canonical_devices_list  (unchanged)
-    """
+    """Turn an operationId into the SDK method name, e.g. `x_retrieve` into `x_get`."""
     for openapi_suffix, sdk_suffix in _OPERATION_SUFFIX_MAP.items():
         if operation_id.endswith(f'_{openapi_suffix}'):
             operation_id = operation_id.removesuffix(openapi_suffix) + sdk_suffix
@@ -84,6 +89,33 @@ def _normalize_operation_id(operation_id: str) -> str:
 # ---------------------------------------------------------------------------
 # Step 1 — Pydantic models via datamodel-code-generator Python API
 # ---------------------------------------------------------------------------
+
+
+def _model_docstring(name: str) -> str:
+    """Describe a model from its name: the descriptions in the spec are not reliable."""
+    if match := re.fullmatch(r'Paginated(\w+)List', name):
+        return f'One page of `{match[1]}` results.'
+    if match := re.fullmatch(r'Patched(\w+)Request', name):
+        return f'Request body to partially update `{match[1]}`.'
+    for suffix, text in (
+        ('Enum', 'Allowed values of `{}`.'),
+        ('Request', 'Request body for `{}`.'),
+        ('Detail', 'Full representation of `{}`.'),
+    ):
+        if name.endswith(suffix):
+            return text.format(name.removesuffix(suffix))
+    return f'`{name}` data of the API.'
+
+
+def _add_class_docstrings(source: str) -> str:
+    """Give every class without a docstring one."""
+    lines = source.split('\n')
+    classes = [node for node in ast.parse(source).body if isinstance(node, ast.ClassDef)]
+    # From the bottom up, so that the line numbers above stay valid
+    for node in reversed(classes):
+        if not ast.get_docstring(node):
+            lines.insert(node.body[0].lineno - 1, f'    """{_model_docstring(node.name)}"""')
+    return '\n'.join(lines)
 
 
 def generate_models() -> None:
@@ -101,9 +133,10 @@ def generate_models() -> None:
         disable_timestamp=True,
         formatters=[],  # formatted by format_outputs()
     )
-    # Prepend the "do not edit" header
-    original = MODELS_OUTPUT.read_text()
-    MODELS_OUTPUT.write_text(GENERATED_HEADER + '\n' + original)
+    # Prepend the "do not edit" header and the module docstring
+    original = _add_class_docstrings(MODELS_OUTPUT.read_text())
+    docstring = '"""Pydantic models of the API requests and responses."""'
+    MODELS_OUTPUT.write_text(f'{GENERATED_HEADER}\n{docstring}\n\n{original}')
     print(f'[models]    written → {MODELS_OUTPUT.relative_to(REPO_ROOT)}')
 
 
@@ -113,10 +146,12 @@ def generate_models() -> None:
 
 
 def _extract_path_params(path: str) -> list[str]:
+    """Return the names of the `{...}` placeholders in a path."""
     return re.findall(r'\{(\w+)\}', path)
 
 
 def _strip_api_prefix(path: str) -> str:
+    """Remove the `/api/v1/` prefix, which the client adds itself."""
     return re.sub(r'^/api/v1/', '', path)
 
 
@@ -137,11 +172,7 @@ def _resolve_response_model(responses: dict) -> str:
 
 
 def _resolve_expected_status(responses: dict) -> int | list[int]:
-    """Return expected status code(s) for an operation.
-
-    Returns a list when the endpoint legitimately returns multiple success
-    codes (e.g. 200 with body, 202 accepted, or 204 with no body).
-    """
+    """Return the success status code, or a list when there are several."""
     success_codes = [int(s) for s in _SUCCESS_CODES if s in responses]
     if len(success_codes) > 1:
         return success_codes
@@ -161,6 +192,7 @@ def _build_method(
     responses: dict,
     parameters: list[dict],
 ) -> str:
+    """Return the source of the method for one operation."""
     path_params = _extract_path_params(path)
     header_params = _extract_header_params(parameters)
     relative_path = _strip_api_prefix(path)
@@ -193,7 +225,7 @@ def _build_method(
         f'        """{summary}"""',
     ]
 
-    # Build headers dict if needed
+    # Validate the path params, then build the headers dict
     lines += [f'        {p} = self._path_param({p})' for p in path_params]
 
     if header_params:
@@ -244,7 +276,7 @@ def generate_endpoints() -> None:
 
             operation_id = _normalize_operation_id(operation_id)
 
-            summary = operation.get('summary', operation_id)
+            summary = operation.get('summary') or _MISSING_SUMMARIES.get(operation_id, operation_id)
             parameters = operation.get('parameters', [])
             responses = operation.get('responses', {})
             method_src = _build_method(
@@ -263,6 +295,7 @@ def generate_endpoints() -> None:
                 referenced_models.add(model.removeprefix('list[').removesuffix(']'))
 
     import_block = (
+        '"""One method for each API operation."""\n\n'
         'from __future__ import annotations\n\n'
         'from abc import abstractmethod\n'
         'from typing import Any\n\n'
@@ -283,13 +316,16 @@ def generate_endpoints() -> None:
         '    """',
         '',
         '    @abstractmethod',
-        '    def _request(self, method: str, path: str, *, expected_status: int | Iterable[int], headers: Mapping[str, str] | None = None, json: Any | None = None, params: Mapping[str, Any] | None = None, response_model: Any = None) -> Any: ...',
+        '    def _request(self, method: str, path: str, *, expected_status: int | Iterable[int], headers: Mapping[str, str] | None = None, json: Any | None = None, params: Mapping[str, Any] | None = None, response_model: Any = None) -> Any:',
+        '        """Send a request and parse the response."""',
         '',
         '    @abstractmethod',
-        '    def _serialize_body(self, body: JsonMapping | None = None, **fields: Any) -> dict[str, Any] | None: ...',
+        '    def _serialize_body(self, body: JsonMapping | None = None, **fields: Any) -> dict[str, Any] | None:',
+        '        """Build the JSON body of a request."""',
         '',
         '    @abstractmethod',
-        '    def _path_param(self, value: str) -> str: ...',
+        '    def _path_param(self, value: str) -> str:',
+        '        """Validate a value placed in the URL path."""',
         '',
     ]
 

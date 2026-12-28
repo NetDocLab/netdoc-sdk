@@ -1,3 +1,4 @@
+# Checks run on each commit and by `make lint`.
 # Global excludes: apply to every hook unless overridden at hook level.
 # Keep in sync with [tool.ruff] exclude in pyproject.toml.
 exclude: >-

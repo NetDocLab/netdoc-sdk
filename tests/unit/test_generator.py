@@ -7,6 +7,7 @@ import update_data
 
 
 def _ref(name):
+    """Return a JSON response referring to a schema."""
     return {'content': {'application/json': {'schema': {'$ref': f'#/components/schemas/{name}'}}}}
 
 
@@ -43,10 +44,12 @@ SPEC = {
     ],
 )
 def test_method_names(operation_id, method):
+    """Operation ids are renamed to the SDK conventions."""
     assert update_data._normalize_operation_id(operation_id) == method
 
 
 def test_endpoints_are_generated(tmp_path, monkeypatch):
+    """The emitted module compiles and has the expected methods."""
     spec, output = tmp_path / 'openapi.yaml', tmp_path / 'endpoints.py'
     spec.write_text(yaml.safe_dump(SPEC))
     monkeypatch.setattr(update_data, 'OPENAPI_PATH', spec)
