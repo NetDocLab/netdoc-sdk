@@ -5529,6 +5529,38 @@
       "version": "0.29.0"
     },
     {
+      "bom-ref": "execnet@2.1.2",
+      "description": "execnet: rapid multi-Python deployment",
+      "externalReferences": [
+        {
+          "comment": "from legacy-api",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "67fba928dd5a544b783f6056f449e5e3931a5c378b128bc18501f7ea79e296ec"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/execnet/#execnet-2.1.2-py3-none-any.whl"
+        },
+        {
+          "comment": "from legacy-api",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "63d83bfdd9a23e35b9c6a3261412324f964c2ec8dcd8d3c6916ee9373e0befcd"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/execnet/#execnet-2.1.2.tar.gz"
+        }
+      ],
+      "name": "execnet",
+      "purl": "pkg:pypi/execnet@2.1.2",
+      "type": "library",
+      "version": "2.1.2"
+    },
+    {
       "bom-ref": "filelock@4.7.0",
       "description": "A platform independent file lock.",
       "externalReferences": [
@@ -10486,7 +10518,7 @@
       "version": "1.1.0"
     },
     {
-      "bom-ref": "netdoc@0.7.3",
+      "bom-ref": "netdoc@1.0.0",
       "description": "Network Documentation Platform - Application",
       "externalReferences": [
         {
@@ -10503,7 +10535,7 @@
         }
       ],
       "type": "library",
-      "version": "0.7.3"
+      "version": "1.0.0"
     },
     {
       "bom-ref": "netutils@1.17.2",
@@ -13227,6 +13259,44 @@
       "version": "1.6.0"
     },
     {
+      "bom-ref": "pytest-xdist@3.9.0",
+      "description": "pytest xdist plugin for distributed testing, most importantly across multiple CPUs",
+      "externalReferences": [
+        {
+          "comment": "from legacy-api",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "e382b84c0dbd00d6183b03ca2e10a1f39778e0fadc9f36a50096417bbb577186"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/pytest-xdist/#pytest_xdist-3.9.0-py3-none-any.whl"
+        },
+        {
+          "comment": "from legacy-api",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "be6fc4abb8221993f209b7b10ff02a00c98c42b14cf891b917bd56910ac2d1c8"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/pytest-xdist/#pytest_xdist-3.9.0.tar.gz"
+        }
+      ],
+      "name": "pytest-xdist",
+      "properties": [
+        {
+          "name": "cdx:poetry:group",
+          "value": "dev"
+        }
+      ],
+      "purl": "pkg:pypi/pytest-xdist@3.9.0",
+      "type": "library",
+      "version": "3.9.0"
+    },
+    {
       "bom-ref": "python-dateutil@2.9.0.post0",
       "description": "Extensions to the standard Python datetime module",
       "externalReferences": [
@@ -13257,38 +13327,6 @@
       "purl": "pkg:pypi/python-dateutil@2.9.0.post0",
       "type": "library",
       "version": "2.9.0.post0"
-    },
-    {
-      "bom-ref": "python-decouple@3.8",
-      "description": "Strict separation of settings from code.",
-      "externalReferences": [
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "ba6e2657d4f376ecc46f77a3a615e058d93ba5e465c01bbe57289bfb7cce680f"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/python-decouple/#python-decouple-3.8.tar.gz"
-        },
-        {
-          "comment": "from legacy-api",
-          "hashes": [
-            {
-              "alg": "SHA-256",
-              "content": "d0d45340815b25f4de59c974b855bb38d03151d81b037d9e3f463b0c9f8cbd66"
-            }
-          ],
-          "type": "distribution",
-          "url": "https://pypi.org/simple/python-decouple/#python_decouple-3.8-py3-none-any.whl"
-        }
-      ],
-      "name": "python-decouple",
-      "purl": "pkg:pypi/python-decouple@3.8",
-      "type": "library",
-      "version": "3.8"
     },
     {
       "bom-ref": "python-discovery@1.9.15",
@@ -17487,6 +17525,9 @@
       "ref": "drf-spectacular@0.29.0"
     },
     {
+      "ref": "execnet@2.1.2"
+    },
+    {
       "ref": "filelock@4.7.0"
     },
     {
@@ -17687,11 +17728,12 @@
         "mkdocs-material@9.7.7",
         "mkdocs@1.6.1",
         "mypy@1.20.2",
-        "netdoc@0.7.3",
+        "netdoc@1.0.0",
         "pre-commit@4.6.0",
         "pytest-cov@7.1.0",
         "pytest-django@4.12.0",
         "pytest-env@1.6.0",
+        "pytest-xdist@3.9.0",
         "pytest@9.2.0",
         "pyyaml@6.0.3",
         "respx2@2.0.0",
@@ -17713,12 +17755,11 @@
         "httpx2@2.18.2",
         "netutils@1.17.2",
         "psycopg@3.3.4",
-        "python-decouple@3.8",
         "redis@7.3.0",
         "sqlparse@0.6.1",
         "whitenoise@6.12.0"
       ],
-      "ref": "netdoc@0.7.3"
+      "ref": "netdoc@1.0.0"
     },
     {
       "ref": "netutils@1.17.2"
@@ -17845,6 +17886,14 @@
     },
     {
       "dependsOn": [
+        "execnet@2.1.2",
+        "pluggy@1.6.0",
+        "pytest@9.2.0"
+      ],
+      "ref": "pytest-xdist@3.9.0"
+    },
+    {
+      "dependsOn": [
         "colorama@0.4.6",
         "iniconfig@2.3.0",
         "packaging@26.3",
@@ -17858,9 +17907,6 @@
         "six@1.17.0"
       ],
       "ref": "python-dateutil@2.9.0.post0"
-    },
-    {
-      "ref": "python-decouple@3.8"
     },
     {
       "dependsOn": [
@@ -18008,7 +18054,7 @@
       "name": "netdoc-sdk",
       "type": "application"
     },
-    "timestamp": "2026-12-28T07:38:15.577661+00:00",
+    "timestamp": "2026-12-29T18:03:45.045285+00:00",
     "tools": {
       "components": [
         {
@@ -18112,7 +18158,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:6f3adf8f-27bd-45b5-b710-b6f768b15a61",
+  "serialNumber": "urn:uuid:ad625008-74fa-4fba-9a8e-bbc61964eaf8",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
