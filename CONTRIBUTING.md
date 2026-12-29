@@ -86,7 +86,7 @@ export SDK_STRICT=true
 │   ├── conftest.py         # Runs every test with both clients
 │   ├── unit/               # No backend, no network: structure and mocked HTTP
 │   └── integration/        # Against the real backend and its database
-├── docs/                   # MkDocs sources (README and CONTRIBUTING are symlinks)
+├── docs/                   # MkDocs sources (README and CONTRIBUTING are included)
 ├── .github/workflows/
 │   ├── ci.yml              # Lint, tests and Snyk on every pull request
 │   └── cd.yml              # release-please and PyPI publishing on main
