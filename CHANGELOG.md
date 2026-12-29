@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.1](https://github.com/NetDocLab/netdoc-sdk/compare/v2.0.0...v2.0.1) (2026-12-29)
+
+
+### Documentation
+
+* restore the separator before Releasing ([755979d](https://github.com/NetDocLab/netdoc-sdk/commit/755979d477b7d3e348be0531ecfdfd29fb4df989))
+
 ## [2.0.0](https://github.com/NetDocLab/netdoc-sdk/compare/v1.1.2...v2.0.0) (2026-12-29)
 
 
