@@ -70,6 +70,7 @@ from netdoc_sdk.models._generated_models import (
     RouteLookupResponse,
     SiteDetail,
     SnapshotDetail,
+    SnapshotStats,
     SubnetSourceInspection,
     TenantDetail,
     TopologyBuild,
@@ -964,14 +965,14 @@ class _GeneratedEndpoints:
             response_model=SnapshotDetail,
         )
 
-    def snapshots_stats(self, id: str) -> SnapshotDetail:
+    def snapshots_stats(self, id: str) -> SnapshotStats:
         """Get snapshot statistics"""
         id = self._path_param(id)
         return self._request(
             'GET',
             f'snapshots/{id}/stats/',
             expected_status=200,
-            response_model=SnapshotDetail,
+            response_model=SnapshotStats,
         )
 
     def snapshots_unpin(
