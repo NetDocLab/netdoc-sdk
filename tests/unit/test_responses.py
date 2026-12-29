@@ -48,36 +48,39 @@ def client(client_factory):
 @respx.mock
 def test_status_is_mapped_to_an_exception(client, status, error):
     """Each error status raises its own exception."""
-    body = {'detail': 'Something went wrong.'}
+    body = {'title': 'Something went wrong.', 'errors': {}}
     respx.get(SITES).mock(return_value=httpx.Response(status, json=body))
     with pytest.raises(error) as exc:
         client.sites_list()
     assert type(exc.value) is error
     assert exc.value.status_code == status
     assert exc.value.body == body
-    assert exc.value.detail == 'Something went wrong.'
+    assert exc.value.message == exc.value.detail == 'Something went wrong.'
+    assert exc.value.errors == {}
     if error is not errors.RateLimitError:
         assert 'Something went wrong.' in str(exc.value)
 
 
 @respx.mock
 def test_field_errors_are_exposed(client):
-    """A 400 exposes the response body as errors."""
-    body = {'name': ['This field is required.']}
+    """A 400 exposes the title and the messages by field."""
+    errors_by_field = {'name': ['This field is required.']}
+    body = {'title': 'Invalid input.', 'errors': errors_by_field}
     respx.get(SITES).mock(return_value=httpx.Response(400, json=body))
     with pytest.raises(errors.ValidationError) as exc:
         client.sites_list()
-    assert exc.value.errors == body
+    assert exc.value.message == 'Invalid input.'
+    assert exc.value.errors == errors_by_field
     assert 'This field is required.' in str(exc.value)
 
 
 @respx.mock
 def test_error_with_a_non_json_body(client):
-    """A plain text error body becomes the detail."""
+    """A plain text error body becomes the message."""
     respx.get(SITES).mock(return_value=httpx.Response(503, content=b'Service Unavailable'))
     with pytest.raises(errors.ServerError) as exc:
         client.sites_list()
-    assert exc.value.detail == 'Service Unavailable'
+    assert exc.value.message == 'Service Unavailable'
 
 
 @pytest.mark.parametrize(('headers', 'retry_after'), [({'Retry-After': '60'}, 60), ({}, None)])

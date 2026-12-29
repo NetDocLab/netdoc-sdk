@@ -9,11 +9,12 @@ pytestmark = pytest.mark.django_db(transaction=True, databases='__all__')
 
 
 def test_missing_resource(admin):
-    """An unknown id raises NotFoundError with a detail."""
+    """An unknown id raises NotFoundError with a message."""
     with pytest.raises(NotFoundError) as exc:
         admin.sites_get('00000000-0000-0000-0000-000000000000')
     assert exc.value.status_code == 404
-    assert exc.value.detail
+    assert exc.value.message
+    assert exc.value.errors == {}
 
 
 def test_invalid_data_is_reported_by_field(admin):
@@ -21,9 +22,8 @@ def test_invalid_data_is_reported_by_field(admin):
     existing = Site.objects.unfiltered().count()
     with pytest.raises(ValidationError) as exc:
         admin.sites_add(name='')
-    # The backend nests the field errors under 'detail'
-    assert 'name' in exc.value.detail
-    assert exc.value.errors == {'detail': exc.value.detail}
+    assert exc.value.message == 'Invalid input.'
+    assert 'name' in exc.value.errors
     assert Site.objects.unfiltered().count() == existing
 
 

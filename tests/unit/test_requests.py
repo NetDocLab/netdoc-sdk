@@ -127,7 +127,7 @@ def test_from_credentials_returns_a_token_client(client_factory):
 def test_from_credentials_with_invalid_credentials(client_factory):
     """A refused login raises AuthenticationError."""
     respx.post(f'{BASE}/api/v1/tokens/').mock(
-        return_value=httpx.Response(401, json={'detail': 'Invalid credentials.'})
+        return_value=httpx.Response(401, json={'title': 'Invalid credentials.', 'errors': {}})
     )
     with pytest.raises(AuthenticationError):
         client_factory.from_credentials(BASE, 'wrong', TOKEN)
