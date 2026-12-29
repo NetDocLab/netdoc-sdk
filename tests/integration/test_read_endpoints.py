@@ -161,7 +161,6 @@ def test_topology_node_endpoints(discovered):
             getattr(discovered, name)(identifier, **build)
 
 
-@_backend_schema_bug('openapi.yaml declares SnapshotDetail, the backend returns counters')
 def test_snapshot_stats(discovered):
     """Reading the statistics of a snapshot."""
     discovered.snapshots_stats(_first_id(discovered.snapshots_list()))
