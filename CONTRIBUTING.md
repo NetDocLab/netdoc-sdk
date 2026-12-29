@@ -270,6 +270,8 @@ breaking change.
 The tests run in the pipeline of that pull request. GitHub starts it only after a user with write
 access approves the workflow run from the pull request page. Do not merge before it passes.
 
+---
+
 ## Releasing
 
 Releases are fully automated. As a contributor you do not need to manage
