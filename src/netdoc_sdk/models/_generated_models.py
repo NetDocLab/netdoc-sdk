@@ -1616,6 +1616,16 @@ class SiteTypeEnum(Enum):
     logical_group = 'logical_group'
 
 
+class SnapshotStats(APIModel):
+    """`SnapshotStats` data of the API."""
+
+    device_count: int
+    interface_count: int
+    vrf_count: int
+    vlan_count: int
+    route_count: int
+
+
 class SnapshotStatusEnum(Enum):
     """Allowed values of `SnapshotStatus`."""
 
