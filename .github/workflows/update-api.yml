@@ -1,17 +1,8 @@
-# Manual update: regenerate the SDK from the backend, test it and open a pull request.
+# Manual update: regenerate the SDK from the backend and open a pull request.
+# The tests run in the pipeline of the pull request.
 name: Update API from backend
 env:
   PYTHON_VERSION: 3.12
-  DB_NAME: netdoc_db
-  DB_USERNAME: netdoc_user
-  DB_PASSWORD: netdoc_pass
-  DB_HOST: localhost
-  DJANGO_ALLOWED_HOSTS: '*'
-  DJANGO_SECRET_KEY: django-insecure-CHANGE-ME-IN-PRODUCTION
-  DJANGO_ENCRYPTION_KEY: django-insecure-CHANGE-ME-IN-PRODUCTION-ERR=
-  CELERY_BROKER_URL: not-used-in-tests
-  SECURE_SSL_REDIRECT: false
-  SDK_STRICT: true
 on:
   workflow_dispatch:
 concurrency:
@@ -22,17 +13,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_DB: ${{ env.DB_NAME }}
-          POSTGRES_USER: ${{ env.DB_USERNAME }}
-          POSTGRES_PASSWORD: ${{ env.DB_PASSWORD }}
-        ports: ["5432:5432"]
-        options: >-
-          --health-cmd pg_isready --health-interval 5s --health-retries 10
+    timeout-minutes: 15
     steps:
       - name: Checkout (backend)
         uses: actions/checkout@v6
@@ -41,7 +22,7 @@ jobs:
           path: netdoc
           # Personal access token with read access to the private backend
           token: ${{ secrets.NETDOC_REPO_TOKEN }}
-          # Do not leave the token in .git/config, readable by the code under test
+          # Do not leave the token in .git/config, readable by the code that runs next
           persist-credentials: false
       - name: Checkout (SDK)
         uses: actions/checkout@v6
@@ -87,29 +68,6 @@ jobs:
           poetry run pre-commit run --all-files || true
           make lint
         working-directory: netdoc-sdk
-      - name: make unit-test
-        if: steps.changes.outputs.title
-        run: make unit-test
-        working-directory: netdoc-sdk
-      # The database is thrown away: skip the disk guarantees that slow each cleanup
-      - name: Speed up the database
-        if: steps.changes.outputs.title
-        run: |
-          psql -c 'ALTER SYSTEM SET fsync = off' \
-               -c 'ALTER SYSTEM SET synchronous_commit = off' \
-               -c 'ALTER SYSTEM SET full_page_writes = off' \
-               -c 'SELECT pg_reload_conf()'
-        env:
-          PGHOST: ${{ env.DB_HOST }}
-          PGUSER: ${{ env.DB_USERNAME }}
-          PGPASSWORD: ${{ env.DB_PASSWORD }}
-          PGDATABASE: ${{ env.DB_NAME }}
-      - name: make integration-test
-        if: steps.changes.outputs.title
-        run: make integration-test
-        working-directory: netdoc-sdk
-        env:
-          PYTEST_ADDOPTS: --nomigrations -n auto
       - name: Open the pull request
         if: steps.changes.outputs.title
         working-directory: netdoc-sdk
@@ -127,5 +85,6 @@ jobs:
           gh auth setup-git
           git push origin "$BRANCH"
           gh pr create --base main --head "$BRANCH" --title "$TITLE" --body "Created by $RUN_URL: \
-          make update, lint, unit and integration tests passed. A minor release does not fit a \
-          breaking change: check the diff and, if needed, use \`feat!\`."
+          make update and lint passed. The tests run in this pull request, after its workflow run \
+          is approved. A minor release does not fit a breaking change: check the diff and, if \
+          needed, use \`feat!\`."
