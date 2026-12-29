@@ -1,5 +1,34 @@
 # Changelog
 
+## [2.0.0](https://github.com/NetDocLab/netdoc-sdk/compare/v1.1.2...v2.0.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* **errors:** remove the detail alias of NetDocError
+* **errors:** exceptions no longer take detail; ValidationError.errors holds the messages by field.
+
+### Features
+
+* **errors:** read title and errors from the API ([9d7e185](https://github.com/NetDocLab/netdoc-sdk/commit/9d7e185e6741c7d94e89c45917fad6b9a5148507))
+
+
+### Bug Fixes
+
+* **api:** regenerate from the backend specification ([af81559](https://github.com/NetDocLab/netdoc-sdk/commit/af81559e998fb9009a4be755024a5cfdd80d5096))
+
+
+### Documentation
+
+* align the MkDocs configuration ([941f28d](https://github.com/NetDocLab/netdoc-sdk/commit/941f28d6136b426636efaf8d85e32c90be84d91d))
+* align the MkDocs configuration with the other components ([f336f54](https://github.com/NetDocLab/netdoc-sdk/commit/f336f547a5be4fa08bcac3330f735402b28c3e2b))
+* fail the build on broken links and anchors ([f485e9e](https://github.com/NetDocLab/netdoc-sdk/commit/f485e9e99ed526d590185aeddedecc8e755c0beb))
+
+
+### Code Refactoring
+
+* **errors:** remove the detail alias of NetDocError ([c4d585c](https://github.com/NetDocLab/netdoc-sdk/commit/c4d585cbc6c04460bd11d6bd6f30adc4d9ab3fdc))
+
 ## [1.1.2](https://github.com/NetDocLab/netdoc-sdk/compare/v1.1.1...v1.1.2) (2026-12-28)
 
 
