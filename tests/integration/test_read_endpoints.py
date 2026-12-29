@@ -167,7 +167,6 @@ def test_snapshot_stats(discovered):
     discovered.snapshots_stats(_first_id(discovered.snapshots_list()))
 
 
-@_backend_schema_bug('openapi.yaml declares TenantDetail, the backend returns a snapshot')
 @pytest.mark.parametrize('action', ['snapshots_pin', 'snapshots_unpin'])
 def test_snapshot_pinning(discovered, action):
     """Pinning and unpinning a snapshot."""

@@ -7,9 +7,9 @@ class NetDocError(Exception):
     """Base class of all SDK errors.
 
     Attributes:
-        message (str): Human-readable error message
+        message (str): Human-readable error message, the ``title`` sent by the server
         status_code (int | None): HTTP status code, None for network errors
-        detail (Any): Error detail sent by the server
+        errors (dict[str, list[str]]): Messages by field, empty if no field is concerned
         body (Any): Parsed response body
     """
 
@@ -18,15 +18,21 @@ class NetDocError(Exception):
         message: str,
         status_code: int | None = None,
         *,
-        detail: Any = None,
+        errors: dict[str, list[str]] | None = None,
         body: Any = None,
     ):
         """Store the message and what the server answered."""
         super().__init__(message)
         self.message = message
         self.status_code = status_code
-        self.detail = detail
+        self.errors = errors or {}
         self.body = body
+
+    def __str__(self) -> str:
+        """Append the field errors to the message."""
+        if self.errors:
+            return f'{self.message}: {self.errors}'
+        return self.message
 
 
 class AuthenticationError(NetDocError):
@@ -36,11 +42,11 @@ class AuthenticationError(NetDocError):
         self,
         message: str = 'Authentication failed',
         *,
-        detail: Any = None,
+        errors: dict[str, list[str]] | None = None,
         body: Any = None,
     ):
         """Set the status code and message of the error."""
-        super().__init__(message, status_code=401, detail=detail, body=body)
+        super().__init__(message, status_code=401, errors=errors, body=body)
 
 
 class ConnectionError(NetDocError):
@@ -58,11 +64,11 @@ class MethodNotAllowedError(NetDocError):
         self,
         message: str = 'Method not allowed',
         *,
-        detail: Any = None,
+        errors: dict[str, list[str]] | None = None,
         body: Any = None,
     ):
         """Set the status code and message of the error."""
-        super().__init__(message, status_code=405, detail=detail, body=body)
+        super().__init__(message, status_code=405, errors=errors, body=body)
 
 
 class NotFoundError(NetDocError):
@@ -72,11 +78,11 @@ class NotFoundError(NetDocError):
         self,
         message: str = 'Resource not found',
         *,
-        detail: Any = None,
+        errors: dict[str, list[str]] | None = None,
         body: Any = None,
     ):
         """Set the status code and message of the error."""
-        super().__init__(message, status_code=404, detail=detail, body=body)
+        super().__init__(message, status_code=404, errors=errors, body=body)
 
 
 class PermissionDeniedError(NetDocError):
@@ -86,11 +92,11 @@ class PermissionDeniedError(NetDocError):
         self,
         message: str = 'Permission denied',
         *,
-        detail: Any = None,
+        errors: dict[str, list[str]] | None = None,
         body: Any = None,
     ):
         """Set the status code and message of the error."""
-        super().__init__(message, status_code=403, detail=detail, body=body)
+        super().__init__(message, status_code=403, errors=errors, body=body)
 
 
 class RateLimitError(NetDocError):
@@ -100,9 +106,16 @@ class RateLimitError(NetDocError):
         retry_after (int | None): Seconds to wait, if the server said so
     """
 
-    def __init__(self, retry_after: int | None = None, *, detail: Any = None, body: Any = None):
+    def __init__(
+        self,
+        retry_after: int | None = None,
+        *,
+        message: str = 'Rate limit exceeded',
+        errors: dict[str, list[str]] | None = None,
+        body: Any = None,
+    ):
         """Set the status code and message of the error."""
-        super().__init__('Rate limit exceeded', status_code=429, detail=detail, body=body)
+        super().__init__(message, status_code=429, errors=errors, body=body)
         self.retry_after = retry_after
 
 
@@ -114,27 +127,22 @@ class ServerError(NetDocError):
         message: str = 'NetDoc API server error',
         status_code: int = 500,
         *,
-        detail: Any = None,
+        errors: dict[str, list[str]] | None = None,
         body: Any = None,
     ):
         """Set the status code and message of the error."""
-        super().__init__(message, status_code=status_code, detail=detail, body=body)
+        super().__init__(message, status_code=status_code, errors=errors, body=body)
 
 
 class ValidationError(NetDocError):
-    """The request data was refused (400).
+    """The request data was refused (400)."""
 
-    `errors` is the response body; the backend nests the field errors under its 'detail'
-    key, for example `{"detail": {"name": ["This field may not be blank."]}}`.
-    """
-
-    def __init__(self, message: str, errors: Any = None, *, detail: Any = None, body: Any = None):
+    def __init__(
+        self,
+        message: str,
+        *,
+        errors: dict[str, list[str]] | None = None,
+        body: Any = None,
+    ):
         """Set the status code and message of the error."""
-        super().__init__(message, status_code=400, detail=detail, body=body)
-        self.errors = errors if errors is not None else body
-
-    def __str__(self) -> str:
-        """Append the field errors to the message."""
-        if self.errors:
-            return f'{self.message}: {self.errors}'
-        return self.message
+        super().__init__(message, status_code=400, errors=errors, body=body)

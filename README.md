@@ -110,12 +110,17 @@ Use the client as a context manager, or call `close()` when done.
 
 ## Errors
 
-All SDK exceptions inherit from `NetDocError` and expose `status_code`, `detail`
-and `body`.
+All SDK exceptions inherit from `NetDocError` and expose:
+
+- `status_code`: the HTTP status, `None` for network errors;
+- `message`: the `title` sent by the server (`detail` is an alias of it);
+- `errors`: the messages by field, such as `{'name': ['This field may not be blank.']}`,
+  empty if the error concerns no field;
+- `body`: the whole response; on a server error in debug mode it holds the `traceback`.
 
 | Exception | Raised for |
 |---|---|
-| `ValidationError` | 400, and empty responses; field errors are in `detail` |
+| `ValidationError` | 400, and empty responses; field errors are in `errors` |
 | `AuthenticationError` | 401 |
 | `PermissionDeniedError` | 403 |
 | `NotFoundError` | 404 |
@@ -131,7 +136,7 @@ from netdoc_sdk import NetDocError, NotFoundError
 try:
     client.sites_get('missing-id')
 except NotFoundError as exc:
-    print(exc.detail)
+    print(exc.message)
 except NetDocError as exc:
     print(exc.status_code, exc)
 ```

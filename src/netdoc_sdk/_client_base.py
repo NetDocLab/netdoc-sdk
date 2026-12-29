@@ -165,31 +165,33 @@ class _NetDocClientBase(_GeneratedEndpoints):
         try:
             body = response.json()
         except ValueError:
-            body = {'detail': response.text}
+            body = {'title': response.text}
 
-        detail = body.get('detail') if isinstance(body, dict) else body
-        message = detail if isinstance(detail, str) else f'API error: {response.status_code}'
+        error = body if isinstance(body, dict) else {}
+        message = error.get('title') or f'API error: {response.status_code}'
+        errors = error.get('errors')
 
         if response.status_code == 400:
-            raise ValidationError(message, errors=body, detail=detail, body=body)
+            raise ValidationError(message, errors=errors, body=body)
         if response.status_code == 401:
-            raise AuthenticationError(message, detail=detail, body=body)
+            raise AuthenticationError(message, errors=errors, body=body)
         if response.status_code == 403:
-            raise PermissionDeniedError(message, detail=detail, body=body)
+            raise PermissionDeniedError(message, errors=errors, body=body)
         if response.status_code == 404:
-            raise NotFoundError(message, detail=detail, body=body)
+            raise NotFoundError(message, errors=errors, body=body)
         if response.status_code == 405:
-            raise MethodNotAllowedError(message, detail=detail, body=body)
+            raise MethodNotAllowedError(message, errors=errors, body=body)
         if response.status_code == 429:
             retry_after = response.headers.get('Retry-After')
             raise RateLimitError(
                 retry_after=(int(retry_after) if retry_after and retry_after.isdigit() else None),
-                detail=detail,
+                message=message,
+                errors=errors,
                 body=body,
             )
         if response.status_code >= 500:
-            raise ServerError(message, status_code=response.status_code, detail=detail, body=body)
-        raise NetDocError(message, status_code=response.status_code, detail=detail, body=body)
+            raise ServerError(message, status_code=response.status_code, errors=errors, body=body)
+        raise NetDocError(message, status_code=response.status_code, errors=errors, body=body)
 
     def _parse_response(
         self,
@@ -208,9 +210,7 @@ class _NetDocClientBase(_GeneratedEndpoints):
         if response_model and not response.content:
             req = response.request
             raise ValidationError(
-                f'Expected {response_model} but got nothing',
-                errors='',
-                detail=f'{req.method} {req.url}',
+                f'Expected {response_model} but got nothing from {req.method} {req.url}',
                 body='',
             )
 

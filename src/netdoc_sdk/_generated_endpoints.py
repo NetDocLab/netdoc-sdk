@@ -789,7 +789,7 @@ class _GeneratedEndpoints:
         )
 
     def logs_get(self, id: str) -> LogRecordDetail:
-        """Get audit log details"""
+        """Get log details"""
         id = self._path_param(id)
         return self._request(
             'GET',
@@ -953,7 +953,7 @@ class _GeneratedEndpoints:
 
     def snapshots_pin(
         self, id: str, data: JsonMapping | None = None, **fields: Any
-    ) -> TenantDetail:
+    ) -> SnapshotDetail:
         """Pin snapshot"""
         id = self._path_param(id)
         return self._request(
@@ -961,7 +961,7 @@ class _GeneratedEndpoints:
             f'snapshots/{id}/pin/',
             json=self._serialize_body(data, **fields),
             expected_status=200,
-            response_model=TenantDetail,
+            response_model=SnapshotDetail,
         )
 
     def snapshots_stats(self, id: str) -> SnapshotDetail:
@@ -976,7 +976,7 @@ class _GeneratedEndpoints:
 
     def snapshots_unpin(
         self, id: str, data: JsonMapping | None = None, **fields: Any
-    ) -> TenantDetail:
+    ) -> SnapshotDetail:
         """Unpin snapshot"""
         id = self._path_param(id)
         return self._request(
@@ -984,7 +984,7 @@ class _GeneratedEndpoints:
             f'snapshots/{id}/unpin/',
             json=self._serialize_body(data, **fields),
             expected_status=200,
-            response_model=TenantDetail,
+            response_model=SnapshotDetail,
         )
 
     def snapshots_latest(self) -> SnapshotDetail | None:
@@ -1259,7 +1259,7 @@ class _GeneratedEndpoints:
         )
 
     def users_delete(self, id: str) -> None:
-        """Delete tenant"""
+        """Delete user"""
         id = self._path_param(id)
         return self._request(
             'DELETE',

@@ -70,7 +70,9 @@ class AuditLogDetail(APIModel):
     user_id: Annotated[str | None, Field(description='Denormalised user id (no foreign key).')] = (
         None
     )
-    username: str | None = None
+    username: Annotated[
+        str | None, Field(description='Denormalised username at the time of the event.')
+    ] = None
     action: Annotated[str, Field(description='The HTTP method (POST, PUT, PATCH, DELETE).')]
     resource_path: Annotated[str, Field(description='The API path that was accessed.')]
     status_code: Annotated[int, Field(description='The HTTP response status code.')]
@@ -1986,6 +1988,17 @@ class VRRPVirtualAddress(APIModel):
     virtual_mac: Annotated[str | None, Field(max_length=32)] = None
     native_assignment: Annotated[str | None, Field(max_length=40)] = None
     source_locator: SourceLocator
+
+
+class Error(APIModel):
+    """`Error` data of the API."""
+
+    title: Annotated[str, Field(description='Message to show.')]
+    errors: Annotated[
+        dict[str, list[str]],
+        Field(description='Messages by field, empty if the error concerns no field.'),
+    ]
+    traceback: Annotated[str | None, Field(description='Only on 500 in debug mode.')] = None
 
 
 class ARPEntry(APIModel):
@@ -4115,7 +4128,7 @@ class SnapshotList(APIModel):
     completed_at: Annotated[
         AwareDatetime | None, Field(description='When the snapshot finished processing.')
     ] = None
-    device_count: int
+    device_count: Annotated[int, Field(description='Get the number of devices in this snapshot.')]
 
 
 class SubnetSegment(
