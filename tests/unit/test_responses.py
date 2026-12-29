@@ -55,7 +55,7 @@ def test_status_is_mapped_to_an_exception(client, status, error):
     assert type(exc.value) is error
     assert exc.value.status_code == status
     assert exc.value.body == body
-    assert exc.value.message == exc.value.detail == 'Something went wrong.'
+    assert exc.value.message == 'Something went wrong.'
     assert exc.value.errors == {}
     if error is not errors.RateLimitError:
         assert 'Something went wrong.' in str(exc.value)

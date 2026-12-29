@@ -28,11 +28,6 @@ class NetDocError(Exception):
         self.errors = errors or {}
         self.body = body
 
-    @property
-    def detail(self) -> str:
-        """Same as `message`; netdoc-collector reads it."""
-        return self.message
-
     def __str__(self) -> str:
         """Append the field errors to the message."""
         if self.errors:
