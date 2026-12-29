@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.0.0](https://github.com/NetDocLab/netdoc-sdk/compare/v2.0.1...v3.0.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* **snapshots:** return the counters from snapshot stats
+
+### Bug Fixes
+
+* **snapshots:** return the counters from snapshot stats ([0c8a545](https://github.com/NetDocLab/netdoc-sdk/commit/0c8a545fa549d8cbfe18ccda5a3d4241c3fa5f5e))
+
 ## [2.0.1](https://github.com/NetDocLab/netdoc-sdk/compare/v2.0.0...v2.0.1) (2026-12-29)
 
 
