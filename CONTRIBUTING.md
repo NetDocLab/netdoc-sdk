@@ -260,6 +260,18 @@ poetry run pre-commit run bandit --all-files
 
 ---
 
+## Updating from the backend
+
+The "Update API from backend" workflow (Actions tab, "Run workflow") runs `make update` and lint on
+`main`, then opens a pull request. The title is `feat: update API from backend`, a minor release,
+when the code changed, and `chore: update dependencies` otherwise. Change it to `feat!` for a
+breaking change.
+
+The tests run in the pipeline of that pull request. GitHub starts it only after a user with write
+access approves the workflow run from the pull request page. Do not merge before it passes.
+
+---
+
 ## Releasing
 
 Releases are fully automated. As a contributor you do not need to manage
