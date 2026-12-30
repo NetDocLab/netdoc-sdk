@@ -156,7 +156,7 @@
       "version": "0.16.0"
     },
     {
-      "bom-ref": "httpcore2==2.18.2",
+      "bom-ref": "httpcore2==2.18.4",
       "description": "A minimal low-level HTTP client.",
       "externalReferences": [
         {
@@ -184,12 +184,12 @@
         }
       ],
       "name": "httpcore2",
-      "purl": "pkg:pypi/httpcore2@2.18.2",
+      "purl": "pkg:pypi/httpcore2@2.18.4",
       "type": "library",
-      "version": "2.18.2"
+      "version": "2.18.4"
     },
     {
-      "bom-ref": "httpx2==2.18.2",
+      "bom-ref": "httpx2==2.18.4",
       "description": "The next generation HTTP client.",
       "externalReferences": [
         {
@@ -210,16 +210,14 @@
       ],
       "licenses": [
         {
-          "license": {
-            "acknowledgement": "declared",
-            "id": "BSD-3-Clause"
-          }
+          "acknowledgement": "declared",
+          "expression": "BSD-3-Clause AND MIT"
         }
       ],
       "name": "httpx2",
-      "purl": "pkg:pypi/httpx2@2.18.2",
+      "purl": "pkg:pypi/httpx2@2.18.4",
       "type": "library",
-      "version": "2.18.2"
+      "version": "2.18.4"
     },
     {
       "bom-ref": "idna==3.22",
@@ -255,13 +253,13 @@
       "version": "3.22"
     },
     {
-      "bom-ref": "netdoc-sdk==1.1.1",
+      "bom-ref": "netdoc-sdk==2.0.1",
       "description": "Network Documentation Platform - SDK",
       "externalReferences": [
         {
           "comment": "PackageSource: Local",
           "type": "distribution",
-          "url": "file:///src/netdoc-sdk"
+          "url": "file:///home/runner/work/netdoc-sdk/netdoc-sdk/netdoc-sdk"
         },
         {
           "comment": "from packaging metadata Project-URL: documentation",
@@ -294,7 +292,7 @@
       ],
       "name": "netdoc-sdk",
       "type": "library",
-      "version": "1.1.1"
+      "version": "2.0.1"
     },
     {
       "bom-ref": "pip==25.0.1",
@@ -549,8 +547,8 @@
     },
     {
       "dependsOn": [
-        "httpcore2==2.18.2",
-        "httpx2==2.18.2",
+        "httpcore2==2.18.4",
+        "httpx2==2.18.4",
         "idna==3.22"
       ],
       "ref": "dnspython==2.9.2"
@@ -571,17 +569,17 @@
         "h11==0.16.0",
         "truststore==0.10.5"
       ],
-      "ref": "httpcore2==2.18.2"
+      "ref": "httpcore2==2.18.4"
     },
     {
       "dependsOn": [
         "anyio==4.16.0",
-        "httpcore2==2.18.2",
+        "httpcore2==2.18.4",
         "idna==3.22",
         "truststore==0.10.5",
         "typing_extensions==4.16.0"
       ],
-      "ref": "httpx2==2.18.2"
+      "ref": "httpx2==2.18.4"
     },
     {
       "ref": "idna==3.22"
@@ -589,10 +587,10 @@
     {
       "dependsOn": [
         "dnspython==2.9.2",
-        "httpx2==2.18.2",
+        "httpx2==2.18.4",
         "pydantic==2.14.4"
       ],
-      "ref": "netdoc-sdk==1.1.1"
+      "ref": "netdoc-sdk==2.0.1"
     },
     {
       "ref": "pip==25.0.1"
@@ -627,7 +625,7 @@
     }
   ],
   "metadata": {
-    "timestamp": "2026-12-28T07:38:11.901939+00:00",
+    "timestamp": "2026-12-29T18:28:14.627125+00:00",
     "tools": {
       "components": [
         {
@@ -731,7 +729,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:a538e1c3-25b4-4897-b122-7036ba965317",
+  "serialNumber": "urn:uuid:08ec6485-f6ca-4d18-bf8d-8b9d8926debd",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
