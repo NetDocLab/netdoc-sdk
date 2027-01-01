@@ -18054,7 +18054,7 @@
       "name": "netdoc-sdk",
       "type": "application"
     },
-    "timestamp": "2027-01-01T18:07:20.203976+00:00",
+    "timestamp": "2027-01-01T18:42:02.962003+00:00",
     "tools": {
       "components": [
         {
@@ -18158,7 +18158,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:237c13ae-6daf-4e30-8039-175196fb379b",
+  "serialNumber": "urn:uuid:17ee165f-8cbb-434d-9996-f1374e3d38ed",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
