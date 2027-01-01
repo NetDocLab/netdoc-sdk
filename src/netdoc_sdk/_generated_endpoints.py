@@ -50,6 +50,7 @@ from netdoc_sdk.models._generated_models import (
     PaginatedCollectorListList,
     PaginatedCredentialListList,
     PaginatedDeviceListList,
+    PaginatedDiscoveryDeviceList,
     PaginatedDiscoveryJobDetailList,
     PaginatedDiscoveryRunDetailList,
     PaginatedDiscoveryScheduleList,
@@ -521,6 +522,29 @@ class _GeneratedEndpoints:
             expected_status=204,
         )
 
+    def discoveries_close_add(
+        self, id: str, data: JsonMapping | None = None, **fields: Any
+    ) -> None:
+        """Close a discovery"""
+        id = self._path_param(id)
+        return self._request(
+            'POST',
+            f'discoveries/{id}/close/',
+            json=self._serialize_body(data, **fields),
+            expected_status=204,
+        )
+
+    def discoveries_devices_list(self, id: str, **params: Any) -> PaginatedDiscoveryDeviceList:
+        """Get devices"""
+        id = self._path_param(id)
+        return self._request(
+            'GET',
+            f'discoveries/{id}/devices/',
+            params=params,
+            expected_status=200,
+            response_model=PaginatedDiscoveryDeviceList,
+        )
+
     def discoveries_jobs_list(self, id: str, **params: Any) -> PaginatedDiscoveryJobDetailList:
         """Get jobs"""
         id = self._path_param(id)
@@ -530,6 +554,19 @@ class _GeneratedEndpoints:
             params=params,
             expected_status=200,
             response_model=PaginatedDiscoveryJobDetailList,
+        )
+
+    def discoveries_rerun_add(
+        self, id: str, data: JsonMapping | None = None, **fields: Any
+    ) -> DiscoveryRunDetail:
+        """Run some devices again"""
+        id = self._path_param(id)
+        return self._request(
+            'POST',
+            f'discoveries/{id}/rerun/',
+            json=self._serialize_body(data, **fields),
+            expected_status=200,
+            response_model=DiscoveryRunDetail,
         )
 
     def discovery_jobs_complete(
