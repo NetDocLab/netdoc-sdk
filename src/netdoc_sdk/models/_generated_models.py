@@ -497,6 +497,12 @@ class DiscoveryOriginEnum(Enum):
     scheduled = 'scheduled'
 
 
+class DiscoveryRerunRequest(APIModel):
+    """Request body for `DiscoveryRerun`."""
+
+    canonical_devices: Annotated[list[str], Field(description='Canonical Device IDs.')]
+
+
 class DiscoverySchedule(APIModel):
     """`DiscoverySchedule` data of the API."""
 
@@ -1044,6 +1050,14 @@ class OperationEnum(Enum):
     unsupported = 'unsupported'
 
 
+class OutcomeEnum(Enum):
+    """Allowed values of `Outcome`."""
+
+    collected = 'collected'
+    failed = 'failed'
+    missing = 'missing'
+
+
 class OwnedInterfaceMAC(APIModel):
     """`OwnedInterfaceMAC` data of the API."""
 
@@ -1320,6 +1334,15 @@ class PatchedTenantDetailRequest(APIModel):
             ge=1,
             le=2147483647,
             title='Log retention (days)',
+        ),
+    ] = None
+    discovery_timeout_minutes: Annotated[
+        int | None,
+        Field(
+            description='Minutes without collector activity after which a discovery job expires.',
+            ge=1,
+            le=2147483647,
+            title='Discovery timeout (minutes)',
         ),
     ] = None
     max_snapshots: Annotated[
@@ -1717,6 +1740,15 @@ class TenantDetail(APIModel):
             title='Log retention (days)',
         ),
     ] = None
+    discovery_timeout_minutes: Annotated[
+        int | None,
+        Field(
+            description='Minutes without collector activity after which a discovery job expires.',
+            ge=1,
+            le=2147483647,
+            title='Discovery timeout (minutes)',
+        ),
+    ] = None
     max_snapshots: Annotated[
         int | None,
         Field(
@@ -1767,6 +1799,15 @@ class TenantDetailRequest(APIModel):
             title='Log retention (days)',
         ),
     ] = None
+    discovery_timeout_minutes: Annotated[
+        int | None,
+        Field(
+            description='Minutes without collector activity after which a discovery job expires.',
+            ge=1,
+            le=2147483647,
+            title='Discovery timeout (minutes)',
+        ),
+    ] = None
     max_snapshots: Annotated[
         int | None,
         Field(
@@ -1801,6 +1842,13 @@ class TenantList(APIModel):
     ]
     log_retention_days: Annotated[
         int, Field(description='Maximum number of logs in days.', title='Log retention (days)')
+    ]
+    discovery_timeout_minutes: Annotated[
+        int,
+        Field(
+            description='Minutes without collector activity after which a discovery job expires.',
+            title='Discovery timeout (minutes)',
+        ),
     ]
     max_snapshots: Annotated[
         int, Field(description='Maximum number of stored snapshots.', title='Max. snapshots')
@@ -2547,6 +2595,23 @@ class DiscoveredDeviceSubmitRequest(APIModel):
     attempt: Annotated[int | None, Field(ge=1)] = None
 
 
+class DiscoveryDevice(APIModel):
+    """`DiscoveryDevice` data of the API."""
+
+    id: Annotated[str, Field(description='Canonical Device ID.')]
+    label: Annotated[str, Field(description='Canonical Device label.')]
+    hostname: str | None = None
+    vendor: str | None = None
+    platform: str | None = None
+    job: str
+    collector_name: str
+    outcome: OutcomeEnum
+    rerunnable: bool
+    raw_output_status: RawOutputStatusEnum | None = None
+    raw_output_created_at: AwareDatetime | None = None
+    raw_output_processed_at: AwareDatetime | None = None
+
+
 class DiscoveryJobCompleteRequest(APIModel):
     """Request body for `DiscoveryJobComplete`."""
 
@@ -2562,10 +2627,17 @@ class DiscoveryJobDetail(APIModel):
 
     id: Annotated[str, Field(description='Unique identifier for the job.')]
     canonical_devices: list[CanonicalDeviceDetail]
+    device_count: Annotated[int, Field(description='Devices assigned to the job or found by it.')]
     collector: Annotated[str, Field(description='Collector responsable for the job.')]
     collector_name: str
     idempotency_key: Annotated[str, Field(description='Idempotency key.')]
     run: Annotated[str, Field(description='Associated discovery run.', title='Discovery')]
+    rerun_of: Annotated[
+        str | None,
+        Field(
+            description='Job whose devices this job collects again, and which receives their outputs.'
+        ),
+    ] = None
     status: Annotated[
         DiscoveryJobStatusEnum,
         Field(
@@ -3670,6 +3742,19 @@ class PaginatedDeviceListList(APIModel):
         AnyUrl | None, Field(examples=['http://api.example.org/accounts/?page=2'])
     ] = None
     results: list[DeviceList]
+
+
+class PaginatedDiscoveryDeviceList(APIModel):
+    """One page of `DiscoveryDevice` results."""
+
+    count: Annotated[int, Field(examples=[123])]
+    next: Annotated[AnyUrl | None, Field(examples=['http://api.example.org/accounts/?page=4'])] = (
+        None
+    )
+    previous: Annotated[
+        AnyUrl | None, Field(examples=['http://api.example.org/accounts/?page=2'])
+    ] = None
+    results: list[DiscoveryDevice]
 
 
 class PaginatedDiscoveryJobDetailList(APIModel):

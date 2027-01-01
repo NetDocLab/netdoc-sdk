@@ -34,7 +34,7 @@
       "version": "0.9.0"
     },
     {
-      "bom-ref": "anyio==4.16.0",
+      "bom-ref": "anyio==4.17.0",
       "description": "High-level concurrency and networking framework on top of asyncio or Trio",
       "externalReferences": [
         {
@@ -67,9 +67,9 @@
         }
       ],
       "name": "anyio",
-      "purl": "pkg:pypi/anyio@4.16.0",
+      "purl": "pkg:pypi/anyio@4.17.0",
       "type": "library",
-      "version": "4.16.0"
+      "version": "4.17.0"
     },
     {
       "bom-ref": "dnspython==2.9.2",
@@ -253,7 +253,7 @@
       "version": "3.22"
     },
     {
-      "bom-ref": "netdoc-sdk==2.0.1",
+      "bom-ref": "netdoc-sdk==3.0.0",
       "description": "Network Documentation Platform - SDK",
       "externalReferences": [
         {
@@ -292,7 +292,7 @@
       ],
       "name": "netdoc-sdk",
       "type": "library",
-      "version": "2.0.1"
+      "version": "3.0.0"
     },
     {
       "bom-ref": "pip==25.0.1",
@@ -543,7 +543,7 @@
         "idna==3.22",
         "typing_extensions==4.16.0"
       ],
-      "ref": "anyio==4.16.0"
+      "ref": "anyio==4.17.0"
     },
     {
       "dependsOn": [
@@ -565,7 +565,7 @@
     },
     {
       "dependsOn": [
-        "anyio==4.16.0",
+        "anyio==4.17.0",
         "h11==0.16.0",
         "truststore==0.10.5"
       ],
@@ -573,7 +573,7 @@
     },
     {
       "dependsOn": [
-        "anyio==4.16.0",
+        "anyio==4.17.0",
         "httpcore2==2.18.4",
         "idna==3.22",
         "truststore==0.10.5",
@@ -590,7 +590,7 @@
         "httpx2==2.18.4",
         "pydantic==2.14.4"
       ],
-      "ref": "netdoc-sdk==2.0.1"
+      "ref": "netdoc-sdk==3.0.0"
     },
     {
       "ref": "pip==25.0.1"
@@ -625,7 +625,7 @@
     }
   ],
   "metadata": {
-    "timestamp": "2026-12-29T18:28:14.627125+00:00",
+    "timestamp": "2027-01-01T18:07:17.077929+00:00",
     "tools": {
       "components": [
         {
@@ -729,7 +729,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:08ec6485-f6ca-4d18-bf8d-8b9d8926debd",
+  "serialNumber": "urn:uuid:d69d0bac-1a6c-45f7-8621-732d3c79f1f3",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
