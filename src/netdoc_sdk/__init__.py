@@ -11,6 +11,7 @@ from netdoc_sdk.client import NetDocClient, NetDocSyncClient
 from netdoc_sdk.exceptions import (
     AuthenticationError,
     ConnectionError,
+    InvalidResponseError,
     MethodNotAllowedError,
     NetDocError,
     NotFoundError,
@@ -23,6 +24,7 @@ from netdoc_sdk.exceptions import (
 __all__ = [
     'AuthenticationError',
     'ConnectionError',
+    'InvalidResponseError',
     'MethodNotAllowedError',
     'NetDocClient',
     'NetDocError',

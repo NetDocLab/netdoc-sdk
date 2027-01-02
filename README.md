@@ -121,6 +121,7 @@ All SDK exceptions inherit from `NetDocError` and expose:
 | Exception | Raised for |
 |---|---|
 | `ValidationError` | 400, and empty responses; field errors are in `errors` |
+| `InvalidResponseError` | a response does not match the model; fields are in `errors` |
 | `AuthenticationError` | 401 |
 | `PermissionDeniedError` | 403 |
 | `NotFoundError` | 404 |
@@ -145,7 +146,8 @@ An identifier that is empty, is `.` or `..`, or contains `/`, `?` or `#` would c
 the request URL: it raises `ValueError` and nothing is sent.
 
 A response that does not match the expected model raises
-`pydantic.ValidationError`: check that SDK and backend versions match.
+A response which does not match the SDK models raises `InvalidResponseError`: check that SDK and
+backend versions match.
 
 ## Contributing
 
