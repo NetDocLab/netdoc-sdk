@@ -2592,7 +2592,6 @@ class DiscoveredDeviceSubmitRequest(APIModel):
     ] = None
     discovery_mode: CanonicalDeviceDiscoveryModeEnum | None = None
     discovery_address: Annotated[str | None, Field(min_length=1)] = None
-    attempt: Annotated[int | None, Field(ge=1)] = None
 
 
 class DiscoveryDevice(APIModel):
@@ -2644,8 +2643,6 @@ class DiscoveryJobDetail(APIModel):
             description='Job status.\n\n* `cancelled` - Cancelled\n* `cancelling` - Cancelling\n* `claimed` - Claimed\n* `completed` - Completed\n* `expired` - Expired\n* `failed` - Failed\n* `queued` - Queued\n* `running` - Running'
         ),
     ]
-    attempt: Annotated[int, Field(description='Current attempt.')]
-    max_attempts: Annotated[int, Field(description='Maximum allowed attempts.')]
     cancellation_acknowledged_at: Annotated[
         AwareDatetime | None, Field(description='When the job has been cancelled by the collector.')
     ] = None
@@ -2674,8 +2671,6 @@ class DiscoveryJobStatus(APIModel):
             description='Job status.\n\n* `cancelled` - Cancelled\n* `cancelling` - Cancelling\n* `claimed` - Claimed\n* `completed` - Completed\n* `expired` - Expired\n* `failed` - Failed\n* `queued` - Queued\n* `running` - Running'
         ),
     ]
-    attempt: Annotated[int, Field(description='Current attempt.')]
-    max_attempts: Annotated[int, Field(description='Maximum allowed attempts.')]
     cancellation_acknowledged_at: Annotated[
         AwareDatetime | None, Field(description='When the job has been cancelled by the collector.')
     ] = None
@@ -3945,7 +3940,6 @@ class RawOutputList(APIModel):
     """`RawOutputList` data of the API."""
 
     id: Annotated[str, Field(description='Unique identifier for the log.')]
-    attempt: Annotated[int, Field(description='Attempt which produced the log.')]
     canonical_device: Annotated[str | None, Field(description='Associated canonical device.')] = (
         None
     )

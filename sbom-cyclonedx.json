@@ -253,7 +253,7 @@
       "version": "3.22"
     },
     {
-      "bom-ref": "netdoc-sdk==3.0.0",
+      "bom-ref": "netdoc-sdk==3.1.0",
       "description": "Network Documentation Platform - SDK",
       "externalReferences": [
         {
@@ -292,7 +292,7 @@
       ],
       "name": "netdoc-sdk",
       "type": "library",
-      "version": "3.0.0"
+      "version": "3.1.0"
     },
     {
       "bom-ref": "pip==25.0.1",
@@ -590,7 +590,7 @@
         "httpx2==2.18.4",
         "pydantic==2.14.4"
       ],
-      "ref": "netdoc-sdk==3.0.0"
+      "ref": "netdoc-sdk==3.1.0"
     },
     {
       "ref": "pip==25.0.1"
@@ -625,7 +625,7 @@
     }
   ],
   "metadata": {
-    "timestamp": "2027-01-01T18:07:17.077929+00:00",
+    "timestamp": "2027-01-01T18:41:59.911213+00:00",
     "tools": {
       "components": [
         {
@@ -729,7 +729,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:d69d0bac-1a6c-45f7-8621-732d3c79f1f3",
+  "serialNumber": "urn:uuid:881be0d7-c4ea-4147-8726-2176eacd8085",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
