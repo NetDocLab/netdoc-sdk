@@ -172,3 +172,15 @@ def test_missing_body_raises_validation_error(client, method, path):
     respx.get(f'{BASE}/api/v1/{path}').mock(return_value=httpx.Response(200))
     with pytest.raises(errors.ValidationError):
         getattr(client, method)()
+
+
+@respx.mock
+def test_unexpected_response_names_the_fields_without_their_values(client):
+    """A response which does not match the model says what is wrong, and no value of it."""
+    respx.get(SITES).mock(return_value=httpx.Response(200, json={'count': 'secret-value'}))
+    with pytest.raises(errors.InvalidResponseError) as exc:
+        client.sites_list()
+    assert 'GET /api/v1/sites/' in str(exc.value)
+    assert 'count' in exc.value.errors and 'results' in exc.value.errors
+    assert 'secret-value' not in str(exc.value)
+    assert exc.value.__suppress_context__

@@ -134,6 +134,10 @@ class ServerError(NetDocError):
         super().__init__(message, status_code=status_code, errors=errors, body=body)
 
 
+class InvalidResponseError(NetDocError):
+    """A successful response does not match the model: SDK and backend versions differ."""
+
+
 class ValidationError(NetDocError):
     """The request data was refused (400)."""
 

@@ -1,9 +1,8 @@
 """Endpoints not reached by the other tests, called against one real discovery."""
 
-import pydantic
 import pytest
 
-from netdoc_sdk.exceptions import NotFoundError, ValidationError
+from netdoc_sdk.exceptions import InvalidResponseError, NotFoundError, ValidationError
 from netdoc_sdk.models._generated_models import UserDetailRequest
 
 pytestmark = pytest.mark.django_db(transaction=True, databases='__all__')
@@ -13,7 +12,7 @@ UNKNOWN_ID = '00000000-0000-0000-0000-000000000000'
 
 def _backend_schema_bug(reason):
     """Mark a test that fails because openapi.yaml differs from the backend."""
-    return pytest.mark.xfail(raises=pydantic.ValidationError, reason=reason, strict=True)
+    return pytest.mark.xfail(raises=InvalidResponseError, reason=reason, strict=True)
 
 
 def _first_id(page):

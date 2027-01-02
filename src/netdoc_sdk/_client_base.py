@@ -5,14 +5,17 @@ The endpoint methods come from the generated mixin; each client implements `_req
 
 import logging
 from collections.abc import Iterable, Mapping
+from importlib.metadata import version
 from typing import Any, NoReturn
 
 import httpx2 as httpx
 from pydantic import BaseModel, TypeAdapter
+from pydantic import ValidationError as ModelError
 
 from netdoc_sdk._generated_endpoints import JsonMapping, _GeneratedEndpoints
 from netdoc_sdk.exceptions import (
     AuthenticationError,
+    InvalidResponseError,
     MethodNotAllowedError,
     NetDocError,
     NotFoundError,
@@ -214,4 +217,22 @@ class _NetDocClientBase(_GeneratedEndpoints):
                 body='',
             )
 
-        return TypeAdapter(response_model).validate_python(response.json())
+        try:
+            return TypeAdapter(response_model).validate_python(response.json())
+        except ModelError as exc:
+            # "from None" and no input: the values of a response may be secrets.
+            raise self._invalid_response(response, exc) from None
+
+    def _invalid_response(self, response: httpx.Response, exc: ModelError) -> InvalidResponseError:
+        """Describe which fields of a response are not as expected, without their values."""
+        problems = exc.errors(include_url=False, include_context=False, include_input=False)
+        fields = {
+            '.'.join(str(part) for part in p['loc']) or '(body)': [p['msg']] for p in problems
+        }
+        request = response.request
+        return InvalidResponseError(
+            f'Invalid response from the backend to {request.method} {request.url.path}: '
+            f'netdoc-sdk {version("netdoc-sdk")} may not match the backend version',
+            status_code=response.status_code,
+            errors=fields,
+        )
