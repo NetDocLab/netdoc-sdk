@@ -901,8 +901,11 @@ class LogRecordDetail(APIModel):
     ] = None
     created_at: Annotated[AwareDatetime, Field(description='When the log record was created.')]
     correlation_id: Annotated[
-        str | None, Field(description='Correlation id linking records from one request or job.')
+        str | None, Field(description='Correlation id linking records from one request or task.')
     ] = None
+    discovery: str | None = None
+    job: str | None = None
+    canonical_device: str | None = None
     object_type: Annotated[
         str | None,
         Field(description="Label of the referenced object's model (e.g. 'inventory.Device')."),
