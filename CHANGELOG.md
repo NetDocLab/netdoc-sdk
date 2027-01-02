@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.2.0](https://github.com/NetDocLab/netdoc-sdk/compare/v3.1.0...v3.2.0) (2027-01-02)
+
+
+### Features
+
+* update API from backend ([61d895d](https://github.com/NetDocLab/netdoc-sdk/commit/61d895df65ec6f3436a53b6484ab595097cea4a3))
+* update API from backend ([4bc0691](https://github.com/NetDocLab/netdoc-sdk/commit/4bc069116719f78ad3d83d3490457b42da448531))
+
 ## [3.1.0](https://github.com/NetDocLab/netdoc-sdk/compare/v3.0.0...v3.1.0) (2027-01-01)
 
 
